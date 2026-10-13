@@ -509,7 +509,7 @@ window.guideLocale=localeBridge;
  show=function(id){var p=P.find(function(place){return place.id===Number(id)});if(!p)return;baseShow(id);addPlaceActions(p);var closeButton=card.querySelector(".cardclose");if(closeButton)closeButton.setAttribute("aria-label",text("close"));if(p.locUnknown){var badge=card.querySelector(".badge");if(badge)badge.textContent=text("locationPending")}renderRoute()};
  var localeApply=apply;
  apply=function(){var box=document.getElementById("routebox"),wasOpen=!box.hidden,place=currentPlace;box.hidden=true;currentPlace=null;localeApply();currentPlace=place;box.hidden=!wasOpen;if(place)show(place.id);renderTour()};
- var enhancedApply=window.apply;
+ var enhancedApply=guide.apply;
  guide.apply=function(){var box=document.getElementById("routebox"),wasOpen=!box.hidden,place=currentPlace;box.hidden=true;currentPlace=null;enhancedApply();currentPlace=place;box.hidden=!wasOpen;if(place)show(place.id);renderTour();localizeMapControls()};
  document.getElementById("lang").onclick=function(){L=L==="it"?"en":"it";guide.lang=L;document.documentElement.lang=L;guide.apply()};
  show(1);guide.close();selectedPlaceId=null;currentPlace=null;routeActive=false;routeInfo=null;emptyRoute();
