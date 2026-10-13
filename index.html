@@ -453,6 +453,8 @@ window.guideLocale=localeBridge;
  };
  window.selectPlace=function(p){
   if(selectedPlaceId===p.id){clearSelection();return}
+  document.querySelectorAll(".mk[aria-pressed='true']").forEach(function(marker){marker.setAttribute("aria-pressed","false")});
+  p.el.setAttribute("aria-pressed","true");
   selectedPlaceId=p.id;show(p.id);
   if(p.locUnknown){requestId++;currentPlace=p;emptyRoute();routeInfo=null;routeActive=false;routeStatus(text("locationPending"));return}
   route(p);
@@ -461,6 +463,7 @@ window.guideLocale=localeBridge;
  };
  function clearSelection(){
    requestId++;selectedPlaceId=null;currentPlace=null;routeMode="bnb";routeActive=false;routeInfo=null;emptyRoute();
+  document.querySelectorAll(".mk[aria-pressed='true']").forEach(function(marker){marker.setAttribute("aria-pressed","false")});
   Object.keys(pins).forEach(function(id){var el=pins[id].getElement();if(el&&el.firstChild)el.firstChild.classList.remove("on")});
   document.querySelectorAll(".tour-stop[aria-current]").forEach(function(stop){stop.removeAttribute("aria-current")});
   card.replaceChildren();guide.close();map.flyTo({center:AC,zoom:15.4});
