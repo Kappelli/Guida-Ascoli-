@@ -1,0 +1,39 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Avvia anteprima Guida Ascoli",
+      "type": "process",
+      "command": "python3",
+      "args": ["${workspaceFolder}/preview_live.py"],
+      "isBackground": true,
+      "runOptions": {
+        "runOn": "folderOpen"
+      },
+      "problemMatcher": {
+        "pattern": {
+          "regexp": "^(.*)$",
+          "message": 1
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "Anteprima disponibile sulla porta 8000\\.",
+          "endsPattern": "^Preview server stopped$"
+        }
+      }
+    },
+    {
+      "label": "Avvia Claude",
+      "type": "process",
+      "command": "claude",
+      "runOptions": {
+        "runOn": "folderOpen"
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated"
+      }
+    }
+  ]
+}
