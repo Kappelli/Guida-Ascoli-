@@ -1,10 +1,15 @@
+import errno
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.error import URLError
+from urllib.request import urlopen
 from urllib.parse import urlsplit
 
 
 ROOT = Path(__file__).resolve().parent
 PAGE = ROOT / "index.html"
+ADDRESS = ("0.0.0.0", 8000)
+LOCAL_VERSION_URL = "http://127.0.0.1:8000/__preview_version"
 RELOAD_SCRIPT = b"""<script>
 (() => {
   let version;
@@ -55,7 +60,24 @@ class PreviewHandler(SimpleHTTPRequestHandler):
         super().do_GET()
 
 
+def is_current_preview_running():
+    stat = PAGE.stat()
+    expected_version = f"{stat.st_mtime_ns}:{stat.st_size}"
+    try:
+        with urlopen(LOCAL_VERSION_URL, timeout=2) as response:
+            return response.read().decode("ascii") == expected_version
+    except (OSError, URLError, UnicodeDecodeError):
+        return False
+
+
 if __name__ == "__main__":
-    address = ("0.0.0.0", 8000)
-    print("Anteprima disponibile sulla porta 8000.")
-    ThreadingHTTPServer(address, PreviewHandler).serve_forever()
+    try:
+        server = ThreadingHTTPServer(ADDRESS, PreviewHandler)
+    except OSError as error:
+        if error.errno == errno.EADDRINUSE and is_current_preview_running():
+            print("L'anteprima aggiornata è già attiva sulla porta 8000.")
+        else:
+            raise
+    else:
+        print("Anteprima disponibile sulla porta 8000.")
+        server.serve_forever()

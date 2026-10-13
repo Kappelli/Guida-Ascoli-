@@ -4,6 +4,10 @@
     "8000": {
       "label": "Anteprima Guida Ascoli",
       "onAutoForward": "openBrowser"
+    },
+    "44143": {
+      "label": "Servizio Claude (interno)",
+      "onAutoForward": "ignore"
     }
   }
 }

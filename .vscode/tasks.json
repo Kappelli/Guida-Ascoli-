@@ -9,26 +9,12 @@
       "isBackground": true,
       "runOptions": {
         "runOn": "folderOpen"
-      },
-      "problemMatcher": {
-        "pattern": {
-          "regexp": "^(.*)$",
-          "message": 1
-        },
-        "background": {
-          "activeOnStart": true,
-          "beginsPattern": "Anteprima disponibile sulla porta 8000\\.",
-          "endsPattern": "^Preview server stopped$"
-        }
       }
     },
     {
       "label": "Avvia Claude",
       "type": "process",
       "command": "claude",
-      "runOptions": {
-        "runOn": "folderOpen"
-      },
       "presentation": {
         "reveal": "always",
         "focus": true,

@@ -462,6 +462,7 @@ window.guideLocale=localeBridge;
  function clearSelection(){
    requestId++;selectedPlaceId=null;currentPlace=null;routeMode="bnb";routeActive=false;routeInfo=null;emptyRoute();
   Object.keys(pins).forEach(function(id){var el=pins[id].getElement();if(el&&el.firstChild)el.firstChild.classList.remove("on")});
+  document.querySelectorAll(".tour-stop[aria-current]").forEach(function(stop){stop.removeAttribute("aria-current")});
   card.replaceChildren();guide.close();map.flyTo({center:AC,zoom:15.4});
   setLine(document.getElementById("locStatus"),text("routeCleared"));
   setLine(document.getElementById("tourStatus"),text("routeCleared"));
