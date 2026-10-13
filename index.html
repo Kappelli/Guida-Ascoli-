@@ -210,18 +210,21 @@ map.on("load",function(){
   if(/^building/.test(l.id)&&l.type=="fill")map.setPaintProperty(l.id,"fill-color","#e8e6e0");
   if(/^park|landcover/.test(l.id)&&l.type=="fill")map.setPaintProperty(l.id,"fill-color","#e7eae2");
  }catch(e){}});
- map.addSource("route",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
- map.addLayer({id:"route-case",type:"line",source:"route",layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":"#ffffff","line-width":10,"line-opacity":.95}});
- map.addLayer({id:"route-line",type:"line",source:"route",layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":"#34332f","line-width":4.5}});
+ ensureRouteLayer();
 });
+function ensureRouteLayer(){
+ if(!map.getSource("route"))map.addSource("route",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
+ if(!map.getLayer("route-case"))map.addLayer({id:"route-case",type:"line",source:"route",layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":"#ffffff","line-width":10,"line-opacity":.95}});
+ if(!map.getLayer("route-line"))map.addLayer({id:"route-line",type:"line",source:"route",layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":"#34332f","line-width":4.5}});
+}
 function mkEl(i,c,lab){var e=document.createElement("div");e.className="mk";e.innerHTML='<div class="pin '+(c||"")+'">'+ico(i,19)+'</div>'+(lab?'<span class="lab">'+lab+'</span>':"");e.tabIndex=0;e.setAttribute("role","button");return e}
 var pins={},card=document.getElementById("card"),groups=document.getElementById("groups"),chips=document.getElementById("chips"),um=null;
 var bm=new maplibregl.Marker({element:mkEl("torre","bnb","B&B nella Torre")}).setLngLat(bnbPos).addTo(map);
 P.forEach(function(p){
  p.el=mkEl(p.i);p.el.setAttribute("aria-label",p.n);
  p.mk=new maplibregl.Marker({element:p.el}).setLngLat([p.lo,p.la]).addTo(map);
- p.el.addEventListener("click",function(){window.selectPlace(p)});
- p.el.addEventListener("keydown",function(e){if(e.key=="Enter"||e.key==" "){e.preventDefault();window.selectPlace(p)}});
+ p.el.addEventListener("click",function(){window.selectPlace(p,"map")});
+ p.el.addEventListener("keydown",function(e){if(e.key=="Enter"||e.key==" "){e.preventDefault();window.selectPlace(p,"map")}});
  pins[p.id]=p.mk});
 /* posizioni vere dei luoghi, cercate una volta e ricordate */
 function geo(q,cb){var key="geo2:"+q;
@@ -275,7 +278,7 @@ Object.keys(CAT).forEach(function(c){
  s.innerHTML='<h2>'+CAT[c]+'</h2><div class="list"></div>';
  P.filter(function(p){return p.c==c}).forEach(function(p){
   var b=document.createElement("button");b.className="item";b.dataset.id=p.id;b.innerHTML=ico(p.i,30)+'<span>'+p.n+'<small></small></span>';
-  b.addEventListener("click",function(){window.selectPlace(p);document.querySelector(".map").scrollIntoView({behavior:"smooth",block:"nearest"})});
+  b.addEventListener("click",function(){window.selectPlace(p,"list");document.querySelector(".map").scrollIntoView({behavior:"smooth",block:"nearest"})});
   s.lastChild.appendChild(b)});
  groups.appendChild(s)});
 function show(id){var p=P.filter(function(x){return x.id==id})[0];for(var k in pins){var e=pins[k].getElement();if(e)e.firstChild.classList.toggle("on",k==id)}card.innerHTML='<button class="cardclose" type="button" aria-label="Chiudi">×</button><div class="slab" id="slab">'+ico(p.i,76)+'</div><div class="body"><span class="tag">'+CAT[p.c]+'</span><h3>'+p.n+'</h3><span class="badge '+(p.id==14?'no':'')+'">'+(p.id==14?'Non accessibile':(p.c=='luoghi'?'Accesso/orari da verificare':'Orari non disponibili'))+'</span><p>'+p.d+'</p><p class="tip">'+p.t+'</p><div class="meta" id="rt">Tocca l’icona sulla mappa per vedere il percorso a piedi.</div></div>';card.classList.add('open');card.querySelector('.cardclose').onclick=function(){card.classList.remove('open')};loadPhoto(p)}
@@ -300,7 +303,7 @@ tips.innerHTML='<h2>I consigli di Daniele</h2><p class="intro">I posti che Danie
   var e=document.createElement("div");e.className="tip2";e.dataset.id=p.id;
   e.innerHTML='<b>'+p.n+'</b><p>'+t[1]+'. '+t[2]+'</p>';
   var b=document.createElement("button");b.className="lnk";b.textContent="Vedi sulla mappa";
-  b.addEventListener("click",function(){window.selectPlace(p);document.querySelector(".map").scrollIntoView({behavior:"smooth",block:"nearest"})});
+  b.addEventListener("click",function(){window.selectPlace(p,"list");document.querySelector(".map").scrollIntoView({behavior:"smooth",block:"nearest"})});
   e.appendChild(b);d.appendChild(e)});
  tips.lastChild.appendChild(d)});
 
@@ -414,9 +417,12 @@ window.guideLocale=localeBridge;
  }
  function setRouteData(data,id){
   if(id!==requestId)return;
-  var source=map.getSource("route");
-  if(source)source.setData(data);
-  else map.once("load",function(){if(id===requestId){var loaded=map.getSource("route");if(loaded)loaded.setData(data)}});
+  function update(){
+   if(id!==requestId)return;
+   try{ensureRouteLayer();map.getSource("route").setData(data)}
+   catch(error){console.warn("Walking route calculated, but its line could not be drawn on the map.",error)}
+  }
+  if(map.isStyleLoaded())update();else map.once("style.load",update);
  }
  route=function(p,mode){
   if(mode)routeMode=mode;
@@ -429,10 +435,13 @@ window.guideLocale=localeBridge;
     if(id!==requestId)return;
     if(!data.routes||!data.routes.length)throw new Error("No walking route returned");
     var result=data.routes.reduce(function(fastest,candidate){return candidate.duration<fastest.duration?candidate:fastest});
+    var kilometers=(result.distance/1000).toFixed(2);
+    if(L!=="en")kilometers=kilometers.replace(".",",");
+    routeInfo={minutes:Math.max(1,Math.round(result.duration/60)),distance:kilometers+" km",label:label};routeActive=false;renderRoute();
     setRouteData({type:"Feature",properties:{},geometry:result.geometry},id);
     var bounds=new maplibregl.LngLatBounds();result.geometry.coordinates.forEach(function(point){bounds.extend(point)});
-    map.fitBounds(bounds,{padding:{top:70,bottom:70,left:50,right:50},maxZoom:17.5});
-    routeInfo={minutes:Math.max(1,Math.round(result.duration/60)),distance:result.distance<1000?Math.round(result.distance/10)*10+" m":(result.distance/1000).toFixed(1).replace(".",",")+" km",label:label};routeActive=false;renderRoute();
+    try{map.fitBounds(bounds,{padding:{top:70,bottom:70,left:50,right:50},maxZoom:17.5})}
+    catch(error){console.warn("Walking route found, but the map could not zoom to it.",error)}
    }).catch(function(error){
     if(id!==requestId)return;
     console.warn("Unable to calculate the walking route.",error);
@@ -452,8 +461,8 @@ window.guideLocale=localeBridge;
    routeMode="bnb";var status=document.getElementById("locStatus");setLine(status,L==="en"?"Location unavailable · using the B&B":"Posizione non disponibile · uso il B&B");getRoute(bnbPos,"B&B nella Torre");
   },{enableHighAccuracy:true,timeout:10000,maximumAge:30000});
  };
- window.selectPlace=function(p){
-  if(selectedPlaceId===p.id){clearSelection();return}
+ window.selectPlace=function(p,source){
+  if(selectedPlaceId===p.id&&source==="map"){clearSelection();return}
   document.querySelectorAll(".mk[aria-pressed='true']").forEach(function(marker){marker.setAttribute("aria-pressed","false")});
   p.el.setAttribute("aria-pressed","true");
   selectedPlaceId=p.id;show(p.id);card.classList.add("open");card.scrollTop=0;
@@ -496,7 +505,7 @@ window.guideLocale=localeBridge;
    button.querySelector("small").textContent=L==="en"?stop[3]:stop[2];
    button.lastElementChild.textContent=stop[1]+" "+text("min");
    if(selectedPlaceId===p.id)button.setAttribute("aria-current","step");
-   button.addEventListener("click",function(){window.selectPlace(p)});
+   button.addEventListener("click",function(){window.selectPlace(p,"list")});
    steps.appendChild(button);
   });
   setLine(document.getElementById("clearTrip"),text("tourClear"));
@@ -506,10 +515,32 @@ window.guideLocale=localeBridge;
  document.getElementById("tour").setAttribute("aria-controls","routebox");
  document.getElementById("tour").setAttribute("aria-expanded","false");
  document.getElementById("clearTrip").addEventListener("click",function(){clearSelection();document.getElementById("routebox").hidden=true;document.getElementById("tour").setAttribute("aria-expanded","false")});
- apply=function(){baseApply();var w=words[L];document.getElementById("skipLink").textContent=w.skip;document.getElementById("privacyLink").textContent=w.privacyLink;empty.textContent=w.empty;document.getElementById("map").setAttribute("aria-label",w.map);document.getElementById("chips").setAttribute("aria-label",w.filters);search.setAttribute("aria-label",L==="en"?"Search for a place":"Cerca un luogo");near.setAttribute("aria-label",T[L].near);theme.setAttribute("aria-label",w.theme);document.getElementById("clearTrip").textContent=w.tourClear;card.querySelectorAll(".cardclose").forEach(function(button){button.setAttribute("aria-label",w.close)});document.querySelectorAll(".mk").forEach(function(marker){var p=P.find(function(place){return place.el===marker});if(p)marker.setAttribute("aria-label",pt(p).n)});document.querySelectorAll(".item").forEach(function(item){var p=P.find(function(place){return place.id===Number(item.dataset.id)});if(p&&p.locUnknown){var label=L==="en"?(p.c==="mangiare"?w.placeLabel:w.shopLabel):(p.c==="mangiare"?"Ristorante da indicare":"Negozio da indicare");item.querySelector("span").childNodes[0].nodeValue=label;item.querySelector("small").textContent=L==="en"?"Name and address to be confirmed":"Nome e indirizzo da confermare"}});tips.querySelector("h2").textContent=w.recommendations;tips.querySelector(".intro").textContent=w.recommendationIntro;tips.querySelectorAll(".tip2").forEach(function(entry){var p=P.find(function(place){return place.id===Number(entry.dataset.id)});if(!p)return;entry.querySelector("b").textContent=w.businessLabel;entry.querySelector("p").textContent=w.businessTip;entry.querySelector(".lnk").textContent=T[L].view});renderTour()};
+ apply=function(){baseApply();var w=words[L];document.getElementById("skipLink").textContent=w.skip;document.getElementById("privacyLink").textContent=w.privacyLink;empty.textContent=w.empty;document.getElementById("map").setAttribute("aria-label",w.map);document.getElementById("chips").setAttribute("aria-label",w.filters);search.setAttribute("aria-label",L==="en"?"Search for a place":"Cerca un luogo");near.setAttribute("aria-label",T[L].near);near.textContent=near.getAttribute("aria-pressed")==="true"?(L==="en"?"All places":"Tutti i luoghi"):T[L].near;var nearbyResults=document.getElementById("nearbyResults");if(nearbyResults)nearbyResults.querySelector("h2").textContent=L==="en"?"Places nearest the B&B":"Luoghi più vicini al B&B";theme.setAttribute("aria-label",w.theme);document.getElementById("clearTrip").textContent=w.tourClear;card.querySelectorAll(".cardclose").forEach(function(button){button.setAttribute("aria-label",w.close)});document.querySelectorAll(".mk").forEach(function(marker){var p=P.find(function(place){return place.el===marker});if(p)marker.setAttribute("aria-label",pt(p).n)});document.querySelectorAll(".item").forEach(function(item){var p=P.find(function(place){return place.id===Number(item.dataset.id)});if(p&&p.locUnknown){var label=L==="en"?(p.c==="mangiare"?w.placeLabel:w.shopLabel):(p.c==="mangiare"?"Ristorante da indicare":"Negozio da indicare");item.querySelector("span").childNodes[0].nodeValue=label;item.querySelector("small").textContent=L==="en"?"Name and address to be confirmed":"Nome e indirizzo da confermare"}});tips.querySelector("h2").textContent=w.recommendations;tips.querySelector(".intro").textContent=w.recommendationIntro;tips.querySelectorAll(".tip2").forEach(function(entry){var p=P.find(function(place){return place.id===Number(entry.dataset.id)});if(!p)return;entry.querySelector("b").textContent=w.businessLabel;entry.querySelector("p").textContent=w.businessTip;entry.querySelector(".lnk").textContent=T[L].view});renderTour()};
  apply();
  search.oninput=function(){var query=this.value.trim().toLocaleLowerCase(L),visible=0;document.querySelectorAll(".item").forEach(function(item){var p=P.find(function(place){return place.id===Number(item.dataset.id)}),z=pt(p),category=L==="en"?({luoghi:"landmarks",mangiare:"food",acquisti:"shopping"}[p.c]):CAT[p.c],textToSearch=[z.n,z.d,z.t,category].join(" ").toLocaleLowerCase(L),hidden=!!query&&!textToSearch.includes(query);item.classList.toggle("hide",hidden);if(!hidden)visible++});empty.hidden=visible>0};
- near.onclick=function(){document.querySelectorAll(".list").forEach(function(list){[].slice.call(list.children).sort(function(a,b){var pa=P.find(function(place){return place.id===Number(a.dataset.id)}),pb=P.find(function(place){return place.id===Number(b.dataset.id)});return (pa.locUnknown?Infinity:km(pa))-(pb.locUnknown?Infinity:km(pb))}).forEach(function(item){var p=P.find(function(place){return place.id===Number(item.dataset.id)}),distance=item.querySelector("small");if(p.locUnknown)distance.textContent=L==="en"?"Address to be confirmed":"Indirizzo da confermare";else{var value=km(p);distance.textContent=value<1?Math.round(value*1000)+" m":value.toFixed(1)+" km"}list.appendChild(item)})})};
+ near.addEventListener("click",function(){
+  var results=document.getElementById("nearbyResults");
+  if(!results){
+   results=document.createElement("section");results.id="nearbyResults";results.className="grp";
+   results.innerHTML='<h2></h2><div class="list"></div>';
+   results.hidden=true;
+   groups.parentNode.insertBefore(results,groups);
+  }
+  var list=results.querySelector(".list");
+  if(!results.hidden){
+   P.forEach(function(place){var item=document.querySelector('.item[data-id="'+place.id+'"]'),category=groups.querySelector('.grp[data-c="'+place.c+'"] .list');if(item&&category)category.appendChild(item)});
+   results.hidden=true;groups.hidden=false;near.setAttribute("aria-pressed","false");
+   near.textContent=L==="en"?"Nearest":"Più vicini";return;
+  }
+  var items=Array.prototype.slice.call(groups.querySelectorAll(".item"));
+  items.sort(function(a,b){var pa=P.find(function(place){return place.id===Number(a.dataset.id)}),pb=P.find(function(place){return place.id===Number(b.dataset.id)});return (pa.locUnknown?Infinity:km(pa))-(pb.locUnknown?Infinity:km(pb))});
+  items.forEach(function(item){var p=P.find(function(place){return place.id===Number(item.dataset.id)}),distance=item.querySelector("small");
+   distance.textContent=p.locUnknown?(L==="en"?"Address to be confirmed":"Indirizzo da confermare"):(L==="en"?"About ":"Circa ")+(km(p)<1?Math.round(km(p)*1000)+" m":km(p).toFixed(1)+" km")+(L==="en"?" from the B&B":" dal B&B");
+   list.appendChild(item);
+  });
+  results.querySelector("h2").textContent=L==="en"?"Places nearest the B&B":"Luoghi più vicini al B&B";
+  results.hidden=false;groups.hidden=true;near.setAttribute("aria-pressed","true");
+ });
  show=function(id){var p=P.find(function(place){return place.id===Number(id)});if(!p)return;baseShow(id);addPlaceActions(p);var closeButton=card.querySelector(".cardclose");if(closeButton)closeButton.setAttribute("aria-label",text("close"));if(p.locUnknown){var badge=card.querySelector(".badge");if(badge)badge.textContent=text("locationPending")}renderRoute()};
  apply=function(){baseApply();var w=words[L];document.getElementById("skipLink").textContent=w.skip;document.getElementById("privacyLink").textContent=w.privacyLink;empty.textContent=w.empty;document.getElementById("map").setAttribute("aria-label",w.map);document.getElementById("chips").setAttribute("aria-label",w.filters);search.setAttribute("aria-label",L==="en"?"Search for a place":"Cerca un luogo");near.setAttribute("aria-label",T[L].near);theme.setAttribute("aria-label",w.theme);document.getElementById("clearTrip").textContent=w.tourClear;document.querySelectorAll(".mk").forEach(function(marker){var p=P.find(function(place){return place.el===marker});if(p)marker.setAttribute("aria-label",pt(p).n)});document.querySelectorAll(".item").forEach(function(item){var p=P.find(function(place){return place.id===Number(item.dataset.id)});if(p&&p.locUnknown){var label=L==="en"?(p.c==="mangiare"?w.placeLabel:w.shopLabel):(p.c==="mangiare"?"Ristorante da indicare":"Negozio da indicare");item.querySelector("span").childNodes[0].nodeValue=label;item.querySelector("small").textContent=L==="en"?"Name and address to be confirmed":"Nome e indirizzo da confermare"}});tips.querySelector("h2").textContent=w.recommendations;tips.querySelector(".intro").textContent=w.recommendationIntro;tips.querySelectorAll(".tip2").forEach(function(entry){var p=P.find(function(place){return place.id===Number(entry.dataset.id)});if(!p)return;entry.querySelector("b").textContent=w.businessLabel;entry.querySelector("p").textContent=w.businessTip;entry.querySelector(".lnk").textContent=T[L].view});if(currentPlace)show(currentPlace.id);renderTour()};
  document.getElementById("themeBtn").setAttribute("aria-label",words[L].theme);
