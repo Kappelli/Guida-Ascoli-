@@ -158,8 +158,9 @@ footer{padding:50px 20px 36px;text-align:center;color:var(--mut);font-size:14px}
     <div class="map mapbox"><div id="map" role="region" aria-label="Mappa di Ascoli Piceno"></div></div>
     <article class="card" id="card" aria-live="polite"></article>
   </div>
+  <section id="routebox" class="routebox" hidden><h2>Ascoli in 2 ore</h2><p>Itinerario essenziale a piedi con partenza dal B&amp;B.</p><div id="steps" class="steps"></div><div class="route-actions"><span id="tourStatus" class="route-status" aria-live="polite"></span><button id="clearTrip" class="lnk" type="button">Azzera itinerario</button></div></section>
   <div id="groups"></div><p id="emptyState" class="empty-state" hidden>Nessun luogo trovato.</p>
-  <section id="routebox" class="routebox" hidden><h2>Ascoli in 2 ore</h2><p>Itinerario essenziale a piedi con partenza dal B&amp;B.</p><div id="steps" class="steps"></div><div class="route-actions"><span id="tourStatus" class="route-status" aria-live="polite"></span><button id="clearTrip" class="lnk" type="button">Azzera itinerario</button></div></section><section class="tips" id="tips"></section>
+  <section class="tips" id="tips"></section>
 </main>
 <section class="wrap privacy" id="privacy"><h2>Privacy e informazioni</h2><p><b>Geolocalizzazione:</b> il sito non richiede la tua posizione all'apertura. Se premi “Usa la mia posizione”, il browser chiede il permesso e le coordinate vengono usate per calcolare il percorso a piedi verso il luogo scelto tramite il servizio di routing utilizzato dalla mappa. Se non concedi il permesso, il percorso resta impostato dal B&amp;B.</p><p><b>Servizi esterni:</b> per funzionare, la pagina carica contenuti da servizi di terzi, che ricevono l'indirizzo IP e i dati tecnici del tuo dispositivo: Google Fonts (caratteri), jsDelivr (libreria della mappa), OpenFreeMap/OpenStreetMap (mappa), Nominatim (ricerca delle coordinate), il servizio di routing OpenStreetMap (percorso a piedi) e Wikimedia Commons (foto e relative informazioni su autore e licenza). La pagina è ospitata su GitHub Pages. Il sito non usa cookie né strumenti di analisi; conserva nel browser solo le coordinate dei luoghi già cercate, per velocizzare le visite successive</p><p><b>Titolare:</b> inserire qui nome/ragione sociale del titolare del B&amp;B e un contatto. Prima della pubblicazione definitiva, completare questo dato.</p><p><b>Nota:</b> questa sezione è un'informativa tecnica di base e non sostituisce una verifica legale specifica del titolare del trattamento.</p></section>
 <div id="sheetOverlay" class="sheet-overlay" aria-hidden="true"></div><footer>B&amp;B nella Torre · Ascoli Piceno · mappa © OpenStreetMap, OpenFreeMap · foto Wikimedia Commons con attribuzione</footer>
@@ -219,8 +220,8 @@ var bm=new maplibregl.Marker({element:mkEl("torre","bnb","B&B nella Torre")}).se
 P.forEach(function(p){
  p.el=mkEl(p.i);p.el.setAttribute("aria-label",p.n);if(p.g||p.locUnknown)p.el.style.visibility="hidden";
  p.mk=new maplibregl.Marker({element:p.el}).setLngLat([p.lo,p.la]).addTo(map);
- p.el.addEventListener("click",function(){selectPlace(p)});
- p.el.addEventListener("keydown",function(e){if(e.key=="Enter"||e.key==" "){e.preventDefault();selectPlace(p)}});
+ p.el.addEventListener("click",function(){window.selectPlace(p)});
+ p.el.addEventListener("keydown",function(e){if(e.key=="Enter"||e.key==" "){e.preventDefault();window.selectPlace(p)}});
  pins[p.id]=p.mk});
 /* posizioni vere dei luoghi, cercate una volta e ricordate */
 function geo(q,cb){var key="geo2:"+q;
@@ -242,15 +243,15 @@ function pSearch(p,q,cb){
  .then(function(r){return r.json()}).then(function(d){var pg=d.query&&d.query.pages,a=pg?Object.keys(pg).map(function(k){return pg[k]}).filter(function(x){return x.imageinfo}).sort(function(x,y){return x.index-y.index}):[];
   if(!a.length)return cb(null);var ii=a[(p.pi||0)%a.length].imageinfo[0],m=ii.extmetadata||{},au=((m.Artist&&m.Artist.value)||"Autore indicato su Commons").replace(/<[^>]*>/g,"").trim(),li=(m.LicenseShortName&&m.LicenseShortName.value)||"licenza su Commons";
   cb({u:ii.thumburl||ii.url,s:ii.descriptionurl,a:au+" · "+li,more:a.length>1})}).catch(function(){cb(null)})}
-function photo(p,cb){if(LOCAL[p.id])return cb(LOCAL[p.id]);if(SRCH[p.id])return pSearch(p,SRCH[p.id],cb);var c=PH[p.id];if(!c)return cb(null);var n=c.length,k=(p.pi||0)%n;
+function photo(p,cb){if(LOCAL[p.id])return cb(LOCAL[p.id]);if(SRCH[p.id])return pSearch(p,SRCH[p.id],cb);var c=PH[p.id];if(!c)return pSearch(p,(p.n||p.q)+" Ascoli Piceno",cb);var n=c.length,k=(p.pi||0)%n;
  (function tr(t){var f=c[(k+t)%n];
   fetch("https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=extmetadata|url&iiurlwidth=900&titles="+encodeURIComponent("File:"+f))
   .then(function(r){return r.json()}).then(function(d){
    var pg=d.query&&d.query.pages,x=pg&&pg[Object.keys(pg)[0]],ii=x&&x.imageinfo&&x.imageinfo[0];
-   if(!ii){if(t+1<n)return tr(t+1);return cb(null)}
+   if(!ii){if(t+1<n)return tr(t+1);return pSearch(p,(p.n||p.q)+" Ascoli Piceno",cb)}
    var m=ii.extmetadata||{},au=((m.Artist&&m.Artist.value)||"Autore indicato su Commons").replace(/<[^>]*>/g,"").trim(),li=(m.LicenseShortName&&m.LicenseShortName.value)||"licenza su Commons";
    cb({u:ii.thumburl||ii.url,s:ii.descriptionurl,a:au+" · "+li,more:n>1})
-  }).catch(function(){if(t+1<n)tr(t+1);else cb(null)})})(0)}
+  }).catch(function(){if(t+1<n)tr(t+1);else pSearch(p,(p.n||p.q)+" Ascoli Piceno",cb)})})(0)}
 function setPhoto(p,x){var sl=document.getElementById("slab");if(!x||!sl||!currentPlace||currentPlace.id!=p.id)return;
  sl.className="slab photo";
  sl.innerHTML='<img alt="'+p.n+'" src="'+x.u+'"><span class="cr">'+(x.s?'<a href="'+x.s+'" target="_blank" rel="noopener">'+x.a+'</a>':x.a)+'</span>'+(x.more?'<button class="alt" type="button" onclick="nextPhoto('+p.id+')">Altra foto</button>':'');
@@ -274,7 +275,7 @@ Object.keys(CAT).forEach(function(c){
  s.innerHTML='<h2>'+CAT[c]+'</h2><div class="list"></div>';
  P.filter(function(p){return p.c==c}).forEach(function(p){
   var b=document.createElement("button");b.className="item";b.dataset.id=p.id;b.innerHTML=ico(p.i,30)+'<span>'+p.n+'<small></small></span>';
-  b.addEventListener("click",function(){selectPlace(p);document.querySelector(".map").scrollIntoView({behavior:"smooth",block:"nearest"})});
+  b.addEventListener("click",function(){window.selectPlace(p);document.querySelector(".map").scrollIntoView({behavior:"smooth",block:"nearest"})});
   s.lastChild.appendChild(b)});
  groups.appendChild(s)});
 function show(id){var p=P.filter(function(x){return x.id==id})[0];for(var k in pins){var e=pins[k].getElement();if(e)e.firstChild.classList.toggle("on",k==id)}card.innerHTML='<button class="cardclose" type="button" aria-label="Chiudi">×</button><div class="slab" id="slab">'+ico(p.i,76)+'</div><div class="body"><span class="tag">'+CAT[p.c]+'</span><h3>'+p.n+'</h3><span class="badge '+(p.id==14?'no':'')+'">'+(p.id==14?'Non accessibile':(p.c=='luoghi'?'Accesso/orari da verificare':'Orari non disponibili'))+'</span><p>'+p.d+'</p><p class="tip">'+p.t+'</p><div class="meta" id="rt">Tocca l’icona sulla mappa per vedere il percorso a piedi.</div></div>';card.classList.add('open');card.querySelector('.cardclose').onclick=function(){card.classList.remove('open')};loadPhoto(p)}
@@ -299,7 +300,7 @@ tips.innerHTML='<h2>I consigli di Daniele</h2><p class="intro">I posti che Danie
   var e=document.createElement("div");e.className="tip2";e.dataset.id=p.id;
   e.innerHTML='<b>'+p.n+'</b><p>'+t[1]+'. '+t[2]+'</p>';
   var b=document.createElement("button");b.className="lnk";b.textContent="Vedi sulla mappa";
-  b.addEventListener("click",function(){selectPlace(p);document.querySelector(".map").scrollIntoView({behavior:"smooth",block:"nearest"})});
+  b.addEventListener("click",function(){window.selectPlace(p);document.querySelector(".map").scrollIntoView({behavior:"smooth",block:"nearest"})});
   e.appendChild(b);d.appendChild(e)});
  tips.lastChild.appendChild(d)});
 
@@ -425,13 +426,15 @@ window.guideLocale=localeBridge;
   if(p.locUnknown){routeActive=false;emptyRoute();renderRoute();return}
   var id=++requestId;renderRoute();
   function getRoute(origin,label){
-   var url="https://routing.openstreetmap.de/routed-foot/route/v1/foot/"+origin[0]+","+origin[1]+";"+p.lo+","+p.la+"?overview=full&geometries=geojson";
+   var url="https://routing.openstreetmap.de/routed-foot/route/v1/foot/"+origin[0]+","+origin[1]+";"+p.lo+","+p.la+"?overview=full&geometries=geojson&alternatives=true";
    fetch(url).then(function(response){if(!response.ok)throw new Error("Routing service returned "+response.status);return response.json()}).then(function(data){
-    if(id!==requestId||!data.routes||!data.routes[0])throw new Error("No walking route returned");
-    var result=data.routes[0];setRouteData({type:"Feature",properties:{},geometry:result.geometry},id);
+    if(id!==requestId)return;
+    if(!data.routes||!data.routes.length)throw new Error("No walking route returned");
+    var result=data.routes.reduce(function(fastest,candidate){return candidate.duration<fastest.duration?candidate:fastest});
+    setRouteData({type:"Feature",properties:{},geometry:result.geometry},id);
     var bounds=new maplibregl.LngLatBounds();result.geometry.coordinates.forEach(function(point){bounds.extend(point)});
     map.fitBounds(bounds,{padding:{top:70,bottom:70,left:50,right:50},maxZoom:17.5});
-    routeInfo={minutes:Math.max(1,Math.round(result.duration/60)),distance:result.distance<1000?Math.round(result.distance/10)*10+" m":(result.distance/1000).toFixed(1).replace(".",",")+" km",label:label};renderRoute();
+    routeInfo={minutes:Math.max(1,Math.round(result.duration/60)),distance:result.distance<1000?Math.round(result.distance/10)*10+" m":(result.distance/1000).toFixed(1).replace(".",",")+" km",label:label};routeActive=false;renderRoute();
    }).catch(function(error){
     if(id!==requestId)return;
     console.warn("Unable to calculate the walking route.",error);
@@ -455,7 +458,7 @@ window.guideLocale=localeBridge;
   if(selectedPlaceId===p.id){clearSelection();return}
   document.querySelectorAll(".mk[aria-pressed='true']").forEach(function(marker){marker.setAttribute("aria-pressed","false")});
   p.el.setAttribute("aria-pressed","true");
-  selectedPlaceId=p.id;show(p.id);
+  selectedPlaceId=p.id;show(p.id);card.classList.add("open");card.scrollTop=0;
   if(p.locUnknown){requestId++;currentPlace=p;emptyRoute();routeInfo=null;routeActive=false;routeStatus(text("locationPending"));return}
   route(p);
   document.querySelectorAll(".tour-stop").forEach(function(stop){stop.removeAttribute("aria-current")});
@@ -500,9 +503,11 @@ window.guideLocale=localeBridge;
   });
   setLine(document.getElementById("clearTrip"),text("tourClear"));
  }
- guide.tour=function(){document.getElementById("routebox").hidden=false;renderTour();document.getElementById("routebox").scrollIntoView({behavior:"smooth",block:"nearest"})};
+ guide.tour=function(){var box=document.getElementById("routebox"),button=document.getElementById("tour");box.hidden=false;button.setAttribute("aria-expanded","true");renderTour();box.scrollIntoView({behavior:"smooth",block:"start"})};
  document.getElementById("tour").onclick=guide.tour;
- document.getElementById("clearTrip").addEventListener("click",function(){clearSelection();document.getElementById("routebox").hidden=true});
+ document.getElementById("tour").setAttribute("aria-controls","routebox");
+ document.getElementById("tour").setAttribute("aria-expanded","false");
+ document.getElementById("clearTrip").addEventListener("click",function(){clearSelection();document.getElementById("routebox").hidden=true;document.getElementById("tour").setAttribute("aria-expanded","false")});
  apply=function(){baseApply();var w=words[L];document.getElementById("skipLink").textContent=w.skip;document.getElementById("privacyLink").textContent=w.privacyLink;empty.textContent=w.empty;document.getElementById("map").setAttribute("aria-label",w.map);document.getElementById("chips").setAttribute("aria-label",w.filters);search.setAttribute("aria-label",L==="en"?"Search for a place":"Cerca un luogo");near.setAttribute("aria-label",T[L].near);theme.setAttribute("aria-label",w.theme);document.getElementById("clearTrip").textContent=w.tourClear;card.querySelectorAll(".cardclose").forEach(function(button){button.setAttribute("aria-label",w.close)});document.querySelectorAll(".mk").forEach(function(marker){var p=P.find(function(place){return place.el===marker});if(p)marker.setAttribute("aria-label",pt(p).n)});document.querySelectorAll(".item").forEach(function(item){var p=P.find(function(place){return place.id===Number(item.dataset.id)});if(p&&p.locUnknown){var label=L==="en"?(p.c==="mangiare"?w.placeLabel:w.shopLabel):(p.c==="mangiare"?"Ristorante da indicare":"Negozio da indicare");item.querySelector("span").childNodes[0].nodeValue=label;item.querySelector("small").textContent=L==="en"?"Name and address to be confirmed":"Nome e indirizzo da confermare"}});tips.querySelector("h2").textContent=w.recommendations;tips.querySelector(".intro").textContent=w.recommendationIntro;tips.querySelectorAll(".tip2").forEach(function(entry){var p=P.find(function(place){return place.id===Number(entry.dataset.id)});if(!p)return;entry.querySelector("b").textContent=w.businessLabel;entry.querySelector("p").textContent=w.businessTip;entry.querySelector(".lnk").textContent=T[L].view});renderTour()};
  apply();
  search.oninput=function(){var query=this.value.trim().toLocaleLowerCase(L),visible=0;document.querySelectorAll(".item").forEach(function(item){var p=P.find(function(place){return place.id===Number(item.dataset.id)}),z=pt(p),category=L==="en"?({luoghi:"landmarks",mangiare:"food",acquisti:"shopping"}[p.c]):CAT[p.c],textToSearch=[z.n,z.d,z.t,category].join(" ").toLocaleLowerCase(L),hidden=!!query&&!textToSearch.includes(query);item.classList.toggle("hide",hidden);if(!hidden)visible++});empty.hidden=visible>0};
@@ -514,7 +519,7 @@ window.guideLocale=localeBridge;
  var localeApply=apply;
  apply=function(){var box=document.getElementById("routebox"),wasOpen=!box.hidden,place=currentPlace;box.hidden=true;currentPlace=null;localeApply();currentPlace=place;box.hidden=!wasOpen;if(place)show(place.id);renderTour()};
  var enhancedApply=guide.apply;
- guide.apply=function(){var box=document.getElementById("routebox"),wasOpen=!box.hidden,place=currentPlace;box.hidden=true;currentPlace=null;enhancedApply();currentPlace=place;box.hidden=!wasOpen;if(place)show(place.id);renderTour();localizeMapControls()};
+ guide.apply=function(){var box=document.getElementById("routebox"),tourWasOpen=!box.hidden,cardWasVisible=card.classList.contains("open"),place=cardWasVisible&&selectedPlaceId!==null?P.find(function(item){return item.id===selectedPlaceId}):null;currentPlace=null;enhancedApply();currentPlace=place;if(place)show(place.id);box.hidden=!tourWasOpen;renderTour();localizeMapControls()};
  document.getElementById("lang").onclick=function(){L=L==="it"?"en":"it";guide.lang=L;document.documentElement.lang=L;guide.apply()};
  show(1);guide.close();selectedPlaceId=null;currentPlace=null;routeActive=false;routeInfo=null;emptyRoute();
 })();
