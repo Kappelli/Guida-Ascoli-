@@ -405,7 +405,7 @@ window.guideLocale=localeBridge;
   node.replaceChildren();
   if(!routeInfo){node.textContent=routeActive?text("calculating"):text("tap");return}
   var summary=document.createElement("b");summary.textContent=routeInfo.minutes+" "+text("min")+" "+text("walk")+" · "+routeInfo.distance;node.appendChild(summary);
-  var origin=document.createElement("span");origin.className="route-status";origin.textContent=text("from")+": "+routeInfo.label;node.appendChild(origin);
+  var origin=document.createElement("span");origin.className="route-status";origin.textContent=text("from")+": "+routeInfo.label+" → "+pt(currentPlace).n;node.appendChild(origin);
   var actions=document.createElement("div");actions.className="route-actions";
   var switchMode=document.createElement("button");switchMode.type="button";switchMode.className="lnk";switchMode.textContent=routeMode==="bnb"?text("useLocation"):text("useBnb");
   switchMode.addEventListener("click",function(){setMode(routeMode==="bnb"?"me":"bnb")});actions.appendChild(switchMode);
@@ -458,7 +458,7 @@ window.guideLocale=localeBridge;
   p.el.setAttribute("aria-pressed","true");
   selectedPlaceId=p.id;show(p.id);card.classList.add("open");card.scrollTop=0;
   if(p.locUnknown){requestId++;currentPlace=p;emptyRoute();routeInfo=null;routeActive=false;routeStatus(text("locationPending"));return}
-  route(p);
+  route(p,"bnb");
   document.querySelectorAll(".tour-stop").forEach(function(stop){stop.removeAttribute("aria-current")});
   var tourStop=document.querySelector('.tour-stop[data-place="'+p.id+'"]');if(tourStop)tourStop.setAttribute("aria-current","step");
  };
