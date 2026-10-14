@@ -20,6 +20,19 @@
         "focus": true,
         "panel": "dedicated"
       }
+    },
+    {
+      "label": "Avvia Codex",
+      "type": "process",
+      "command": "codex",
+      "presentation": {
+        "reveal": "always",
+        "focus": false,
+        "panel": "dedicated"
+      },
+      "runOptions": {
+        "runOn": "folderOpen"
+      }
     }
   ]
 }
