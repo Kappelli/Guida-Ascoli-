@@ -123,6 +123,17 @@ footer{padding:50px 20px 36px;text-align:center;color:var(--mut);font-size:14px}
 @media(max-width:820px){.card{will-change:transform;overscroll-behavior:contain}.card.open{animation:sheet-arrive .34s cubic-bezier(.2,.78,.25,1) both}.card .slab,.card .body{animation-duration:.4s}}
 @keyframes sheet-arrive{from{box-shadow:0 -15px 42px #0000}to{box-shadow:0 -15px 42px #0005}}
 @media(prefers-reduced-motion:reduce){.card .slab,.card .body,.slab.photo img,.card.open{animation:none!important}}
+/* Riduce il lavoro di rendering e le animazioni sui telefoni. */
+@media(max-width:820px){
+ html{scroll-behavior:auto!important}
+ body{background-image:none}
+ .sheet-overlay{-webkit-backdrop-filter:none;backdrop-filter:none}
+ .card{transition:transform .2s ease-out;box-shadow:0 -8px 24px #0003}
+ .card.open{animation:none!important}
+ .card .slab,.card .body,.slab.photo img{animation:none!important}
+ .slab{background-image:none}
+}
+@media(max-width:430px){#map{height:52dvh;min-height:340px}}
 </style>
 </head>
 <body><a class="skip-link" href="#map" id="skipLink">Vai alla mappa</a>
@@ -266,7 +277,7 @@ var routeMode="bnb", currentPlace=null;
 function route(p,mode){
  currentPlace=p;if(mode)routeMode=mode;
  var rt=document.getElementById("rt");if(rt)rt.textContent="Calcolo il percorso a piedi…";
- function go(o,lab){fetch("https://routing.openstreetmap.de/routed-foot/route/v1/foot/"+o[0]+","+o[1]+";"+p.lo+","+p.la+"?overview=full&geometries=geojson").then(function(r){return r.json()}).then(function(d){var r0=d.routes&&d.routes[0];if(!r0)throw 0;map.getSource("route").setData({type:"Feature",geometry:r0.geometry});var b=new maplibregl.LngLatBounds();r0.geometry.coordinates.forEach(function(c){b.extend(c)});map.fitBounds(b,{padding:{top:70,bottom:70,left:50,right:50},maxZoom:17.5});var m=Math.max(1,Math.round(r0.duration/60)),k=r0.distance<1000?(Math.round(r0.distance/10)*10)+" m":(r0.distance/1000).toFixed(1).replace(".",",")+" km";var t=document.getElementById("rt");if(!t)return;t.innerHTML="<b>"+m+" min a piedi</b> · "+k+"<br>Partenza: "+lab+"<br><button class=\"lnk\" id=\"routeSwitch\">"+(routeMode==="bnb"?"Usa la mia posizione":"Torna alla partenza del B&B")+"</button>";document.getElementById("routeSwitch").onclick=function(){route(p,routeMode==="bnb"?"me":"bnb")};}).catch(function(){var t=document.getElementById("rt");if(t)t.textContent="Percorso non disponibile in questo momento.";map.flyTo({center:[p.lo,p.la],zoom:17})})}
+ function go(o,lab){fetch("https://routing.openstreetmap.de/routed-foot/route/v1/foot/"+o[0]+","+o[1]+";"+p.lo+","+p.la+"?overview=full&geometries=geojson").then(function(r){return r.json()}).then(function(d){var r0=d.routes&&d.routes[0];if(!r0)throw 0;map.getSource("route").setData({type:"Feature",geometry:r0.geometry});var b=new maplibregl.LngLatBounds();r0.geometry.coordinates.forEach(function(c){b.extend(c)});map.fitBounds(b,{padding:{top:70,bottom:70,left:50,right:50},maxZoom:17.5});var m=Math.max(1,Math.round(r0.duration/60)),k=r0.distance<1000?(Math.round(r0.distance/10)*10)+" m":(r0.distance/1000).toFixed(1).replace(".",",")+" km";var t=document.getElementById("rt");if(!t)return;t.innerHTML="<b>"+m+" min a piedi</b> · "+k+"<br>Partenza: "+lab+"<br><button class=\"lnk\" id=\"routeSwitch\">"+(routeMode==="bnb"?"Usa la mia posizione":"Torna alla partenza del B&B")+"</button>";document.getElementById("routeSwitch").onclick=function(){route(p,routeMode==="bnb"?"me":"bnb")};}).catch(function(){var t=document.getElementById("rt");if(t)t.textContent="Percorso non disponibile in questo momento.";map.flyTo({center:[p.lo,p.la],zoom:17,duration:matchMedia('(max-width: 820px)').matches?280:700})})}
  if(routeMode==="bnb"){go(bnbPos,"B&B nella Torre");return}
  if(!navigator.geolocation){routeMode="bnb";go(bnbPos,"B&B nella Torre");return}
  navigator.geolocation.getCurrentPosition(function(g){var me=[g.coords.longitude,g.coords.latitude];if(!um){var d=document.createElement("div");d.className="me";um=new maplibregl.Marker({element:d}).setLngLat(me).addTo(map)}else um.setLngLat(me);go(me,"la tua posizione");var st=document.getElementById("locStatus");if(st)st.textContent="Partenza: la tua posizione";},function(){routeMode="bnb";var st=document.getElementById("locStatus");if(st)st.textContent="Posizione non concessa · uso il B&B";go(bnbPos,"B&B nella Torre")},{enableHighAccuracy:true,timeout:10000,maximumAge:30000})}
@@ -449,12 +460,12 @@ window.guideLocale=localeBridge;
     routeInfo={minutes:Math.max(1,Math.round(result.duration/60)),distance:kilometers+" km",label:label};routeActive=false;renderRoute();
     setRouteData({type:"Feature",properties:{},geometry:result.geometry},id);
     var bounds=new maplibregl.LngLatBounds();result.geometry.coordinates.forEach(function(point){bounds.extend(point)});
-    try{map.fitBounds(bounds,{padding:{top:70,bottom:70,left:50,right:50},maxZoom:17.5})}
+    try{map.fitBounds(bounds,{padding:{top:70,bottom:70,left:50,right:50},maxZoom:17.5,duration:matchMedia('(max-width: 820px)').matches?280:700})}
     catch(error){console.warn("Walking route found, but the map could not zoom to it.",error)}
    }).catch(function(error){
     if(id!==requestId)return;
     console.warn("Unable to calculate the walking route.",error);
-    routeActive=false;routeStatus(text("unavailable"));map.flyTo({center:[p.lo,p.la],zoom:17});
+    routeActive=false;routeStatus(text("unavailable"));map.flyTo({center:[p.lo,p.la],zoom:17,duration:matchMedia('(max-width: 820px)').matches?280:700});
    });
   }
   if(routeMode==="bnb"){getRoute(bnbPos,"B&B nella Torre");return}
@@ -485,7 +496,7 @@ window.guideLocale=localeBridge;
   document.querySelectorAll(".mk[aria-pressed='true']").forEach(function(marker){marker.setAttribute("aria-pressed","false")});
   Object.keys(pins).forEach(function(id){var el=pins[id].getElement();if(el&&el.firstChild)el.firstChild.classList.remove("on")});
   document.querySelectorAll(".tour-stop[aria-current]").forEach(function(stop){stop.removeAttribute("aria-current")});
-  card.replaceChildren();guide.close();map.flyTo({center:AC,zoom:15.4});
+  card.replaceChildren();guide.close();map.flyTo({center:AC,zoom:15.4,duration:matchMedia('(max-width: 820px)').matches?280:700});
   setLine(document.getElementById("locStatus"),text("routeCleared"));
   setLine(document.getElementById("tourStatus"),text("routeCleared"));
  }
