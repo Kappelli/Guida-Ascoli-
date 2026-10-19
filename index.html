@@ -377,8 +377,8 @@ window.guideLocale=localeBridge;
  window.addEventListener('resize',function(){if(innerWidth>820){document.body.classList.remove('sheet-open');document.getElementById('sheetOverlay').classList.remove('open')}});
  document.getElementById('lang').addEventListener('click',function(){setTimeout(function(){var en=document.documentElement.lang==='en';theme.setAttribute('aria-label',en?'Change theme':'Cambia tema');empty.textContent=en?'No places found.':'Nessun luogo trovato.';search.setAttribute('aria-label',en?'Search for a place':'Cerca un luogo')},0)});
  var words={
-  it:{skip:"Vai alla mappa",privacyLink:"Privacy",empty:"Nessun luogo trovato.",map:"Mappa di Ascoli Piceno",filters:"Filtra per categoria",min:"min",details:"Apri la scheda del luogo",mapSearch:"Cerca indirizzo e indicazioni su Google Maps",reset:"Azzera il percorso",clear:"Chiudi scheda e azzera il percorso",close:"Chiudi scheda del luogo",calculating:"Calcolo del percorso a piedi…",unavailable:"Percorso non disponibile in questo momento.",tap:"Seleziona un luogo per vedere il percorso a piedi.",locationPending:"Posizione da confermare: apri la mappa per cercare attività in zona.",from:"Partenza",walk:"a piedi",useLocation:"Usa la mia posizione",useBnb:"Torna alla partenza del B&B",photoNext:"Altra foto",photoAlt:"Foto di",recommendations:"Indicazioni per mangiare e fare acquisti",recommendationIntro:"Le attività commerciali e i relativi indirizzi devono essere confermati prima di consigliare un locale specifico.",businessLabel:"Attività da indicare",businessTip:"Il nome e l’indirizzo non sono ancora stati forniti. Usa la ricerca su Google Maps per visualizzare le attività presenti in centro.",placeLabel:"Locale da indicare",shopLabel:"Negozio da indicare",tourStatus:"Itinerario a piedi · circa 2 ore e 30, soste comprese. La traccia completa è visibile sulla mappa.",tourClear:"Azzera itinerario",routeCleared:"Percorso azzerato · partenza dal B&B.",theme:"Cambia tema"},
-  en:{skip:"Skip to map",privacyLink:"Privacy",empty:"No places found.",map:"Map of Ascoli Piceno",filters:"Filter by category",min:"min",details:"Open place details",mapSearch:"Search address and directions on Google Maps",reset:"Clear route",clear:"Close details and clear route",close:"Close place details",calculating:"Calculating walking route…",unavailable:"The route is not available right now.",tap:"Select a place to see the walking route.",locationPending:"Location not confirmed: open the map to search for nearby businesses.",from:"Starting point",walk:"on foot",useLocation:"Use my location",useBnb:"Return to the B&B starting point",photoNext:"More photos",photoAlt:"Photo of",recommendations:"Food and shopping guide",recommendationIntro:"Business names and addresses need to be confirmed before we can recommend specific places.",businessLabel:"Business to be added",businessTip:"The name and address have not been provided yet. Search Google Maps to see businesses in the historic centre.",placeLabel:"Restaurant to be added",shopLabel:"Shop to be added",tourStatus:"Walking itinerary · about 2 hours 30 minutes, including stops. The full route is shown on the map.",tourClear:"Reset itinerary",routeCleared:"Route cleared · starting point is the B&B.",theme:"Change theme"}
+  it:{skip:"Vai alla mappa",privacyLink:"Privacy",empty:"Nessun luogo trovato.",map:"Mappa di Ascoli Piceno",filters:"Filtra per categoria",min:"min",details:"Apri la scheda del luogo",mapSearch:"Cerca indirizzo e indicazioni su Google Maps",reset:"Azzera il percorso",clear:"Chiudi scheda e azzera il percorso",close:"Chiudi scheda del luogo",calculating:"Calcolo del percorso a piedi…",unavailable:"Percorso non disponibile in questo momento.",tap:"Seleziona un luogo per vedere il percorso a piedi.",locationPending:"Posizione da confermare: apri la mappa per cercare attività in zona.",from:"Partenza",walk:"a piedi",useLocation:"Usa la mia posizione",useBnb:"Torna alla partenza del B&B",photoNext:"Altra foto",photoAlt:"Foto di",recommendations:"Indicazioni per mangiare e fare acquisti",recommendationIntro:"Le attività commerciali e i relativi indirizzi devono essere confermati prima di consigliare un locale specifico.",businessLabel:"Attività da indicare",businessTip:"Il nome e l’indirizzo non sono ancora stati forniti. Usa la ricerca su Google Maps per visualizzare le attività presenti in centro.",placeLabel:"Locale da indicare",shopLabel:"Negozio da indicare",tourStatus:"Itinerario a piedi · circa 2 ore e 30, soste comprese. La traccia selezionata è visibile sulla mappa.",tourClear:"Azzera itinerario",routeCleared:"Percorso azzerato · partenza dal B&B.",theme:"Cambia tema"},
+  en:{skip:"Skip to map",privacyLink:"Privacy",empty:"No places found.",map:"Map of Ascoli Piceno",filters:"Filter by category",min:"min",details:"Open place details",mapSearch:"Search address and directions on Google Maps",reset:"Clear route",clear:"Close details and clear route",close:"Close place details",calculating:"Calculating walking route…",unavailable:"The route is not available right now.",tap:"Select a place to see the walking route.",locationPending:"Location not confirmed: open the map to search for nearby businesses.",from:"Starting point",walk:"on foot",useLocation:"Use my location",useBnb:"Return to the B&B starting point",photoNext:"More photos",photoAlt:"Photo of",recommendations:"Food and shopping guide",recommendationIntro:"Business names and addresses need to be confirmed before we can recommend specific places.",businessLabel:"Business to be added",businessTip:"The name and address have not been provided yet. Search Google Maps to see businesses in the historic centre.",placeLabel:"Restaurant to be added",shopLabel:"Shop to be added",tourStatus:"Walking itinerary · about 2 hours 30 minutes, including stops. The selected route is shown on the map.",tourClear:"Reset itinerary",routeCleared:"Route cleared · starting point is the B&B.",theme:"Change theme"}
  };
  Object.assign(T.it,{intro:words.it.recommendationIntro,pending:"Nome e indirizzo dell’attività da confermare.",tourintro:words.it.tourStatus});
  Object.assign(T.en,{intro:words.en.recommendationIntro,pending:"Business name and address to be confirmed.",tourintro:words.en.tourStatus});
@@ -493,7 +493,8 @@ window.guideLocale=localeBridge;
   },{enableHighAccuracy:true,timeout:10000,maximumAge:30000});
  };
  window.selectPlace=function(p,source){
-  if(tourActive){tourActive=false;requestId++;routeInfo=null;routeActive=false;var itinerary=document.getElementById("routebox");itinerary.hidden=true;document.getElementById("tour").setAttribute("aria-expanded","false");emptyRoute()}
+  var itinerary=document.getElementById("routebox");
+  if(tourActive||!itinerary.hidden){tourActive=false;requestId++;routeInfo=null;routeActive=false;itinerary.hidden=true;document.getElementById("tour").setAttribute("aria-expanded","false");emptyRoute()}
   if(selectedPlaceId===p.id&&source==="map"){clearSelection();return}
   document.querySelectorAll(".mk[aria-pressed='true']").forEach(function(marker){marker.setAttribute("aria-pressed","false")});
   p.el.setAttribute("aria-pressed","true");
@@ -530,7 +531,7 @@ window.guideLocale=localeBridge;
   var box=document.getElementById("routebox"),steps=document.getElementById("steps"),status=document.getElementById("tourStatus");
   if(box.hidden)return;
   box.querySelector("h2").textContent=T[L].tour;
-  box.querySelector("p").textContent=text("tourStatus");setLine(status,routeInfo?text("tourStatus"):(routeActive?text("calculating"):""));
+  box.querySelector("p").textContent=text("tourStatus");var target=selectedPlaceId===null?null:P.find(function(place){return place.id===selectedPlaceId});setLine(status,routeInfo?text("tourStatus")+(target?" → "+pt(target).n:"")+" · "+routeInfo.distance:(routeActive?text("calculating"):""));
   steps.className="tour-list";steps.replaceChildren();
   TD.forEach(function(stop,index){
    var p=P.find(function(place){return place.id===stop[0]}),z=pt(p),button=document.createElement("button");
@@ -540,28 +541,35 @@ window.guideLocale=localeBridge;
    button.querySelector("small").textContent=L==="en"?stop[3]:stop[2];
    button.lastElementChild.textContent=stop[1]+" "+text("min");
    if(selectedPlaceId===p.id)button.setAttribute("aria-current","step");
-   button.addEventListener("click",function(){window.selectPlace(p,"list")});
+   button.addEventListener("click",function(){buildItinerary(index+1)});
    steps.appendChild(button);
   });
   setLine(document.getElementById("clearTrip"),text("tourClear"));
  }
- guide.tour=function(){
+ function buildItinerary(stopCount){
   var box=document.getElementById("routebox"),button=document.getElementById("tour"),status=document.getElementById("tourStatus");
-  if(tourActive){tourActive=false;requestId++;routeActive=false;routeInfo=null;box.hidden=true;button.setAttribute("aria-expanded","false");emptyRoute();setLine(status,text("routeCleared"));map.flyTo({center:AC,zoom:15.4,duration:300});return}
-  tourActive=true;requestId++;var id=requestId;routeMode="bnb";selectedPlaceId=null;currentPlace=null;routeInfo=null;routeActive=true;
+  stopCount=Math.max(1,Math.min(TD.length,stopCount));tourActive=true;requestId++;var id=requestId;routeMode="bnb";selectedPlaceId=TD[stopCount-1][0];currentPlace=null;routeInfo=null;routeActive=true;
   document.querySelectorAll(".mk[aria-pressed='true']").forEach(function(marker){marker.setAttribute("aria-pressed","false")});
+  Object.keys(pins).forEach(function(key){var marker=pins[key].getElement();if(marker&&marker.firstChild)marker.firstChild.classList.remove("on")});
+  var activePlace=P.find(function(place){return place.id===selectedPlaceId});if(activePlace){activePlace.el.setAttribute("aria-pressed","true");activePlace.el.firstChild.classList.add("on")}
   card.replaceChildren();guide.close();emptyRoute();box.hidden=false;button.setAttribute("aria-expanded","true");renderTour();setLine(status,text("calculating"));
-  var coordinates=[bnbPos].concat(TD.map(function(stop){var place=P.find(function(item){return item.id===stop[0]});return[place.lo,place.la]}));
+  var coordinates=[bnbPos].concat(TD.slice(0,stopCount).map(function(stop){var place=P.find(function(item){return item.id===stop[0]});return[place.lo,place.la]}));
   var url="https://routing.openstreetmap.de/routed-foot/route/v1/foot/"+coordinates.map(function(point){return point[0]+","+point[1]}).join(";")+"?overview=full&geometries=geojson&steps=false";
   fetch(url).then(function(response){if(!response.ok)throw new Error("Routing service returned "+response.status);return response.json()}).then(function(data){
    if(id!==requestId||!tourActive)return;if(!data.routes||!data.routes.length)throw new Error("No walking itinerary returned");
    var result=data.routes[0],geometry={type:"Feature",properties:{},geometry:result.geometry},bounds=new maplibregl.LngLatBounds();
    result.geometry.coordinates.forEach(function(point){bounds.extend(point)});
    function draw(){if(id!==requestId||!tourActive)return;try{ensureRouteLayer();map.getSource("route").setData(geometry);map.fitBounds(bounds,{padding:{top:60,bottom:80,left:48,right:48},maxZoom:15.6,duration:matchMedia("(max-width: 820px)").matches?350:700})}catch(error){console.warn("Walking itinerary found, but it could not be drawn on the map.",error)}}
-   routeInfo={minutes:Math.max(1,Math.round(result.duration/60)),distance:(result.distance/1000).toFixed(1)+" km",label:"itinerary"};routeActive=false;renderTour();setLine(status,text("tourStatus")+" · "+routeInfo.distance);
+   routeInfo={minutes:Math.max(1,Math.round(result.duration/60)),distance:(result.distance/1000).toFixed(1)+" km",label:"itinerary"};routeActive=false;renderTour();
    if(map.isStyleLoaded())draw();else map.once("style.load",draw);
    document.querySelector(".map").scrollIntoView({behavior:"smooth",block:"center"});
-  }).catch(function(error){if(id!==requestId||!tourActive)return;console.warn("Unable to calculate the walking itinerary.",error);routeActive=false;setLine(status,text("unavailable"));renderTour()});
+  }).catch(function(error){if(id!==requestId||!tourActive)return;console.warn("Unable to calculate the walking itinerary.",error);routeActive=false;renderTour();setLine(status,text("unavailable"))});
+ }
+ guide.tour=function(){
+  var box=document.getElementById("routebox"),button=document.getElementById("tour"),status=document.getElementById("tourStatus");
+  if(box.hidden){box.hidden=false;button.setAttribute("aria-expanded","true");buildItinerary(TD.length);return}
+  if(tourActive){tourActive=false;requestId++;routeActive=false;routeInfo=null;selectedPlaceId=null;emptyRoute();Object.keys(pins).forEach(function(key){var marker=pins[key].getElement();if(marker&&marker.firstChild)marker.firstChild.classList.remove("on")});document.querySelectorAll(".mk[aria-pressed='true']").forEach(function(marker){marker.setAttribute("aria-pressed","false")});renderTour();setLine(status,text("routeCleared"));return}
+  buildItinerary(TD.length);
  };
  document.getElementById("tour").onclick=guide.tour;
  document.getElementById("tour").setAttribute("aria-controls","routebox");
