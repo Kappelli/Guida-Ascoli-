@@ -159,6 +159,8 @@ footer{padding:50px 20px 36px;text-align:center;color:var(--mut);font-size:14px}
 <symbol id="pietro" viewBox="0 0 24 24"><path d="M2 20h20M3 20V12l6-6 6 6v8M7 20v-4l2-3 2 3v4M17 20V9h4v11M17 9l2-5 2 5M19 12v3"/><circle cx="9" cy="10.2" r="1.2"/></symbol>
 <symbol id="saladini" viewBox="0 0 24 24"><path d="M2 20h20M4 20V6h16v14M3 6h18M3 4.3h18M7 8.5h2v3H7zM11 8.5h2v3h-2zM15 8.5h2v3h-2zM7 14h2v3H7zM15 14h2v3h-2zM10.5 20v-3.5a1.5 1.5 0 0 1 3 0V20"/></symbol>
 <symbol id="chiostro" viewBox="0 0 24 24"><path d="M2 20h20M3 9h18M3 9v11M21 9v11M5 20v-7M9 20v-7M15 20v-7M19 20v-7M5 13a2 2 0 0 1 4 0M15 13a2 2 0 0 1 4 0M10.5 20v-3h3v3M10 17l2-1.5 2 1.5"/></symbol>
+<symbol id="teatro" viewBox="0 0 24 24"><path d="M3 20h18M4 18a8 8 0 0 1 16 0M6 17a6 6 0 0 1 12 0M8 16a4 4 0 0 1 8 0M10 15a2 2 0 0 1 4 0M5 9h14M7 9V6h10v3M9 6V4h6v2"/></symbol>
+<symbol id="santemidio" viewBox="0 0 24 24"><path d="M3 20h18M5 20V9h14v11M4 9h16L12 3 4 9zM10 20v-5a2 2 0 0 1 4 0v5M8 12h.01M16 12h.01M12 2v4M10 4h4"/></symbol>
 </defs></svg>
 
 <nav><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#torre"/></svg>B&amp;B nella Torre</b><span><button class="theme-btn" id="themeBtn" type="button" aria-label="Cambia tema">◐</button> <button class="go lang-btn" id="lang" type="button" aria-label="Switch to English">EN</button> <a href="#privacy" id="privacyLink">Privacy</a></span></nav>
@@ -196,6 +198,8 @@ var P=[
 {id:13,g:"Chiesa di San Pietro Martire, Ascoli Piceno",c:"luoghi",i:"pietro",n:"Chiesa di San Pietro Martire",la:42.8531,lo:13.5762,ok:0,d:"La chiesa più ampia della città: gotica, costruita dai domenicani, conserva il reliquario della Santa Spina.",t:"Consiglio da compilare.",q:"Chiesa di San Pietro Martire, Ascoli Piceno"},
 {id:14,g:"Palazzo Saladini Pilastri, Ascoli Piceno",c:"luoghi",i:"saladini",n:"Palazzo Saladini Pilastri",la:42.85552,lo:13.58124,ok:1,d:"Ex monastero benedettino, poi dimora dei conti Saladini Pilastri: oggi è del Comune ed è stato restaurato, con un grande giardino.",t:"Non accessibile fino all'apertura di gennaio.",q:"Palazzo Saladini Pilastri, Ascoli Piceno"},
 {id:15,g:"Chiostro di San Francesco, Ascoli Piceno",c:"luoghi",i:"chiostro",n:"Chiostro di San Francesco",la:42.8549,lo:13.5761,ok:0,d:"Il chiostro annesso alla chiesa di San Francesco, a pochi passi dalla piazza.",t:"Consiglio da compilare.",q:"Chiostro di San Francesco, Ascoli Piceno"},
+{id:16,c:"luoghi",i:"teatro",n:"Teatro Romano",la:42.85415,lo:13.57805,ok:0,d:"I resti del teatro romano raccontano le origini antiche di Ascoli Piceno.",t:"Un piccolo Colosseo nel cuore della città: verifica sul posto accesso e condizioni di visita.",q:"Teatro Romano, Ascoli Piceno"},
+{id:17,c:"luoghi",i:"santemidio",n:"Tempietto di Sant’Emidio Rosso",la:42.85642,lo:13.58375,ok:0,d:"Il tempietto dedicato a Sant’Emidio Rosso, vicino a Porta Solestà.",t:"Una breve tappa da abbinare alla passeggiata verso Porta Solestà.",q:"Tempietto di Sant'Emidio Rosso, Ascoli Piceno"},
 {id:6,c:"mangiare",i:"mangiare",n:"Ristorante 1",la:42.855,lo:13.5745,ok:0,d:"Scheda da compilare: tipo di cucina e piatto da assaggiare.",t:"Perché lo consigliamo. Orari, prezzi, telefono.",q:"ristorante Ascoli Piceno centro"},
 {id:7,c:"mangiare",i:"mangiare",n:"Ristorante 2",la:42.8538,lo:13.5765,ok:0,d:"Scheda da compilare: le olive all'ascolana meritano un racconto.",t:"Perché lo consigliamo. Orari, prezzi, telefono.",q:"ristorante Ascoli Piceno centro"},
 {id:8,c:"mangiare",i:"mangiare",n:"Ristorante 3",la:42.854,lo:13.5738,ok:0,d:"Scheda da compilare.",t:"Perché lo consigliamo. Orari, prezzi, telefono.",q:"ristorante Ascoli Piceno centro"},
@@ -577,6 +581,27 @@ window.guideLocale=localeBridge;
  guide.apply=function(){var box=document.getElementById("routebox"),tourWasOpen=!box.hidden,cardWasVisible=card.classList.contains("open"),place=cardWasVisible&&selectedPlaceId!==null?P.find(function(item){return item.id===selectedPlaceId}):null;currentPlace=null;enhancedApply();currentPlace=place;if(place)show(place.id);box.hidden=!tourWasOpen;renderTour();localizeMapControls()};
  document.getElementById("lang").onclick=function(){L=L==="it"?"en":"it";guide.lang=L;document.documentElement.lang=L;guide.apply()};
  guide.close();selectedPlaceId=null;currentPlace=null;routeActive=false;routeInfo=null;emptyRoute();
+ // La geolocalizzazione cambia il punto di partenza; non deve selezionare un luogo da sola.
+ setMode=function(mode){
+  routeMode=mode;var status=document.getElementById("locStatus");
+  if(mode==="bnb"){setLine(status,T[L].start);if(currentPlace&&!currentPlace.locUnknown)route(currentPlace,"bnb");return}
+  if(currentPlace&&!currentPlace.locUnknown){route(currentPlace,"me");return}
+  if(!navigator.geolocation){setLine(status,L==="en"?"Location unavailable · using the B&B":"Posizione non disponibile · uso il B&B");routeMode="bnb";return}
+  setLine(status,L==="en"?"Finding your location…":"Ricerca della posizione…");
+  navigator.geolocation.getCurrentPosition(function(position){
+   var point=[position.coords.longitude,position.coords.latitude];
+   if(!um){var marker=document.createElement("div");marker.className="me";um=new maplibregl.Marker({element:marker}).setLngLat(point).addTo(map)}else um.setLngLat(point);
+   setLine(status,L==="en"?"Starting point: your location":"Partenza: la tua posizione");
+   if(currentPlace&&!currentPlace.locUnknown)route(currentPlace,"me");else map.flyTo({center:point,zoom:16,duration:300});
+  },function(){routeMode="bnb";setLine(status,L==="en"?"Location unavailable · using the B&B":"Posizione non disponibile · uso il B&B");if(currentPlace&&!currentPlace.locUnknown)route(currentPlace,"bnb")},{enableHighAccuracy:true,timeout:10000,maximumAge:30000});
+ };
+ // Lo stesso gesto verso il basso chiude le schede su telefono, lasciando
+ // intatto lo scorrimento verticale del contenuto quando si legge.
+ var touchStartY=null,touchStartX=null;
+ card.addEventListener("touchstart",function(event){if(event.touches.length!==1)return;touchStartY=event.touches[0].clientY;touchStartX=event.touches[0].clientX},{passive:true});
+ card.addEventListener("touchend",function(event){if(touchStartY===null||!event.changedTouches.length)return;var dy=event.changedTouches[0].clientY-touchStartY,dx=event.changedTouches[0].clientX-touchStartX;if(dy>90&&Math.abs(dy)>Math.abs(dx)&&card.scrollTop<=0&&innerWidth<=820)close();touchStartY=null;touchStartX=null},{passive:true});
+ E[16]=['Roman Theatre','Remains of the Roman theatre recall Ascoli Piceno’s ancient origins.','A small Colosseum in the heart of the city; check access and visiting conditions on site.'];
+ E[17]=['Little Temple of Sant’Emidio Rosso','A small temple dedicated to Sant’Emidio Rosso, near Porta Solestà.','A brief stop to add to a walk towards Porta Solestà.'];
 })();
 </script>
 </body>
