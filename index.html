@@ -555,7 +555,7 @@ window.guideLocale=localeBridge;
   Object.keys(pins).forEach(function(key){var marker=pins[key].getElement();if(marker&&marker.firstChild)marker.firstChild.classList.remove("on")});
   var activePlace=P.find(function(place){return place.id===selectedPlaceId});if(activePlace){activePlace.el.setAttribute("aria-pressed","true");activePlace.el.firstChild.classList.add("on")}
   card.replaceChildren();guide.close();emptyRoute();box.hidden=false;button.setAttribute("aria-expanded","true");renderTour();setLine(status,text("calculating"));
-  var coordinates=[bnbPos].concat(TD.slice(0,stopCount).map(function(stop){var place=P.find(function(item){return item.id===stop[0]});return[place.lo,place.la]}));
+  var coordinates=[bnbPos];TD.slice(0,stopCount).forEach(function(stop){if(stop[0]===18)coordinates.push([13.5763,42.8539]);var place=P.find(function(item){return item.id===stop[0]});coordinates.push([place.lo,place.la])});
   var url="https://routing.openstreetmap.de/routed-foot/route/v1/foot/"+coordinates.map(function(point){return point[0]+","+point[1]}).join(";")+"?overview=full&geometries=geojson&steps=false";
   fetch(url).then(function(response){if(!response.ok)throw new Error("Routing service returned "+response.status);return response.json()}).then(function(data){
    if(id!==requestId||!tourActive)return;if(!data.routes||!data.routes.length)throw new Error("No walking itinerary returned");
