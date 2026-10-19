@@ -162,7 +162,7 @@ footer{padding:50px 20px 36px;text-align:center;color:var(--mut);font-size:14px}
 <symbol id="teatro" viewBox="0 0 24 24"><path d="M3 20h18M4 18a8 8 0 0 1 16 0M6 17a6 6 0 0 1 12 0M8 16a4 4 0 0 1 8 0M10 15a2 2 0 0 1 4 0M5 9h14M7 9V6h10v3M9 6V4h6v2"/></symbol>
 <symbol id="santemidio" viewBox="0 0 24 24"><path d="M3 20h18M5 20V9h14v11M4 9h16L12 3 4 9zM10 20v-5a2 2 0 0 1 4 0v5M8 12h.01M16 12h.01M12 2v4M10 4h4"/></symbol>
 <symbol id="arringo" viewBox="0 0 24 24"><path d="M12 3v4M10 5h4M12 7v3M8 11c0 1.3 1.8 1.3 1.8 2.6S8 15 8 16.3M16 11c0 1.3-1.8 1.3-1.8 2.6S16 15 16 16.3M5 17h14l-1 3H6zM3 21h18"/><path d="M9 10c0-1.2 1.3-1.7 3-1.7s3 .5 3 1.7"/></symbol>
-<symbol id="merlo" viewBox="0 0 24 24"><path d="M3 20h18M4 20V5h4v4h4V5h4v4h4V5h1v15M6 13h2v3H6zM11 13h2v3h-2zM16 13h2v3h-2z"/></symbol>
+<symbol id="merlo" viewBox="0 0 24 24"><path d="M3 20h18M5 20V9h5V5h4v4h5v11"/></symbol>
 </defs></svg>
 
 <nav><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#torre"/></svg>B&amp;B nella Torre</b><span><button class="theme-btn" id="themeBtn" type="button" aria-label="Cambia tema">◐</button> <button class="go lang-btn" id="lang" type="button" aria-label="Switch to English">EN</button> <a href="#privacy" id="privacyLink">Privacy</a></span></nav>
@@ -201,7 +201,7 @@ var P=[
 {id:14,g:"Palazzo Saladini Pilastri, Ascoli Piceno",c:"luoghi",i:"saladini",n:"Palazzo Saladini Pilastri",la:42.85552,lo:13.58124,ok:1,d:"Ex monastero benedettino, poi dimora dei conti Saladini Pilastri: oggi è del Comune ed è stato restaurato, con un grande giardino.",t:"Non accessibile fino all'apertura di gennaio.",q:"Palazzo Saladini Pilastri, Ascoli Piceno"},
 {id:15,g:"Chiostro di San Francesco, Ascoli Piceno",c:"luoghi",i:"chiostro",n:"Chiostro di San Francesco",la:42.8549,lo:13.5761,ok:0,d:"Il chiostro annesso alla chiesa di San Francesco, a pochi passi dalla piazza.",t:"Consiglio da compilare.",q:"Chiostro di San Francesco, Ascoli Piceno"},
 {id:16,c:"luoghi",i:"teatro",n:"Teatro Romano",la:42.853661,lo:13.568581,ok:0,d:"I resti del teatro romano raccontano le origini antiche di Ascoli Piceno.",t:"Un piccolo Colosseo nel cuore della città: verifica sul posto accesso e condizioni di visita.",q:"Teatro Romano, angolo Via Dino Angelini e Via Francesco Ricci, Ascoli Piceno"},
-{id:19,c:"luoghi",i:"merlo",n:"Via delle Stelle (Rua delle Stelle)",la:42.85778,lo:13.57133,ok:1,d:"Suggestiva via medievale che costeggia per un lungo tratto il fiume Tronto. Il nome dialettale Rua delle Stelle richiama i merli della cinta muraria.",t:"Si attraversa lungo l’itinerario tra il Teatro Romano e il Tempietto, senza una sosta aggiuntiva.",q:"Via delle Stelle, Ascoli Piceno"},
+{id:19,c:"luoghi",i:"merlo",n:"Via delle Stelle (Rua delle Stelle)",la:42.85778,lo:13.57133,ok:1,d:"Suggestiva via medievale che costeggia il Tronto. Un tempo qui si trovavano i merli della cinta muraria: per questo gli ascolani chiamano questa via “Dietro ai Merli”.",t:"Si attraversa lungo l’itinerario tra il Teatro Romano e il Tempietto, senza una sosta aggiuntiva.",q:"Via delle Stelle, Ascoli Piceno"},
 {id:17,c:"luoghi",i:"santemidio",n:"Tempietto di Sant’Emidio Rosso",la:42.859875,lo:13.570375,ok:0,d:"Il tempietto dedicato a Sant’Emidio Rosso, vicino a Porta Solestà.",t:"Una breve tappa da abbinare alla passeggiata verso Porta Solestà.",q:"Tempietto di Sant'Emidio Rosso, incrocio Via Pio Semproni e Via Francesco Paliotti, Ascoli Piceno"},
 {id:18,c:"luoghi",i:"arringo",n:"Piazza Arringo",la:42.85345,lo:13.57835,ok:1,d:"Una delle piazze storiche di Ascoli Piceno, dominata dalla Cattedrale di Sant’Emidio e dal Battistero di San Giovanni.",t:"Fermati ad ammirare la cattedrale e il battistero, tra i principali monumenti della città.",q:"Piazza Arringo, Ascoli Piceno"},
 {id:6,c:"mangiare",i:"mangiare",n:"Ristorante 1",la:42.855,lo:13.5745,ok:0,d:"Scheda da compilare: tipo di cucina e piatto da assaggiare.",t:"Perché lo consigliamo. Orari, prezzi, telefono.",q:"ristorante Ascoli Piceno centro"},
@@ -616,7 +616,7 @@ window.guideLocale=localeBridge;
  E[16]=['Roman Theatre','Remains of the Roman theatre recall Ascoli Piceno’s ancient origins.','A small Colosseum in the heart of the city; check access and visiting conditions on site.'];
  E[17]=['Little Temple of Sant’Emidio Rosso','A small temple dedicated to Sant’Emidio Rosso, near Porta Solestà.','A brief stop to add to a walk towards Porta Solestà.'];
 E[18]=['Piazza Arringo','One of Ascoli Piceno’s historic squares, framed by the Cathedral of Saint Emidio and the Baptistery of Saint John.','Pause to admire the cathedral and baptistery, two of the city’s main monuments.'];
-E[19]=['Via delle Stelle (Rua delle Stelle)','A picturesque medieval lane running alongside the Tronto river. Its local name refers to the merlons of the old city walls.','Walk through on the way between the Roman Theatre and the Little Temple, with no additional stop.'];
+E[19]=['Via delle Stelle (Rua delle Stelle)','A picturesque medieval lane running alongside the Tronto river. The old city walls once had merlons here, which is why locals call this street “Dietro ai Merli” (“Behind the Merlons”).','Walk through on the way between the Roman Theatre and the Little Temple, with no additional stop.'];
 })();
 </script>
 </body>
