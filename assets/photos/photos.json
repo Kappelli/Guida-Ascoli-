@@ -190,5 +190,76 @@
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
     }
+  ],
+  "20": [
+    {
+      "file": "assets/photos/20-1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Cristoredentoreascoli.jpg",
+      "author": "Islanda2011",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "title": "Cristoredentoreascoli.jpg",
+      "changes": "Ridimensionata da Wikimedia Commons per la guida"
+    }
+  ],
+  "25": [
+    {
+      "file": "assets/photos/25-1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:180_Gradi.jpg",
+      "author": "Kay485000",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "title": "180 Gradi.jpg"
+    }
+  ],
+  "26": [
+    {
+      "file": "assets/photos/26-1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Pub_Murphys.jpg",
+      "author": "Jbadger9",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "title": "Pub Murphys.jpg",
+      "changes": "Ridimensionata da Wikimedia Commons per la guida"
+    }
+  ],
+  "27": [
+    {
+      "file": "assets/photos/27-1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Vince_Falacarita_Aludome.jpg",
+      "author": "Jbadger9",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "title": "Vince Falacarita Aludome.jpg"
+    }
+  ],
+  "8": [
+    {
+      "file": "assets/photos/8-1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Ristorante_Pub_1.JPG",
+      "author": "Eclassen31",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "title": "Ristorante Pub 1.JPG",
+      "changes": "Ridimensionata da Wikimedia Commons per la guida"
+    },
+    {
+      "file": "assets/photos/8-2.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Ristorante_Pub_2.JPG",
+      "author": "Eclassen31",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "title": "Ristorante Pub 2.JPG",
+      "changes": "Ridimensionata da Wikimedia Commons per la guida"
+    },
+    {
+      "file": "assets/photos/8-3.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Ristorante_Pub_4.JPG",
+      "author": "Eclassen31",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "title": "Ristorante Pub 4.JPG",
+      "changes": "Ridimensionata da Wikimedia Commons per la guida"
+    }
   ]
 }
