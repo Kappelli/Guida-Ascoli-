@@ -1,0 +1,10 @@
+README.md
+MODIFICHE.md
+anteprima.cmd
+*.code-workspace
+.vscode
+.gitignore
+.gitattributes
+.audit
+tests
+*.zip

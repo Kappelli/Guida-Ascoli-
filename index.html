@@ -3,15 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org https://routing.openstreetmap.de; worker-src blob:; child-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="assets/maplibre/maplibre-gl.css">
 <title>Ascoli Piceno Guide | B&B nella Torre</title>
 <meta name="description" content="Guida interattiva bilingue di Ascoli Piceno per gli ospiti del B&B nella Torre.">
 <meta name="theme-color" content="#f4f4f1"><meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website"><meta property="og:title" content="Guida di Ascoli Piceno · B&B nella Torre">
 <meta property="og:description" content="Mappa, luoghi simbolo e itinerario a piedi nel centro storico di Ascoli Piceno.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap">
 <style>
-:root{--bg:#f4f4f1;--bg2:#ebebe7;--surf:#fdfdfc;--ink:#34332f;--mut:#7a7873;--line:#d6d5d0;--vein:rgba(110,106,98,.045);
+/* Font ospitati sul sito (SIL Open Font License, vedi assets/fonts): nessuna richiesta a Google Fonts. */
+@font-face{font-family:"Jost";font-style:normal;font-weight:300;font-display:swap;src:url(assets/fonts/jost-latin-ext-300-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Jost";font-style:normal;font-weight:300;font-display:swap;src:url(assets/fonts/jost-latin-300-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Jost";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/jost-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Jost";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/jost-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Jost";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/jost-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Jost";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/jost-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/cormorant-garamond-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/cormorant-garamond-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/cormorant-garamond-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/cormorant-garamond-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--bg:#f4f4f1;--bg2:#ebebe7;--surf:#fdfdfc;--ink:#34332f;--mut:#686660;--line:#d6d5d0;--vein:rgba(110,106,98,.045);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1d1b;--bg2:#272725;--surf:#232321;--ink:#ecebe7;--mut:#a2a09a;--line:#3a3a37;--vein:rgba(255,255,255,.035)}}
 :root[data-theme="dark"]{--bg:#1d1d1b;--bg2:#272725;--surf:#232321;--ink:#ecebe7;--mut:#a2a09a;--line:#3a3a37;--vein:rgba(255,255,255,.035)}
@@ -109,13 +123,27 @@ footer{padding:50px 20px 36px;text-align:center;color:var(--mut);font-size:14px}
 .routebox>p{color:var(--mut)}
 .routebox .tour-list{position:relative}
 .routebox .tour-list:before{content:"";position:absolute;left:26px;top:24px;bottom:24px;border-left:1px dashed var(--line);pointer-events:none}
+/* Gli elenchi degli itinerari hanno sezioni e schede proprie: niente linea verticale sovrapposta. */
+.routebox .tour-list:before{display:none}
+.tour-days{display:grid;gap:14px}
+.tour-day{padding:16px;background:var(--surf);border:1px solid var(--line);border-radius:12px}
+.tour-day h3{font-size:26px;margin:0 0 6px}
+.tour-day>p{margin:0 0 12px;color:var(--mut)}
+.tour-day .tour-list{display:grid;gap:8px;position:relative}
+.tour-day>a{display:inline-block;margin-top:10px;color:var(--ink);text-underline-offset:3px}
+.tour-hike-note{margin-top:12px!important;font-size:14px}
 .tour-stop{position:relative;background:var(--surf)}
 .route-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
 .route-status{display:block;margin-top:8px;color:var(--mut);font-size:14px}
 .card .acts{margin-top:15px}
 .card .go{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
 .card .go.secondary{border-color:var(--line);color:var(--mut)}
-.slab.photo .cr{line-height:1.4}
+.slab.photo .cr{position:relative;display:block;right:auto;bottom:auto;max-width:none;overflow:visible;white-space:normal;text-overflow:clip;line-height:1.5;background:var(--surf);color:var(--ink);padding:8px 12px;font-size:12px;overflow-wrap:anywhere}
+.slab.photo{height:auto;display:block}
+.slab.photo img{display:block;height:200px}
+.slab.photo .alt{top:8px;bottom:auto;height:32px}
+@media(max-width:820px){.slab.photo img{height:230px}}
+@media(max-width:430px){.slab.photo img{height:205px}}
 .slab.photo .cr a{text-decoration:underline}
 .maplibregl-marker{cursor:pointer}
 @keyframes card-arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
@@ -140,6 +168,61 @@ footer{padding:50px 20px 36px;text-align:center;color:var(--mut);font-size:14px}
 .slab .alt{color:#fff;background:#34332f;font-weight:500}
 .go:focus-visible,.chip:focus-visible,.item:focus-visible,.tour-stop:focus-visible,.lnk:focus-visible,.alt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #useMe,#useBnb,#tour{background-color:var(--surf);color:var(--ink);border-color:var(--ink);font-weight:500}
+/* Avviso sulla posizione, link alla privacy e informativa in finestra. */
+.top .loc-note{max-width:40em;margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--mut)}
+.loc-note a,footer a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.loc-note a:focus-visible,footer a:focus-visible,nav a:focus-visible,.pv-close:focus-visible,.pv-body a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+html.pv-lock{overflow:hidden}
+.pv-dialog{width:min(720px,calc(100% - 32px));max-height:min(86dvh,860px);padding:0;border:1px solid var(--line);border-radius:15px;background:var(--surf);color:var(--ink);box-shadow:var(--shadow);overflow:hidden}
+.pv-dialog::backdrop{background:rgba(20,19,17,.55)}
+.pv-dialog[open]{display:flex;flex-direction:column}
+.pv-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px 14px;border-bottom:1px solid var(--line)}
+.pv-head h2{margin:0;font-size:clamp(26px,4vw,34px)}
+.pv-close{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surf);color:var(--ink);font-size:25px;line-height:1;cursor:pointer}
+.pv-body{overflow:auto;padding:6px 22px 26px;font-size:15px;overscroll-behavior:contain}
+.pv-body h3{font-size:24px;margin:22px 0 6px}
+.pv-body p,.pv-body li{color:var(--mut)}
+.pv-body p{margin:0 0 10px}
+.pv-body ul{margin:0 0 10px;padding-left:20px}
+.pv-body li{margin:0 0 6px}
+.pv-body b{color:var(--ink);font-weight:500}
+.pv-body a{color:var(--ink);text-underline-offset:3px}
+.pv-date{font-size:13px}
+.pv-missing{color:var(--accent);font-weight:500}
+html[lang="en"] .pv[lang="it"],html:not([lang="en"]) .pv[lang="en"]{display:none}
+@media(max-width:820px){.pv-dialog{width:100%;max-width:none;max-height:89dvh;margin:auto 0 0;border:0;border-radius:24px 24px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}.pv-head{padding:16px 18px 12px}.pv-body{padding:4px 18px 28px}}
+
+/* Revisione UX: spazio utile, controlli coerenti e schede accessibili. */
+[hidden]{display:none!important}
+button,input{font-family:inherit}
+.go{background:var(--surf);cursor:pointer}
+.go:hover{background:var(--ink);color:var(--surf)}
+.explore{grid-template-columns:minmax(0,1fr)}
+.explore:has(.card.open){grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.card{position:relative;min-width:0}
+.card h3{padding-right:38px}
+.cardclose{display:grid;place-items:center;position:absolute;right:10px;top:10px;z-index:3;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--surf);color:var(--ink);font-size:25px;cursor:pointer}
+.cardclose:focus-visible,.theme-btn:focus-visible,.lang-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.card-toolbar{position:sticky;top:0;height:0;z-index:4;display:flex;justify-content:flex-end;pointer-events:none}
+.card-toolbar .cardclose{position:relative;top:10px;right:10px;pointer-events:auto;flex:none}
+.map-notice{position:absolute;inset:12px 12px auto;z-index:2;margin:0;padding:14px;background:var(--surf);color:var(--ink);border:1px solid var(--line);border-radius:10px;font-size:15px}
+.empty-state a{color:var(--ink);text-underline-offset:3px}
+.top .loc-note{font-size:14px}
+.slab.photo .alt{height:44px;min-width:44px}
+:root[data-theme="dark"]{color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+@media(max-width:820px){
+ .card{position:fixed}
+ .locbar{grid-template-columns:1fr 1fr;gap:8px}
+ .locbar .go{padding:10px 8px}
+ .locbar .status{grid-column:1/-1}
+ .top h1{font-size:clamp(38px,10vw,52px)}
+ .top{padding:22px 0}
+ .chips{margin-top:20px}
+ .theme-btn,.lang-btn{min-width:44px;height:44px}
+ .tour-stop{grid-template-columns:34px minmax(0,1fr)}
+ .tour-stop>span:last-child{display:block;grid-column:2;font-size:13px;color:var(--mut)}
+}
 </style>
 </head>
 <body><a class="skip-link" href="#map" id="skipLink">Vai alla mappa</a>
@@ -163,6 +246,7 @@ footer{padding:50px 20px 36px;text-align:center;color:var(--mut);font-size:14px}
 <symbol id="santemidio" viewBox="0 0 24 24"><path d="M3 20h18M5 20V9h14v11M4 9h16L12 3 4 9zM10 20v-5a2 2 0 0 1 4 0v5M8 12h.01M16 12h.01M12 2v4M10 4h4"/></symbol>
 <symbol id="arringo" viewBox="0 0 24 24"><path d="M12 3v4M10 5h4M12 7v3M8 11c0 1.3 1.8 1.3 1.8 2.6S8 15 8 16.3M16 11c0 1.3-1.8 1.3-1.8 2.6S16 15 16 16.3M5 17h14l-1 3H6zM3 21h18"/><path d="M9 10c0-1.2 1.3-1.7 3-1.7s3 .5 3 1.7"/></symbol>
 <symbol id="merlo" viewBox="0 0 24 24"><path d="M3 20h18M6 20V4h4v5l2-2 2 2V4h4v16"/></symbol>
+<symbol id="cristo" viewBox="0 0 24 24"><circle cx="12" cy="4" r="2.2"/><path d="M5.5 2.5a8.2 8.2 0 0 1 13 0M12 7v9M12 9 3 6M12 9l9-3M12 16l-5 5M12 16l5 5"/></symbol>
 </defs></svg>
 
 <nav><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#torre"/></svg>B&amp;B nella Torre</b><span><button class="theme-btn" id="themeBtn" type="button" aria-label="Cambia tema">◐</button> <button class="go lang-btn" id="lang" type="button" aria-label="Switch to English">EN</button> <a href="#privacy" id="privacyLink">Privacy</a></span></nav>
@@ -170,38 +254,111 @@ footer{padding:50px 20px 36px;text-align:center;color:var(--mut);font-size:14px}
 <header class="top"><div class="wrap">
   <h1>Ascoli, scelta da noi per te</h1>
   <p>Dove mangiare, dove fare acquisti e cosa non perdere durante il soggiorno. Il percorso parte di default dal B&amp;B; se vuoi, puoi usare la tua posizione.</p>
-  <div class="locbar"><button class="go" id="useMe" type="button">Usa la mia posizione</button><button class="go" id="useBnb" type="button">Usa il B&amp;B</button><span class="status" id="locStatus">Partenza predefinita: B&amp;B nella Torre</span></div><p id="locationNotice" hidden></p><p style="margin-top:12px"><a class="go" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Via+delle+Donne+10+Ascoli+Piceno">Come arrivare al B&amp;B</a></p>
+  <div class="locbar"><button class="go" id="useMe" type="button" aria-describedby="locationNotice">Usa la mia posizione</button><button class="go" id="useBnb" type="button">Usa il B&amp;B</button><span class="status" id="locStatus" role="status">Partenza predefinita: B&amp;B nella Torre</span></div><p id="locationNotice" class="loc-note"><span id="locationNoticeText">Toccando «Usa la mia posizione» acconsenti a usarla per mappa e percorsi: OpenFreeMap riceve la zona visualizzata e FOSSGIS le coordinate del percorso, oltre all’indirizzo IP. Per interrompere usa «Usa il B&B».</span> <a href="#privacy" id="locationPrivacyLink">Privacy policy</a></p><p style="margin-top:12px"><a class="go" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Via+delle+Donne+10+Ascoli+Piceno">Come arrivare al B&amp;B</a></p>
   <div class="chips" role="group" aria-label="Filtra per categoria" id="chips"></div>
 </div></header>
 
-<main class="wrap" style="padding-top:22px"><div class="tools"><input id="search" class="search" type="search" placeholder="Cerca un luogo"><button id="tour" class="go" type="button">Ascoli in 2 ore</button></div>
+<main class="wrap" style="padding-top:22px"><div class="tools"><input id="search" class="search" type="search" placeholder="Cerca un luogo"><button id="tour" class="go" type="button">Itinerari · 1, 2 o 3 giorni</button></div>
   <div class="explore">
-    <div class="map mapbox"><div id="map" role="region" aria-label="Mappa di Ascoli Piceno"></div></div>
-    <article class="card" id="card" aria-live="polite"></article>
+    <div class="map mapbox"><div id="map" role="region" aria-label="Mappa di Ascoli Piceno" tabindex="-1"></div><p id="mapNotice" class="map-notice" role="status" hidden></p></div>
+    <article class="card" id="card" aria-labelledby="placeTitle" hidden></article>
   </div>
-  <section id="routebox" class="routebox" hidden><h2>Ascoli in 2 ore</h2><p>Itinerario essenziale a piedi con partenza dal B&amp;B.</p><div id="steps" class="steps"></div><div class="route-actions"><span id="tourStatus" class="route-status" aria-live="polite"></span><button id="clearTrip" class="lnk" type="button">Azzera itinerario</button></div></section>
-  <div id="groups"></div><p id="emptyState" class="empty-state" hidden>Nessun luogo trovato.</p>
+  <section id="routebox" class="routebox" hidden><h2>Itinerari per 1, 2 o 3 giorni</h2><p>Scegli la durata del soggiorno.</p><div id="steps" class="steps"></div><div class="route-actions"><span id="tourStatus" class="route-status" aria-live="polite"></span><button id="clearTrip" class="lnk" type="button">Chiudi itinerari</button></div></section>
+  <div id="groups"></div><p id="emptyState" class="empty-state" role="status" hidden>Nessun luogo trovato.</p>
   <section class="tips" id="tips"></section>
 </main>
-<section class="wrap privacy" id="privacy"><h2>Privacy e informazioni legali</h2><p><b>Geolocalizzazione e percorso:</b> la posizione del dispositivo non viene richiesta all'apertura. Se scegli “Usa la mia posizione”, il browser chiede il permesso; le coordinate vengono usate per calcolare il percorso e inviate al servizio di routing. Anche scegliendo il B&amp;B come partenza, le coordinate del B&amp;B e del luogo selezionato sono inviate al servizio di routing quando chiedi un percorso. <b>Da completare:</b> finalità e base giuridica applicabile a ciascun uso, durata di conservazione presso il servizio e collegamento alla sua informativa privacy.</p><p><b>Dati e servizi esterni:</b> il sito memorizza nel browser coordinate dei luoghi (localStorage, per riutilizzarle nelle visite successive) e preferenza del tema. Il codice carica Google Fonts e jsDelivr; usa OpenFreeMap/OpenStreetMap per la mappa, Nominatim per cercare coordinate, il servizio routing.openstreetmap.de per i percorsi, Wikimedia Commons per foto e attribuzioni; Google Maps si apre solo quando scegli il relativo collegamento. Questi servizi e l'hosting Vercel possono ricevere indirizzo IP e dati tecnici. <b>Da completare dopo aver verificato la configurazione effettiva:</b> identità e ruolo dei fornitori, rispettive informative, tempi di conservazione dei log, paesi in cui sono trattati i dati ed eventuali garanzie per trasferimenti fuori dallo Spazio economico europeo. Nel codice esaminato non risultano strumenti di analisi o cookie impostati dal sito: verificare anche cookie e archiviazioni aggiunti da hosting e servizi esterni prima del lancio; se si usano strumenti di tracciamento non tecnici, predisporre il consenso prima che vengano attivati.</p><p><b>Titolare e dati del gestore — DA COMPILARE:</b> nome e cognome o ragione sociale del soggetto che gestisce il sito; domicilio o sede legale; indirizzo email per contatti e richieste privacy; altro recapito diretto, se previsto; iscrizione REA/Registro delle imprese, se applicabile; partita IVA, se l'attività è soggetta a imposta. <b>Da definire con il titolare:</b> finalità e base giuridica per ogni trattamento, periodo o criteri di conservazione, destinatari/responsabili del trattamento, eventuali trasferimenti internazionali, modalità per esercitare i diritti e proporre reclamo al Garante. Indicare il Responsabile della protezione dei dati solo se nominato o richiesto.</p><p><b>Prima della pubblicazione:</b> sostituire tutti i campi “DA COMPILARE” con informazioni verificate e aggiornare questa informativa se cambiano funzionalità, fornitori o configurazioni. Rendere l'informativa disponibile anche in inglese. Questa bozza descrive il codice del progetto e non certifica i trattamenti della distribuzione online: il titolare deve controllare la configurazione reale (compresi Vercel e servizi terzi) e validare basi giuridiche e informative con un professionista privacy.</p></section>
-<div id="sheetOverlay" class="sheet-overlay" aria-hidden="true"></div><footer><span id="footerText">B&amp;B nella Torre · Ascoli Piceno · mappa © OpenStreetMap, OpenFreeMap · foto Wikimedia Commons con attribuzione</span> · <a href="#privacy" id="footerPrivacy">Privacy e informazioni legali</a></footer>
+<dialog id="privacyDialog" class="pv-dialog" aria-labelledby="pvTitle">
+<div class="pv-head"><h2 id="pvTitle"><span class="pv" lang="it">Privacy policy e note legali</span><span class="pv" lang="en">Privacy policy and legal notes</span></h2><button type="button" class="pv-close" id="pvClose" aria-label="Chiudi">×</button></div>
+<div class="pv-body">
+<div class="pv" lang="it">
+<p class="pv-date">Ultimo aggiornamento: 25 ottobre 2026</p>
+<h3>In breve</h3>
+<ul>
+<li>La guida non usa strumenti di statistica, pubblicità o profilazione e non ha moduli da compilare. La preferenza del tema usa solo la memoria locale del browser, come descritto sotto.</li>
+<li>La tua posizione è facoltativa: viene usata dopo il tuo clic su «Usa la mia posizione», se il browser lo permette. È gestita nella pagina e condivisa con i servizi di mappa e percorsi descritti sotto; non viene inviata al nostro hosting come coordinata GPS.</li>
+<li>Mappa e percorsi arrivano da due servizi esterni con sede nell’Unione europea, che ricevono l’indirizzo IP del tuo dispositivo, come succede con qualsiasi sito.</li>
+</ul>
+<h3>Titolare del trattamento</h3>
+<p><span data-owner="name"></span>, <span data-owner="address"></span>. Per domande sulla privacy o per esercitare i tuoi diritti scrivi a <span data-owner="email"></span><span data-owner-line="phone"> oppure chiama il <span data-owner="phone"></span></span>.</p>
+<p>Codice fiscale: <span data-owner="taxcode"></span>. La guida nasce per aiutare i visitatori a orientarsi ad Ascoli Piceno e a scoprire i luoghi simbolo e i posti migliori della città.</p>
+<h3>Quali dati usiamo e perché</h3>
+<p><b>Dati di navigazione.</b> Per mostrarti la pagina, il servizio di hosting riceve l’indirizzo IP, la data e l’ora, la pagina richiesta e il tipo di browser. Servono a far funzionare il sito e a proteggerlo da abusi. Base giuridica: legittimo interesse del titolare a offrire un sito funzionante e sicuro (art. 6, par. 1, lett. f GDPR).</p>
+<p><b>Mappa e percorsi.</b> La mappa viene caricata da OpenFreeMap. Quando scegli un luogo, il percorso a piedi viene calcolato da routing.openstreetmap.de, che riceve le coordinate di partenza e di arrivo. Entrambi i servizi ricevono anche il tuo indirizzo IP. Base giuridica per la mappa e i percorsi dal B&B: legittimo interesse del titolare a offrire la guida (art. 6, par. 1, lett. f GDPR). Per l’uso della tua posizione vale invece il consenso descritto sotto.</p>
+<p><b>Posizione del dispositivo.</b> Solo se tocchi «Usa la mia posizione» e lo consenti nel browser. La posizione compare sulla mappa; per calcolare il percorso, le coordinate, arrotondate a circa 10 metri, vengono inviate a routing.openstreetmap.de, e la mappa scarica da OpenFreeMap la zona in cui ti trovi. Base giuridica: il tuo consenso (art. 6, par. 1, lett. a GDPR). Puoi interromperne l’uso e revocare il consenso nella pagina toccando «Usa il B&B» o azzerando il percorso: il segnaposto viene rimosso e le richieste pendenti vengono annullate. Puoi anche togliere il permesso di posizione nelle impostazioni del browser. Le richieste già ricevute dai fornitori non possono essere richiamate; la revoca non rende illecito l’uso fatto in precedenza. Se non lo concedi, il percorso parte dal B&amp;B e il resto del sito funziona normalmente.</p>
+<p><b>Preferenza del tema.</b> Se scegli il tema chiaro o scuro, la scelta resta salvata solo nel tuo browser (localStorage) e non viene inviata a nessuno. La chiave «guide-theme» contiene solo «light», «dark» o «auto», senza identificativi personali. È una preferenza tecnica richiesta da te, quindi non richiede consenso; puoi cancellarla eliminando i dati del sito dal browser.</p>
+<h3>A chi arrivano i dati</h3>
+<ul>
+<li><b>Vercel Inc.</b> (Stati Uniti), hosting del sito: tratta i dati di navigazione per nostro conto, secondo il <a href="https://vercel.com/legal/dpa" target="_blank" rel="noopener">Data Processing Addendum</a>. <a href="https://vercel.com/legal/privacy-notice" target="_blank" rel="noopener">Informativa</a></li>
+<li><b>Hyperknot Software Kft.</b> (Ungheria), che gestisce OpenFreeMap. <a href="https://openfreemap.org/privacy/" target="_blank" rel="noopener">Informativa</a></li>
+<li><b>FOSSGIS e.V.</b> (Germania), che gestisce routing.openstreetmap.de. <a href="https://www.fossgis.de/datenschutzerkl%C3%A4rung" target="_blank" rel="noopener">Informativa</a></li>
+</ul>
+<p>OpenFreeMap e FOSSGIS trattano i dati che ricevono come titolari autonomi, secondo le proprie informative. Le foto sono ospitate su questo sito: aprirle non invia dati a Wikimedia. I link esterni, come Google Maps o i siti ufficiali dei luoghi, si aprono solo se li scegli; da quel momento valgono le informative di quei siti.</p>
+<h3>Trasferimenti fuori dall’Unione europea</h3>
+<p>Vercel ha sede negli Stati Uniti e aderisce all’EU-U.S. Data Privacy Framework, che la Commissione europea ha riconosciuto adeguato con la decisione del 10 luglio 2023. OpenFreeMap e FOSSGIS hanno sede nell’Unione europea, ma questo non garantisce che ogni trattamento avvenga nell’UE: OpenFreeMap dichiara di poter utilizzare Cloudflare come CDN. Le garanzie e i fornitori coinvolti sono descritti nelle informative dei servizi; per Vercel è consultabile anche il <a href="https://vercel.com/legal/dpa" target="_blank" rel="noopener">DPA</a>. Puoi chiedere al titolare informazioni sulle garanzie applicabili.</p>
+<h3>Per quanto tempo</h3>
+<p>La pagina non crea un archivio dei visitatori. Il punto GPS e il percorso restano nella memoria della pagina fino al ritorno al B&B, all’azzeramento o alla chiusura; non sono salvati in localStorage. Questo non esclude i log dei fornitori. <b>Log dell’hosting:</b> <span data-retention="it" class="pv-missing">[periodo o criteri di conservazione da completare prima della pubblicazione]</span>. OpenFreeMap dichiara log di accesso senza IP per impostazione predefinita, cancellazione dei log entro 7 giorni e log con IP per incidenti di sicurezza per un massimo di 30 giorni. FOSSGIS conserva le richieste di percorso nei log del server secondo la propria informativa. La preferenza del tema resta nel browser finché non la cambi o la cancelli.</p>
+<h3>I tuoi diritti</h3>
+<p>Scrivendo al titolare puoi chiedere, nei casi previsti dal GDPR, l’accesso ai tuoi dati, la rettifica, la cancellazione, la limitazione del trattamento e la portabilità, e puoi opporti al trattamento basato sul legittimo interesse (artt. 15–22 GDPR). Per i dati che OpenFreeMap e FOSSGIS trattano come titolari autonomi puoi rivolgerti anche direttamente a loro. Hai inoltre il diritto di proporre reclamo al <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>. I dati di navigazione sono necessari per vedere il sito; la posizione è facoltativa. Non prendiamo decisioni automatizzate che ti riguardano.</p>
+<h3>Note legali</h3>
+<p>Sito gestito da <span data-owner="name"></span>.</p>
+<p>Orari e modalità di accesso dei luoghi sono indicativi e possono cambiare: prima della visita controlla le fonti ufficiali indicate nelle schede.</p>
+<p>Crediti: dati della mappa © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL), stile © OpenMapTiles, servizio <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>; percorsi FOSSGIS (OSRM); foto da Wikimedia Commons, con autore e licenza indicati su ogni foto; caratteri Jost e Cormorant Garamond (SIL Open Font License); mappa interattiva MapLibre GL JS (licenza BSD).</p>
+</div>
+<div class="pv" lang="en">
+<p class="pv-date">Last updated: 25 October 2026</p>
+<h3>In short</h3>
+<ul>
+<li>The guide uses no analytics, advertising or profiling tools and has no forms to fill in. The theme preference only uses local browser storage, as described below.</li>
+<li>Your location is optional: it is used after you tap “Use my location”, if your browser allows it. The page handles it and shares data with the map and route services described below; GPS coordinates are not sent to our hosting.</li>
+<li>The map and walking routes come from two external services based in the European Union, which receive your device’s IP address, as happens with any website.</li>
+</ul>
+<h3>Data controller</h3>
+<p><span data-owner="name"></span>, <span data-owner="address"></span>. For privacy questions or to exercise your rights, write to <span data-owner="email"></span><span data-owner-line="phone"> or call <span data-owner="phone"></span></span>.</p>
+<p>Tax code: <span data-owner="taxcode"></span>. The guide aims to help visitors find their way around Ascoli Piceno and discover the city’s landmarks and best places.</p>
+<h3>What data we use and why</h3>
+<p><b>Browsing data.</b> To show you the page, the hosting service receives your IP address, the date and time, the page requested and your browser type. This keeps the site working and protects it from abuse. Legal basis: the controller’s legitimate interest in running a working, secure site (GDPR Art. 6(1)(f)).</p>
+<p><b>Map and routes.</b> The map is loaded from OpenFreeMap. When you choose a place, the walking route is calculated by routing.openstreetmap.de, which receives the start and destination coordinates. Both services also receive your IP address. Legal basis for the map and routes from the B&B: the controller’s legitimate interest in providing the guide (GDPR Art. 6(1)(f)). Use of your location instead relies on the consent described below.</p>
+<p><b>Device location.</b> Only if you tap “Use my location” and allow it in your browser. Your position is shown on the map; to calculate the route, the coordinates, rounded to about 10 metres, are sent to routing.openstreetmap.de, and the map loads the area around you from OpenFreeMap. Legal basis: your consent (GDPR Art. 6(1)(a)). You can stop its use and withdraw consent in the page by tapping “Use the B&B” or clearing the route: the marker is removed and pending requests are cancelled. You can also remove location permission in your browser settings. Requests already received by providers cannot be recalled; withdrawal does not affect earlier use. If you don’t allow it, routes start from the B&amp;B and the rest of the site works normally.</p>
+<p><b>Theme preference.</b> If you choose the light or dark theme, your choice is stored only in your browser (localStorage) and is not sent to anyone. The “guide-theme” key contains only “light”, “dark” or “auto”, with no personal identifiers. It is a technical preference you request, so no consent is needed; you can delete it by clearing this site’s data in your browser.</p>
+<h3>Who receives the data</h3>
+<ul>
+<li><b>Vercel Inc.</b> (United States), the site’s hosting provider, which processes browsing data on our behalf under its <a href="https://vercel.com/legal/dpa" target="_blank" rel="noopener">Data Processing Addendum</a>. <a href="https://vercel.com/legal/privacy-notice" target="_blank" rel="noopener">Privacy notice</a></li>
+<li><b>Hyperknot Software Kft.</b> (Hungary), which runs OpenFreeMap. <a href="https://openfreemap.org/privacy/" target="_blank" rel="noopener">Privacy notice</a></li>
+<li><b>FOSSGIS e.V.</b> (Germany), which runs routing.openstreetmap.de. <a href="https://www.fossgis.de/datenschutzerkl%C3%A4rung" target="_blank" rel="noopener">Privacy notice</a></li>
+</ul>
+<p>OpenFreeMap and FOSSGIS process the data they receive as independent controllers, under their own privacy notices. Photos are hosted on this site, so viewing them sends no data to Wikimedia. External links, such as Google Maps or the official websites of the places, open only if you choose them; from then on, those sites’ own privacy notices apply.</p>
+<h3>Transfers outside the European Union</h3>
+<p>Vercel is based in the United States and takes part in the EU-U.S. Data Privacy Framework, which the European Commission found adequate in its decision of 10 July 2023. OpenFreeMap and FOSSGIS are based in the European Union, which does not guarantee that all processing takes place in the EU: OpenFreeMap states that it may use Cloudflare as a CDN. Providers and safeguards are described in the services’ privacy notices; Vercel also publishes its <a href="https://vercel.com/legal/dpa" target="_blank" rel="noopener">DPA</a>. You can ask the controller for information on the applicable safeguards.</p>
+<h3>How long data is kept</h3>
+<p>The page does not build a visitor database. The GPS point and route remain in page memory until you return to the B&B, clear the route or close the page; they are not saved in localStorage. This does not exclude provider logs. <b>Hosting logs:</b> <span data-retention="en" class="pv-missing">[retention period or criteria to be completed before publication]</span>. OpenFreeMap states that access logs omit IP addresses by default, logs are deleted within 7 days and security-incident IP logs are kept for at most 30 days. FOSSGIS keeps route requests in its server logs according to its privacy notice. Your theme preference stays in your browser until you change or delete it.</p>
+<h3>Your rights</h3>
+<p>By writing to the controller you can ask, where provided for by the GDPR, for access to your data, rectification, erasure, restriction of processing and portability, and you can object to processing based on legitimate interest (GDPR Arts. 15–22). For data that OpenFreeMap and FOSSGIS process as independent controllers, you can also contact them directly. You also have the right to lodge a complaint with the Italian data protection authority, the <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>. Browsing data is needed to view the site; location is optional. We make no automated decisions about you.</p>
+<h3>Legal notes</h3>
+<p>Site operated by <span data-owner="name"></span>.</p>
+<p>Opening hours and access details are indicative and may change: check the official sources linked in each place card before visiting.</p>
+<p>Credits: map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL), style © OpenMapTiles, <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> service; routes by FOSSGIS (OSRM); photos from Wikimedia Commons, with author and licence shown on each photo; Jost and Cormorant Garamond typefaces (SIL Open Font License); MapLibre GL JS interactive map (BSD licence).</p>
+</div>
+</div>
+</dialog>
+<div id="sheetOverlay" class="sheet-overlay" aria-hidden="true"></div><footer><span id="footerText">B&amp;B nella Torre · Ascoli Piceno</span> · <span id="footerMap">mappa</span> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> · <span id="footerPhotos">foto Wikimedia Commons con attribuzione</span> · <a href="#privacy" id="footerPrivacy">Privacy policy e note legali</a></footer>
 
-<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="assets/maplibre/maplibre-gl.js"></script>
 <script>
 var CAT={luoghi:"Luoghi simbolo",mangiare:"Dove mangiare",acquisti:"Dove fare acquisti"};
 var P=[
-{id:1,g:"Piazza del Popolo, Ascoli Piceno",c:"luoghi",i:"piazza",n:"Piazza del Popolo",la:42.8545,lo:13.5755,ok:1,d:"Il salotto di Ascoli: una piazza pavimentata di travertino, chiusa da portici, con il Palazzo dei Capitani, la chiesa di San Francesco e lo storico Caffè Meletti.",t:"Consiglio da compilare: l'ora migliore per visitarla.",q:"Piazza del Popolo, Ascoli Piceno"},
-{id:2,g:"Cattedrale di Sant'Emidio, Ascoli Piceno",c:"luoghi",i:"duomo",n:"Duomo di Sant'Emidio",la:42.8535,lo:13.579,ok:0,d:"Cattedrale cinquecentesca dedicata a Sant'Emidio, patrono della città, in Piazza Arringo accanto al Battistero.",t:"Consiglio da compilare.",q:"Duomo di Sant'Emidio, Ascoli Piceno"},
-{id:3,g:"Chiesa di San Francesco, Ascoli Piceno",c:"luoghi",i:"francesco",n:"Chiesa di San Francesco",la:42.8548,lo:13.5757,ok:0,d:"Chiesa gotica iniziata nel 1258, simbolo della piazza. La facciata principale è su Via del Trivio; accanto c'è il Loggiato dei Mercanti.",t:"Consiglio da compilare.",q:"Chiesa di San Francesco, Ascoli Piceno"},
-{id:4,g:"Ponte Romano, Ascoli Piceno",c:"luoghi",i:"ponte",n:"Ponte Romano",la:42.85852,lo:13.57183,ok:0,d:"Il ponte romano di Porta Solestà attraversa il fiume Tronto e collega il centro storico con il quartiere di Borgo Solestà.",t:"Si raggiunge subito dopo Via delle Stelle; il lavatoio storico si trova nelle vicinanze.",q:"Ponte Romano di Solestà, Ascoli Piceno"},
-{id:5,g:"Forte Malatesta, Ascoli Piceno",c:"luoghi",i:"forte",n:"Forte Malatesta",la:42.8486,lo:13.572,ok:0,d:"Fortezza dei Malatesta che domina il fiume Tronto, con vista sulla valle.",t:"Consiglio da compilare.",q:"Forte Malatesta, Ascoli Piceno"},
-{id:11,c:"luoghi",i:"lavatoio",n:"Lavatoio di Porta Solestà",la:42.85901,lo:13.57139,ok:0,d:"L'antico lavatoio pubblico, noto anche come Fonte di Sant'Emidio, si trova vicino al Ponte Romano di Porta Solestà.",t:"Si visita subito dopo il Ponte Romano, prima di proseguire verso il Tempietto di Sant’Emidio Rosso.",q:"Lavatoio pubblico di Porta Solestà, Ascoli Piceno"},
-{id:12,g:"Chiesa dei Santi Vincenzo e Anastasio, Ascoli Piceno",c:"luoghi",i:"vincenzo",n:"Chiesa dei Santi Vincenzo e Anastasio",la:42.8553,lo:13.5751,ok:0,d:"Vicino al Ponte di Solestà, si riconosce per la facciata a riquadri.",t:"Consiglio da compilare.",q:"Chiesa dei Santi Vincenzo e Anastasio, Ascoli Piceno"},
-{id:13,g:"Chiesa di San Pietro Martire, Ascoli Piceno",c:"luoghi",i:"pietro",n:"Chiesa di San Pietro Martire",la:42.8531,lo:13.5762,ok:0,d:"La chiesa più ampia della città: gotica, costruita dai domenicani, conserva il reliquario della Santa Spina.",t:"Consiglio da compilare.",q:"Chiesa di San Pietro Martire, Ascoli Piceno"},
-{id:14,g:"Palazzo Saladini Pilastri, Ascoli Piceno",c:"luoghi",i:"saladini",n:"Palazzo Saladini Pilastri",la:42.85552,lo:13.58124,ok:1,d:"Ex monastero benedettino, poi dimora dei conti Saladini Pilastri: oggi è del Comune ed è stato restaurato, con un grande giardino.",t:"Non accessibile fino all'apertura di gennaio.",q:"Palazzo Saladini Pilastri, Ascoli Piceno"},
-{id:15,g:"Chiostro di San Francesco, Ascoli Piceno",c:"luoghi",i:"chiostro",n:"Chiostro di San Francesco",la:42.8549,lo:13.5761,ok:0,d:"Il chiostro annesso alla chiesa di San Francesco, a pochi passi dalla piazza.",t:"Consiglio da compilare.",q:"Chiostro di San Francesco, Ascoli Piceno"},
+{id:1,g:"Piazza del Popolo, Ascoli Piceno",c:"luoghi",i:"piazza",n:"Piazza del Popolo",la:42.8546584,lo:13.5755048,ok:1,d:"Il salotto di Ascoli: una piazza pavimentata di travertino, chiusa da portici, con il Palazzo dei Capitani, la chiesa di San Francesco e lo storico Caffè Meletti.",t:"Consiglio da compilare: l'ora migliore per visitarla.",q:"Piazza del Popolo, Ascoli Piceno"},
+{id:2,g:"Cattedrale di Sant'Emidio, Ascoli Piceno",c:"luoghi",i:"duomo",n:"Duomo di Sant'Emidio",la:42.8534474,lo:13.5787119,ok:0,d:"Cattedrale cinquecentesca dedicata a Sant'Emidio, patrono della città, in Piazza Arringo accanto al Battistero.",t:"Consiglio da compilare.",q:"Duomo di Sant'Emidio, Ascoli Piceno"},
+{id:3,g:"Chiesa di San Francesco, Ascoli Piceno",c:"luoghi",i:"francesco",n:"Chiesa di San Francesco",la:42.8552094,lo:13.5753384,ok:0,d:"Chiesa gotica iniziata nel 1258, simbolo della piazza. La facciata principale è su Via del Trivio; accanto c'è il Loggiato dei Mercanti.",t:"Consiglio da compilare.",q:"Chiesa di San Francesco, Ascoli Piceno"},
+{id:4,g:"Ponte Romano, Ascoli Piceno",c:"luoghi",i:"ponte",n:"Ponte Romano",la:42.8585132,lo:13.5718301,ok:0,d:"Il ponte romano di Porta Solestà attraversa il fiume Tronto e collega il centro storico con il quartiere di Borgo Solestà.",t:"Si raggiunge subito dopo Via delle Stelle; il lavatoio storico si trova nelle vicinanze.",q:"Ponte Romano di Solestà, Ascoli Piceno"},
+{id:5,g:"Forte Malatesta, Ascoli Piceno",c:"luoghi",i:"forte",n:"Forte Malatesta",la:42.8529003,lo:13.5853322,ok:0,d:"Fortezza dei Malatesta che domina il fiume Tronto, con vista sulla valle.",t:"Consiglio da compilare.",q:"Forte Malatesta, Ascoli Piceno"},
+{id:11,c:"luoghi",i:"lavatoio",n:"Lavatoio di Porta Solestà",la:42.8591132,lo:13.5719301,ok:0,d:"L'antico lavatoio pubblico, noto anche come Fonte di Sant'Emidio, si trova vicino al Ponte Romano di Porta Solestà.",t:"Si visita subito dopo il Ponte Romano, prima di proseguire verso il Tempietto di Sant’Emidio Rosso.",q:"Lavatoio pubblico di Porta Solestà, Ascoli Piceno"},
+{id:12,g:"Chiesa dei Santi Vincenzo e Anastasio, Ascoli Piceno",c:"luoghi",i:"vincenzo",n:"Chiesa dei Santi Vincenzo e Anastasio",la:42.8575487,lo:13.5738976,ok:0,d:"Vicino al Ponte di Solestà, si riconosce per la facciata a riquadri.",t:"Consiglio da compilare.",q:"Chiesa dei Santi Vincenzo e Anastasio, Ascoli Piceno"},
+{id:13,g:"Chiesa di San Pietro Martire, Ascoli Piceno",c:"luoghi",i:"pietro",n:"Chiesa di San Pietro Martire",la:42.8572381,lo:13.5732599,ok:0,d:"La chiesa più ampia della città: gotica, costruita dai domenicani, conserva il reliquario della Santa Spina.",t:"Consiglio da compilare.",q:"Chiesa di San Pietro Martire, Ascoli Piceno"},
+{id:14,g:"Palazzo Saladini Pilastri, Ascoli Piceno",c:"luoghi",i:"saladini",n:"Palazzo Saladini Pilastri",la:42.8554824,lo:13.5814872,ok:1,d:"Ex monastero benedettino, poi dimora dei conti Saladini Pilastri: oggi è del Comune ed è stato restaurato, con un grande giardino.",t:"Non accessibile fino all'apertura di gennaio.",q:"Palazzo Saladini Pilastri, Ascoli Piceno"},
+{id:15,g:"Chiostro di San Francesco, Ascoli Piceno",c:"luoghi",i:"chiostro",n:"Chiostro di San Francesco",la:42.8555228,lo:13.5750511,ok:0,d:"Il chiostro annesso alla chiesa di San Francesco, a pochi passi dalla piazza.",t:"Consiglio da compilare.",q:"Chiostro di San Francesco, Ascoli Piceno"},
 {id:16,c:"luoghi",i:"teatro",n:"Teatro Romano",la:42.853661,lo:13.568581,ok:0,d:"I resti del teatro romano raccontano le origini antiche di Ascoli Piceno.",t:"Un piccolo Colosseo nel cuore della città: verifica sul posto accesso e condizioni di visita.",q:"Teatro Romano, angolo Via Dino Angelini e Via Francesco Ricci, Ascoli Piceno"},
 {id:19,c:"luoghi",i:"merlo",n:"Via delle Stelle (Rua delle Stelle)",la:42.85778,lo:13.57133,ok:1,d:"Suggestiva via medievale che costeggia il Tronto. Un tempo qui si trovavano i merli della cinta muraria: per questo gli ascolani chiamano questa via “Dietro ai Merli”.",t:"Si attraversa dopo il Teatro Romano; da qui l’itinerario prosegue verso Ponte Romano e lavatoio, senza tornare sui propri passi.",q:"Via delle Stelle, Ascoli Piceno"},
+{id:20,g:"Statua del Cristo Redentore, Ascoli Piceno",c:"luoghi",i:"cristo",n:"Cristo Redentore",la:42.863278,lo:13.575667,ok:1,d:"La statua in travertino sulla Collina del Sacro Cuore è uno dei luoghi simbolo di Ascoli e guarda verso la città.",t:"Si trova in Via Collina Sacro Cuore 5. La salita è ripida: verifica accesso e percorso prima della visita.",q:"Statua del Cristo Redentore, Via Collina Sacro Cuore 5, Ascoli Piceno"},
 {id:17,c:"luoghi",i:"santemidio",n:"Tempietto di Sant’Emidio Rosso",la:42.859875,lo:13.570375,ok:0,d:"Il tempietto dedicato a Sant’Emidio Rosso, vicino a Porta Solestà.",t:"Una breve tappa da abbinare alla passeggiata verso Porta Solestà.",q:"Tempietto di Sant'Emidio Rosso, incrocio Via Pio Semproni e Via Francesco Paliotti, Ascoli Piceno"},
 {id:18,c:"luoghi",i:"arringo",n:"Piazza Arringo",la:42.85345,lo:13.57835,ok:1,d:"Una delle piazze storiche di Ascoli Piceno, dominata dalla Cattedrale di Sant’Emidio e dal Battistero di San Giovanni.",t:"Fermati ad ammirare la cattedrale e il battistero, tra i principali monumenti della città.",q:"Piazza Arringo, Ascoli Piceno"},
 {id:6,c:"mangiare",i:"mangiare",n:"Ristorante 1",la:42.855,lo:13.5745,ok:0,d:"Scheda da compilare: tipo di cucina e piatto da assaggiare.",t:"Perché lo consigliamo. Orari, prezzi, telefono.",q:"ristorante Ascoli Piceno centro"},
@@ -223,11 +380,38 @@ P.find(function(p){return p.id===12}).d="Chiesa in Piazza Ventidio Basso, ricono
 P.find(function(p){return p.id===13}).d="Ampia chiesa gotica domenicana, nota per custodire la reliquia della Santa Spina.";
 function ico(id,s){return '<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#'+id+'"/></svg>'}
 /* percorso, posizione e foto */
-var AC=[13.5755,42.8545],bnbPos=[13.5750,42.8538];
-var map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.org/styles/positron",center:AC,zoom:15.4,attributionControl:{compact:true}});
-map.scrollZoom.disable();
-map.addControl(new maplibregl.NavigationControl({showCompass:false}),"bottom-right");
+var AC=[13.5755,42.8545],bnbPos=[13.5731714,42.8574362];
+var map,mapEngineAvailable=false,mapReady=false,mapFailed=false;
+function updateMapNotice(){
+ var notice=document.getElementById('mapNotice'),en=document.documentElement.lang==='en';
+ notice.hidden=mapReady&&!mapFailed;
+ notice.textContent=mapFailed?(en?'The map is unavailable. You can still browse the places below and open directions in Google Maps.':'La mappa non è disponibile. Puoi comunque consultare i luoghi qui sotto e aprire le indicazioni su Google Maps.'):(en?'Loading the map…':'Caricamento della mappa…');
+}
+function fallbackMap(){
+ var sources={},layers={},noop=function(){};
+ return {scrollZoom:{disable:noop},addControl:noop,on:noop,once:noop,resize:noop,flyTo:noop,fitBounds:noop,setLayoutProperty:noop,setPaintProperty:noop,
+  getStyle:function(){return {layers:[]}},isStyleLoaded:function(){return false},getSource:function(id){return sources[id]},
+  addSource:function(id,value){sources[id]={data:value.data,setData:function(data){this.data=data}}},getLayer:function(id){return layers[id]},addLayer:function(layer){layers[layer.id]=layer}};
+}
+function makeMarker(element){
+ if(mapEngineAvailable)return new maplibregl.Marker({element:element});
+ return {setLngLat:function(){return this},addTo:function(){return this},remove:function(){element.remove()},getElement:function(){return element}};
+}
+function makeBounds(){return mapEngineAvailable?new maplibregl.LngLatBounds():{extend:function(){return this}}}
+function overviewMap(){
+ var bounds=makeBounds();bounds.extend(bnbPos);P.forEach(function(p){if(!p.locUnknown)bounds.extend([p.lo,p.la])});
+ map.fitBounds(bounds,{padding:{top:60,bottom:75,left:45,right:45},maxZoom:15.4,duration:0});
+}
+try{
+ map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.org/styles/positron",center:AC,zoom:15.4,attributionControl:{compact:true,customAttribution:'<a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener">Routing FOSSGIS</a> · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Fix the map</a>'}});
+ mapEngineAvailable=true;
+ map.scrollZoom.disable();map.addControl(new maplibregl.NavigationControl({showCompass:false}),'bottom-right');
+}catch(error){mapEngineAvailable=false;mapFailed=true;map=fallbackMap();document.getElementById('map').replaceChildren()}
+updateMapNotice();
+map.on('error',function(){mapFailed=true;updateMapNotice()});
+setTimeout(function(){if(!mapReady){mapFailed=true;updateMapNotice()}},12000);
 map.on("load",function(){
+ mapReady=true;mapFailed=false;updateMapNotice();
  map.getStyle().layers.forEach(function(l){try{
   if(/^poi|^airport|^aeroway/.test(l.id))map.setLayoutProperty(l.id,"visibility","none");
   if(l.id=="background")map.setPaintProperty(l.id,"background-color","#f5f4f0");
@@ -236,6 +420,7 @@ map.on("load",function(){
   if(/^park|landcover/.test(l.id)&&l.type=="fill")map.setPaintProperty(l.id,"fill-color","#e7eae2");
  }catch(e){}});
  ensureRouteLayer();
+ if(!currentPlace&&document.getElementById('routebox').hidden)overviewMap();
 });
 function ensureRouteLayer(){
  if(!map.getSource("route"))map.addSource("route",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
@@ -244,58 +429,29 @@ function ensureRouteLayer(){
 }
 function mkEl(i,c,lab){var e=document.createElement("div");e.className="mk";e.innerHTML='<div class="pin '+(c||"")+'">'+ico(i,19)+'</div>'+(lab?'<span class="lab">'+lab+'</span>':"");e.tabIndex=0;e.setAttribute("role","button");return e}
 var pins={},card=document.getElementById("card"),groups=document.getElementById("groups"),chips=document.getElementById("chips"),um=null;
-var bm=new maplibregl.Marker({element:mkEl("torre","bnb","B&B nella Torre")}).setLngLat(bnbPos).addTo(map);
+var bnbElement=mkEl("torre","bnb","B&B nella Torre");bnbElement.removeAttribute("role");bnbElement.removeAttribute("tabindex");
+var bm=makeMarker(bnbElement).setLngLat(bnbPos).addTo(map);
 P.forEach(function(p){
  p.el=mkEl(p.i);p.el.setAttribute("aria-label",p.n);
- p.mk=new maplibregl.Marker({element:p.el}).setLngLat([p.lo,p.la]).addTo(map);
+ p.mk=makeMarker(p.el).setLngLat([p.lo,p.la]);if(!p.locUnknown)p.mk.addTo(map);
  p.el.addEventListener("click",function(){window.selectPlace(p,"map")});
  p.el.addEventListener("keydown",function(e){if(e.key=="Enter"||e.key==" "){e.preventDefault();window.selectPlace(p,"map")}});
  pins[p.id]=p.mk});
-/* posizioni vere dei luoghi, cercate una volta e ricordate */
-function geo(q,cb){var key="geo2:"+q;
- try{var c=JSON.parse(localStorage.getItem(key));if(c&&c.length==2)return cb(c,true)}catch(e){}
- fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=it&viewbox=13.50,42.89,13.65,42.82&bounded=1&q="+encodeURIComponent(q))
- .then(function(r){return r.json()}).then(function(d){
-  if(d&&d[0]){var c=[parseFloat(d[0].lon),parseFloat(d[0].lat)];try{localStorage.setItem(key,JSON.stringify(c))}catch(e){}cb(c,false)}else cb(null,false)
- }).catch(function(){cb(null,false)})}
-function placeLav(){var a=P.filter(function(x){return x.id==4})[0],l=P.filter(function(x){return x.id==11})[0];if(a&&l){l.la=a.la+0.0006;l.lo=a.lo+0.0001;l.mk.setLngLat([l.lo,l.la])}}
-var Q=P.filter(function(p){return p.g}).map(function(p){return{q:p.g,f:function(c){if(c){p.lo=c[0];p.la=c[1];p.mk.setLngLat(c)}if(p.id==4)placeLav()}}});
-Q.push({q:"Via delle Donne 10, Ascoli Piceno",f:function(c){if(c){bnbPos=c;bm.setLngLat(c)}}});
-(function nx(i){if(i>=Q.length)return;geo(Q[i].q,function(c,ca){Q[i].f(c);setTimeout(function(){nx(i+1)},ca?0:1100)})})(0);
-/* foto: fonti Wikimedia Commons selezionate manualmente */
-/* foto: file di Wikimedia Commons; autore e licenza vengono letti da Commons */
-var PH={"1": ["Piazza del Popolo (Ascoli Piceno).jpg"], "2": ["Duomo in Ascoli Piceno facade.jpg", "La Cattedrale di San Emidio in Ascoli Piceno Italy.jpg", "Ascoli Piceno - cattedrale di Sant'Emidio - 2026-09-05 22-28-25 002.jpg"], "3": ["Ascoli popoli.jpg", "Ascoli Piceno - chiesa di San Francesco - 001.jpg"], "4": ["Ponte Romano di Solestà Ascoli Piceno.jpg"], "5": ["Ascoli Piceno - forte Malatesta - 002.jpg"], "11": ["Lavatoio Porta Solestà.jpg"], "12": ["Ascoli Piceno - Chiesa dei Santi Vincenzo e Anastasio.jpg"], "13": ["Ascoli Piceno chiesa di San Pietro Martire.jpg", "484AscoliPSPietroMartire.JPG", "Ascoli Piceno 2015 by-RaBoe 113.jpg", "Ascoli Piceno - Chiesa di San Pietro martire - 2023-09-30 08-19-46 001.jpg"], "15": ["Chiostro di San Francesco AP.jpg"]};
-var SRCH={14:"Palazzo Saladini Pilastri Ascoli Piceno"}; var LOCAL={};
-function pSearch(p,q,cb){
- fetch("https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=extmetadata|url&iiurlwidth=900&gsrsearch="+encodeURIComponent(q))
- .then(function(r){return r.json()}).then(function(d){var pg=d.query&&d.query.pages,a=pg?Object.keys(pg).map(function(k){return pg[k]}).filter(function(x){return x.imageinfo}).sort(function(x,y){return x.index-y.index}):[];
-  if(!a.length)return cb(null);var ii=a[(p.pi||0)%a.length].imageinfo[0],m=ii.extmetadata||{},au=((m.Artist&&m.Artist.value)||"Autore indicato su Commons").replace(/<[^>]*>/g,"").trim(),li=(m.LicenseShortName&&m.LicenseShortName.value)||"licenza su Commons";
-  cb({u:ii.thumburl||ii.url,s:ii.descriptionurl,a:au+" · "+li,more:a.length>1})}).catch(function(){cb(null)})}
-function photo(p,cb){if(LOCAL[p.id])return cb(LOCAL[p.id]);if(SRCH[p.id])return pSearch(p,SRCH[p.id],cb);var c=PH[p.id];if(!c)return pSearch(p,(p.n||p.q)+" Ascoli Piceno",cb);var n=c.length,k=(p.pi||0)%n;
- (function tr(t){var f=c[(k+t)%n];
-  fetch("https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=extmetadata|url&iiurlwidth=900&titles="+encodeURIComponent("File:"+f))
-  .then(function(r){return r.json()}).then(function(d){
-   var pg=d.query&&d.query.pages,x=pg&&pg[Object.keys(pg)[0]],ii=x&&x.imageinfo&&x.imageinfo[0];
-   if(!ii){if(t+1<n)return tr(t+1);return pSearch(p,(p.n||p.q)+" Ascoli Piceno",cb)}
-   var m=ii.extmetadata||{},au=((m.Artist&&m.Artist.value)||"Autore indicato su Commons").replace(/<[^>]*>/g,"").trim(),li=(m.LicenseShortName&&m.LicenseShortName.value)||"licenza su Commons";
-   cb({u:ii.thumburl||ii.url,s:ii.descriptionurl,a:au+" · "+li,more:n>1})
-  }).catch(function(){if(t+1<n)tr(t+1);else pSearch(p,(p.n||p.q)+" Ascoli Piceno",cb)})})(0)}
-function setPhoto(p,x){var sl=document.getElementById("slab");if(!x||!sl||!currentPlace||currentPlace.id!=p.id)return;
- sl.className="slab photo";
- sl.innerHTML='<img alt="'+p.n+'" src="'+x.u+'"><span class="cr">'+(x.s?'<a href="'+x.s+'" target="_blank" rel="noopener">'+x.a+'</a>':x.a)+'</span>'+(x.more?'<button class="alt" type="button" onclick="nextPhoto('+p.id+')">Altra foto</button>':'');
-}
+/* Coordinate fissate nei dati sopra (geocodificate una volta sola): all'apertura non parte nessuna ricerca.
+   Toglie dal browser la cache "geo2:" lasciata dalle versioni precedenti. */
+try{Object.keys(localStorage).forEach(function(k){if(k.indexOf("geo2:")===0)localStorage.removeItem(k)})}catch(e){}
+/* foto: file di Wikimedia Commons ospitati sul sito (assets/photos), con autore, licenza e link alla pagina del file.
+   Aprire una scheda non invia richieste a Wikimedia. */
+var PHOTOS={"1":[{"u":"assets/photos/1-1.jpg","s":"https://commons.wikimedia.org/wiki/File:Piazza_del_Popolo_(Ascoli_Piceno).jpg","a":"Alessandro Bonvini from Reggio Emilia, Italy · CC BY 2.0","author":"Alessandro Bonvini from Reggio Emilia, Italy","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0","title":"Piazza del Popolo (Ascoli Piceno).jpg"}],"2":[{"u":"assets/photos/2-1.jpg","s":"https://commons.wikimedia.org/wiki/File:Duomo_in_Ascoli_Piceno_facade.jpg","a":"PaestumPaestum · CC BY 4.0","author":"PaestumPaestum","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0","title":"Duomo in Ascoli Piceno facade.jpg"},{"u":"assets/photos/2-2.jpg","s":"https://commons.wikimedia.org/wiki/File:La_Cattedrale_di_San_Emidio_in_Ascoli_Piceno_Italy.jpg","a":"Florian Prischl · Public domain","author":"Florian Prischl","license":"Public domain","licenseUrl":"","title":"La Cattedrale di San Emidio in Ascoli Piceno Italy.jpg"},{"u":"assets/photos/2-3.jpg","s":"https://commons.wikimedia.org/wiki/File:Ascoli_Piceno_-_cattedrale_di_Sant%27Emidio_-_2026-09-05_22-28-25_002.jpg","a":"ROSANDRO54 · CC BY-SA 4.0","author":"ROSANDRO54","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","title":"Ascoli Piceno - cattedrale di Sant'Emidio - 2026-09-05 22-28-25 002.jpg"}],"3":[{"u":"assets/photos/3-1.jpg","s":"https://commons.wikimedia.org/wiki/File:Ascoli_popoli.jpg","a":"Idéfix at Dutch Wikipedia · CC BY-SA 3.0","author":"Idéfix at Dutch Wikipedia","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/","title":"Ascoli popoli.jpg"},{"u":"assets/photos/3-2.jpg","s":"https://commons.wikimedia.org/wiki/File:Ascoli_Piceno_-_chiesa_di_San_Francesco_-_001.jpg","a":"Diego_Baglieri · CC BY-SA 4.0","author":"Diego_Baglieri","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","title":"Ascoli Piceno - chiesa di San Francesco - 001.jpg"}],"4":[{"u":"assets/photos/4-1.jpg","s":"https://commons.wikimedia.org/wiki/File:Ponte_Romano_di_Solest%C3%A0_Ascoli_Piceno.jpg","a":"Infinitispazi at Italian Wikipedia · CC BY-SA 3.0","author":"Infinitispazi at Italian Wikipedia","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0","title":"Ponte Romano di Solestà Ascoli Piceno.jpg"}],"5":[{"u":"assets/photos/5-1.jpg","s":"https://commons.wikimedia.org/wiki/File:Ascoli_Piceno_-_forte_Malatesta_-_002.jpg","a":"Diego_Baglieri · CC BY-SA 4.0","author":"Diego_Baglieri","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","title":"Ascoli Piceno - forte Malatesta - 002.jpg"}],"11":[{"u":"assets/photos/11-1.jpg","s":"https://commons.wikimedia.org/wiki/File:Lavatoio_Porta_Solest%C3%A0.jpg","a":"Sibilla.io at Italian Wikipedia · CC BY-SA 3.0","author":"Sibilla.io at Italian Wikipedia","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0","title":"Lavatoio Porta Solestà.jpg"}],"12":[{"u":"assets/photos/12-1.jpg","s":"https://commons.wikimedia.org/wiki/File:Ascoli_Piceno_-_Chiesa_dei_Santi_Vincenzo_e_Anastasio.jpg","a":"Pietro · CC BY-SA 4.0","author":"Pietro","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","title":"Ascoli Piceno - Chiesa dei Santi Vincenzo e Anastasio.jpg"}],"13":[{"u":"assets/photos/13-1.jpg","s":"https://commons.wikimedia.org/wiki/File:Ascoli_Piceno_chiesa_di_San_Pietro_Martire.jpg","a":"Incisore sconosciuto · Public domain","author":"Incisore sconosciuto","license":"Public domain","licenseUrl":"","title":"Ascoli Piceno chiesa di San Pietro Martire.jpg"},{"u":"assets/photos/13-2.jpg","s":"https://commons.wikimedia.org/wiki/File:484AscoliPSPietroMartire.JPG","a":"MarkusMark · CC BY-SA 3.0","author":"MarkusMark","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0","title":"484AscoliPSPietroMartire.JPG"},{"u":"assets/photos/13-3.jpg","s":"https://commons.wikimedia.org/wiki/File:Ascoli_Piceno_2015_by-RaBoe_113.jpg","a":"© Ra Boe / Wikipedia · CC BY-SA 3.0 de","author":"© Ra Boe / Wikipedia","license":"CC BY-SA 3.0 de","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/de/deed.en","title":"Ascoli Piceno 2015 by-RaBoe 113.jpg"},{"u":"assets/photos/13-4.jpg","s":"https://commons.wikimedia.org/wiki/File:Ascoli_Piceno_-_Chiesa_di_San_Pietro_martire_-_2023-09-30_08-19-46_001.jpg","a":"Anto6464 · CC BY-SA 4.0","author":"Anto6464","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","title":"Ascoli Piceno - Chiesa di San Pietro martire - 2023-09-30 08-19-46 001.jpg"}],"15":[{"u":"assets/photos/15-1.jpg","s":"https://commons.wikimedia.org/wiki/File:Chiostro_di_San_Francesco_AP.jpg","a":"Infinitispazi at Italian Wikipedia · CC BY-SA 3.0","author":"Infinitispazi at Italian Wikipedia","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0","title":"Chiostro di San Francesco AP.jpg"}],"16":[{"u":"assets/photos/16-1.jpg","s":"https://commons.wikimedia.org/wiki/File:Teatro_Romano_di_Ascoli_Piceno.jpg","a":"Infinitispazi · CC BY-SA 3.0","author":"Infinitispazi","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0","title":"Teatro Romano di Ascoli Piceno.jpg"},{"u":"assets/photos/16-2.jpg","s":"https://commons.wikimedia.org/wiki/File:Centro_storico,_63100_Ascoli_Piceno_AP,_Italy_-_panoramio_(29).jpg","a":"trolvag · CC BY-SA 3.0","author":"trolvag","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0","title":"Centro storico, 63100 Ascoli Piceno AP, Italy - panoramio (29).jpg"}],"17":[{"u":"assets/photos/17-3.jpg","s":"https://commons.wikimedia.org/wiki/File:Tempietto_Sant%27Emidio_Rosso_Ascoli_Piceno.jpg","a":"Sibilla.io at Italian Wikipedia · CC BY-SA 3.0","author":"Sibilla.io at Italian Wikipedia","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0","title":"Tempietto Sant'Emidio Rosso Ascoli Piceno.jpg"},{"u":"assets/photos/17-1.jpg","s":"https://commons.wikimedia.org/wiki/File:Ascoli_Piceno_-_Tempietto_di_Sant%27Emidio_Rosso_-_2024-09-26_13-44-23_002.jpg","a":"Catia Scatasta · CC BY-SA 4.0","author":"Catia Scatasta","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","title":"Ascoli Piceno - Tempietto di Sant'Emidio Rosso - 2024-09-26 13-44-23 002.jpg"},{"u":"assets/photos/17-2.jpg","s":"https://commons.wikimedia.org/wiki/File:Ascoli_Piceno_-_Tempietto_di_Sant%27Emidio_Rosso_-_2024-09-26_13-44-23_001.jpg","a":"Catia Scatasta · CC BY-SA 4.0","author":"Catia Scatasta","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","title":"Ascoli Piceno - Tempietto di Sant'Emidio Rosso - 2024-09-26 13-44-23 001.jpg"}],"18":[{"u":"assets/photos/18-1.jpg","s":"https://commons.wikimedia.org/wiki/File:Ascoli_Piceno_Piazza_Arringo.jpg","a":"Imamerrante it · CC BY-SA 4.0","author":"Imamerrante it","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","title":"Ascoli Piceno Piazza Arringo.jpg"},{"u":"assets/photos/18-2.jpg","s":"https://commons.wikimedia.org/wiki/File:Cammino_Francescano_della_Marca,_Ascoli_Piceno,_Piazza_Arringo_01.jpg","a":"Mongolo1984 · CC BY-SA 4.0","author":"Mongolo1984","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","title":"Cammino Francescano della Marca, Ascoli Piceno, Piazza Arringo 01.jpg"},{"u":"assets/photos/18-3.jpg","s":"https://commons.wikimedia.org/wiki/File:Una_delle_due_fontane_della_piazza,_Piazza_Arringo,_Centro_storico,_Ascoli_Piceno_AP,_Marche,_Italy_-_panoramio.jpg","a":"trolvag · CC BY-SA 3.0","author":"trolvag","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0","title":"Una delle due fontane della piazza, Piazza Arringo, Centro storico, Ascoli Piceno AP, Marche, Italy - panoramio.jpg"}],"19":[{"u":"assets/photos/19-1.jpg","s":"https://commons.wikimedia.org/wiki/File:Via_delle_Stelle_di_Ascoli_Piceno.jpg","a":"Original uploader was Infinitispazi at it.wikipedia · CC BY-SA 3.0","author":"Original uploader was Infinitispazi at it.wikipedia","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0","title":"Via delle Stelle di Ascoli Piceno.jpg"}]};
+function photo(p,cb){var list=PHOTOS[p.id],f=list&&list.length?list[(p.pi||0)%list.length]:null;
+ /* asincrono come prima: la scheda imposta il luogo corrente subito dopo aver chiesto la foto */
+ setTimeout(function(){cb(f?Object.assign({},f,{more:list.length>1}):null)},0)}
+function setPhoto(p,x){} /* sostituita più sotto da photoSet */
 function loadPhoto(p){photo(p,function(x){setPhoto(p,x)})}
 function nextPhoto(id){var p=P.filter(function(x){return x.id==id})[0];p.pi=(p.pi||0)+1;loadPhoto(p)}
 /* tragitto a piedi: B&B di default, posizione dell'utente solo su richiesta */
 var routeMode="bnb", currentPlace=null;
-function route(p,mode){
- currentPlace=p;if(mode)routeMode=mode;
- var rt=document.getElementById("rt");if(rt)rt.textContent="Calcolo il percorso a piedi…";
- function go(o,lab){fetch("https://routing.openstreetmap.de/routed-foot/route/v1/foot/"+o[0]+","+o[1]+";"+p.lo+","+p.la+"?overview=full&geometries=geojson").then(function(r){return r.json()}).then(function(d){var r0=d.routes&&d.routes[0];if(!r0)throw 0;map.getSource("route").setData({type:"Feature",geometry:r0.geometry});var b=new maplibregl.LngLatBounds();r0.geometry.coordinates.forEach(function(c){b.extend(c)});map.fitBounds(b,{padding:{top:70,bottom:70,left:50,right:50},maxZoom:17.5});var m=Math.max(1,Math.round(r0.duration/60)),k=r0.distance<1000?(Math.round(r0.distance/10)*10)+" m":(r0.distance/1000).toFixed(1).replace(".",",")+" km";var t=document.getElementById("rt");if(!t)return;t.innerHTML="<b>"+m+" min a piedi</b> · "+k+"<br>Partenza: "+lab+"<br><button class=\"lnk\" id=\"routeSwitch\">"+(routeMode==="bnb"?"Usa la mia posizione":"Torna alla partenza del B&B")+"</button>";document.getElementById("routeSwitch").onclick=function(){route(p,routeMode==="bnb"?"me":"bnb")};}).catch(function(){var t=document.getElementById("rt");if(t)t.textContent="Percorso non disponibile in questo momento.";map.flyTo({center:[p.lo,p.la],zoom:17,duration:matchMedia('(max-width: 820px)').matches?280:700})})}
- if(routeMode==="bnb"){go(bnbPos,"B&B nella Torre");return}
- if(!navigator.geolocation){routeMode="bnb";go(bnbPos,"B&B nella Torre");return}
- navigator.geolocation.getCurrentPosition(function(g){var me=[g.coords.longitude,g.coords.latitude];if(!um){var d=document.createElement("div");d.className="me";um=new maplibregl.Marker({element:d}).setLngLat(me).addTo(map)}else um.setLngLat(me);go(me,"la tua posizione");var st=document.getElementById("locStatus");if(st)st.textContent="Partenza: la tua posizione";},function(){routeMode="bnb";var st=document.getElementById("locStatus");if(st)st.textContent="Posizione non concessa · uso il B&B";go(bnbPos,"B&B nella Torre")},{enableHighAccuracy:true,timeout:10000,maximumAge:30000})}
-function setMode(m){routeMode=m;var st=document.getElementById("locStatus");if(m==="bnb"){if(st)st.textContent="Partenza predefinita: B&B nella Torre";if(currentPlace)route(currentPlace,"bnb")}else{if(currentPlace)route(currentPlace,"me");else{var first=P.filter(function(x){return x.g})[0];if(first){show(first.id);route(first,"me")}}}}
+var route,setMode; // Implementazioni uniche nel blocco interattivo seguente.
 document.getElementById("useMe").onclick=function(){setMode("me")};document.getElementById("useBnb").onclick=function(){setMode("bnb")};
 /* liste per categoria */
 Object.keys(CAT).forEach(function(c){
@@ -303,10 +459,10 @@ Object.keys(CAT).forEach(function(c){
  s.innerHTML='<h2>'+CAT[c]+'</h2><div class="list"></div>';
  P.filter(function(p){return p.c==c}).forEach(function(p){
   var b=document.createElement("button");b.className="item";b.dataset.id=p.id;b.innerHTML=ico(p.i,30)+'<span>'+p.n+'<small></small></span>';
-  b.addEventListener("click",function(){window.selectPlace(p,"list");document.querySelector(".map").scrollIntoView({behavior:"smooth",block:"nearest"})});
+  b.addEventListener("click",function(){window.selectPlace(p,"list");if(innerWidth>820)document.querySelector(".map").scrollIntoView({behavior:"smooth",block:"nearest"})});
   s.lastChild.appendChild(b)});
  groups.appendChild(s)});
-function show(id){var p=P.filter(function(x){return x.id==id})[0];for(var k in pins){var e=pins[k].getElement();if(e)e.firstChild.classList.toggle("on",k==id)}card.innerHTML='<button class="cardclose" type="button" aria-label="Chiudi">×</button><div class="slab" id="slab">'+ico(p.i,76)+'</div><div class="body"><span class="tag">'+CAT[p.c]+'</span><h3>'+p.n+'</h3><span class="badge '+(p.id==14?'no':'')+'">'+(p.id==14?'Non accessibile':(p.c=='luoghi'?'Accesso/orari da verificare':'Orari non disponibili'))+'</span><p>'+p.d+'</p><p class="tip">'+p.t+'</p><div class="meta" id="rt">Tocca l’icona sulla mappa per vedere il percorso a piedi.</div></div>';card.classList.add('open');card.querySelector('.cardclose').onclick=function(){card.classList.remove('open')};loadPhoto(p)}
+function show(id){var p=P.filter(function(x){return x.id==id})[0];for(var k in pins){var e=pins[k].getElement();if(e)e.firstChild.classList.toggle("on",k==id)}card.innerHTML='<div class="card-toolbar"><button class="cardclose" type="button" aria-label="Chiudi">×</button></div><div class="slab" id="slab">'+ico(p.i,76)+'</div><div class="body"><span class="tag">'+CAT[p.c]+'</span><h3 id="placeTitle" tabindex="-1">'+p.n+'</h3><span class="badge '+(p.id==14?'no':'')+'">'+(p.id==14?'Non accessibile':(p.c=='luoghi'?'Accesso/orari da verificare':'Orari non disponibili'))+'</span><p>'+p.d+'</p><p class="tip">'+p.t+'</p><div class="meta" id="rt" role="status">Tocca l’icona sulla mappa per vedere il percorso a piedi.</div></div>';card.classList.add('open');card.querySelector('.cardclose').onclick=function(){card.classList.remove('open')};loadPhoto(p)}
 /* filtri */
 [["tutti","Tutti"],["luoghi","Luoghi simbolo"],["mangiare","Dove mangiare"],["acquisti","Acquisti"]].forEach(function(f,i){
  var b=document.createElement("button");b.className="chip";b.setAttribute("aria-pressed",i==0);
@@ -328,7 +484,7 @@ tips.innerHTML='<h2>I consigli di Daniele</h2><p class="intro">I posti che Danie
   var e=document.createElement("div");e.className="tip2";e.dataset.id=p.id;
   e.innerHTML='<b>'+p.n+'</b><p>'+t[1]+'. '+t[2]+'</p>';
   var b=document.createElement("button");b.className="lnk";b.textContent="Vedi sulla mappa";
-  b.addEventListener("click",function(){window.selectPlace(p,"list");document.querySelector(".map").scrollIntoView({behavior:"smooth",block:"nearest"})});
+  b.addEventListener("click",function(){window.selectPlace(p,"list");if(innerWidth>820)document.querySelector(".map").scrollIntoView({behavior:"smooth",block:"nearest"})});
   e.appendChild(b);d.appendChild(e)});
  tips.lastChild.appendChild(d)});
 
@@ -337,30 +493,61 @@ var UI_LANG='it';
 var EN={1:'The travertine-paved heart of Ascoli, framed by arcades and historic buildings.',2:'The cathedral dedicated to Saint Emidio in Piazza Arringo.',3:'A Gothic church begun in 1258, beside the Loggia dei Mercanti.',4:'The Roman bridge at Porta Solestà crosses the Tronto river.',5:'A fortress overlooking the Tronto valley.',11:'The old public washhouse near Porta Solestà.',12:'A church recognised by its distinctive gridded façade.',13:'A large Gothic Dominican church.',14:'A restored former Benedictine monastery, later the residence of the Saladini Pilastri counts.',15:'The cloister adjoining San Francesco.'};
 document.getElementById('search').oninput=function(){var q=this.value.toLowerCase();document.querySelectorAll('.item').forEach(function(e){var p=P.find(function(x){return x.id==e.dataset.id});e.classList.toggle('hide',!!q&&!(p.n+' '+CAT[p.c]+' '+p.d).toLowerCase().includes(q))})};
 var TOUR=[1,3,15,2,13,12,4];document.getElementById('tour').onclick=function(){var b=document.getElementById('routebox'),s=document.getElementById('steps');b.hidden=false;s.innerHTML='';TOUR.forEach(function(id,i){var p=P.find(x=>x.id==id),x=document.createElement('button');x.textContent=(i+1)+'. '+p.n;x.onclick=function(){show(id);route(p)};s.appendChild(x)});b.scrollIntoView({behavior:'smooth'})};
-document.getElementById('lang').onclick=function(){UI_LANG=UI_LANG=='it'?'en':'it';var en=UI_LANG=='en';this.textContent=en?'IT':'EN';document.documentElement.lang=en?'en':'it';document.querySelector('.top h1').textContent=en?'Ascoli, selected for you':'Ascoli, scelta da noi per te';document.getElementById('search').placeholder=en?'Search a place':'Cerca un luogo';document.getElementById('tour').textContent=en?'Ascoli in 2 hours':'Ascoli in 2 ore'};
+document.getElementById('lang').onclick=function(){UI_LANG=UI_LANG=='it'?'en':'it';var en=UI_LANG=='en';this.textContent=en?'IT':'EN';document.documentElement.lang=en?'en':'it';document.querySelector('.top h1').textContent=en?'Ascoli, selected for you':'Ascoli, scelta da noi per te';document.getElementById('search').placeholder=en?'Search a place':'Cerca un luogo';document.getElementById('tour').textContent=en?'Itineraries · 1, 2 or 3 days':'Itinerari · 1, 2 o 3 giorni'};
 
 </script>
 
 <script>
 (function(){
 var L='it',ov=document.getElementById('sheetOverlay'),oldShow=show,routebox=document.getElementById('routebox'),useMe=document.getElementById('useMe'),useBnb=document.getElementById('useBnb'),locStatus=document.getElementById('locStatus'),search=document.getElementById('search'),lang=document.getElementById('lang'),tips=document.getElementById('tips');
-var T={it:{title:'Ascoli, scelta da noi per te',sub:'Dove mangiare, dove fare acquisti e cosa non perdere durante il soggiorno. Il percorso parte dal B&B; se vuoi, puoi usare la tua posizione.',me:'Usa la mia posizione',bnb:'Usa il B&B',start:'Partenza predefinita: B&B nella Torre',dir:'Come arrivare al B&B',search:'Cerca un luogo',tour:'Ascoli in 2 ore',all:'Tutti',land:'Luoghi simbolo',food:'Dove mangiare',shop:'Acquisti',privacy:'Privacy e informazioni',tips:'I consigli di Daniele',intro:'Spazi predisposti per i consigli ufficiali di Daniele.',view:'Vedi sulla mappa',notopen:'Non accessibile',check:'Accesso e orari da verificare',pending:'Contenuto in preparazione',tap:'Seleziona il luogo per vedere il percorso a piedi.',footer:'B&B nella Torre · Ascoli Piceno · mappa © OpenStreetMap e OpenFreeMap · foto Wikimedia Commons con attribuzione',tourintro:'Passeggiata nel centro storico · circa 2 ore · 9 tappe',geo:'Geolocalizzazione:',geot:'La posizione non viene richiesta all’apertura. Se scegli “Usa la mia posizione”, il browser chiede il permesso e invia le coordinate al servizio di routing per calcolare il percorso. Se neghi il permesso, la partenza resta il B&B.',services:'Servizi esterni:',servicest:'La pagina utilizza servizi esterni per caratteri, mappa, coordinate, percorsi e fotografie. Possono ricevere indirizzo IP e dati tecnici. Il browser salva le coordinate dei luoghi cercati e la preferenza del tema. L’hosting dipende dalla configurazione (per esempio Vercel). Il sito non usa cookie né strumenti di analisi.',owner:'Titolare:',ownert:'Nome/ragione sociale e contatto del titolare da inserire prima della pubblicazione ufficiale.',note:'Nota:',notet:'Questa informativa tecnica non sostituisce una verifica legale specifica.'},en:{title:'Ascoli, selected for you',sub:'Discover where to eat, shop and what not to miss during your stay. Routes start from the B&B, or you can use your current location.',me:'Use my location',bnb:'Use the B&B',start:'Default starting point: B&B nella Torre',dir:'Directions to the B&B',search:'Search for a place',tour:'Ascoli in 2 hours',all:'All',land:'Landmarks',food:'Where to eat',shop:'Shopping',privacy:'Privacy and information',tips:'Daniele’s recommendations',intro:'Reserved spaces for Daniele’s future official recommendations.',view:'View on map',notopen:'Not open to visitors',check:'Access and hours to be confirmed',pending:'Content coming soon',tap:'Select the place to view the walking route.',footer:'B&B nella Torre · Ascoli Piceno · map © OpenStreetMap and OpenFreeMap · Wikimedia Commons images with attribution',tourintro:'Historic-centre walk · about 2 hours · 9 stops',geo:'Geolocation:',geot:'Your location is not requested when the page opens. If you choose “Use my location”, the browser asks for permission and sends the coordinates to the routing service to calculate the route. If permission is denied, the B&B remains the starting point.',services:'External services:',servicest:'The page uses external services for fonts, maps, coordinates, routes and photos. They may receive the IP address and technical data. The browser stores searched place coordinates and the theme preference. Hosting depends on your setup (for example, Vercel). The site uses no cookies or analytics tools.',owner:'Data controller:',ownert:'Add the data controller’s name and contact details before official publication.',note:'Please note:',notet:'This technical notice does not replace a specific legal review.'}};
-T.it.tour='Ascoli a piedi · 2h 30';T.en.tour='Ascoli on foot · 2h 30';
-Object.assign(T.it,{privacy:"Privacy e informazioni legali",geo:"Geolocalizzazione e percorso:",geot:"La posizione del dispositivo non viene richiesta all’apertura. Se scegli Usa la mia posizione, il browser chiede il permesso e le coordinate vengono inviate al servizio di routing. Anche scegliendo il B&B come partenza, le coordinate del B&B e del luogo selezionato vengono inviate al servizio quando chiedi un percorso. DA COMPILARE: finalità e base giuridica di ciascun uso, durata di conservazione presso il servizio e link alla sua informativa privacy.",services:"Dati e servizi esterni:",servicest:"Il sito salva nel browser le coordinate dei luoghi (localStorage, per riutilizzarle nelle visite successive) e la preferenza del tema. Carica Google Fonts e jsDelivr; usa OpenFreeMap/OpenStreetMap per la mappa, Nominatim per cercare coordinate, routing.openstreetmap.de per i percorsi e Wikimedia Commons per foto e attribuzioni. Google Maps si apre solo se scegli il relativo link. Questi servizi e Vercel (hosting) possono ricevere IP e dati tecnici. DA COMPILARE dopo verifica della configurazione: identità e ruolo dei fornitori, informative, conservazione dei log, paesi di trattamento ed eventuali garanzie per trasferimenti fuori dallo Spazio economico europeo. Nel codice esaminato non risultano analytics o cookie impostati dal sito: verificare anche ciò che aggiungono hosting e servizi; se si attivano strumenti di tracciamento non tecnici, predisporre il consenso preventivo.",owner:"Titolare e dati del gestore — DA COMPILARE:",ownert:"Nome e cognome o ragione sociale; domicilio o sede legale; email per contatti e richieste privacy; altro recapito diretto, se previsto; iscrizione REA/Registro imprese se applicabile; partita IVA se l’attività è soggetta a imposta (confermare l’applicabilità con il commercialista). DA DEFINIRE: finalità e base giuridica di ogni trattamento, tempi/criteri di conservazione, destinatari e responsabili, trasferimenti internazionali, modalità per esercitare i diritti e presentare reclamo al Garante. Indicare il DPO solo se nominato o richiesto.",note:"Prima della pubblicazione:",notet:"Sostituire i campi DA COMPILARE con dati verificati; completare basi giuridiche, conservazione, fornitori/destinatari e diritti; mantenere l’informativa anche in inglese e aggiornarla se cambiano servizi o configurazioni. Questa bozza descrive il codice del progetto e non certifica la versione online: il titolare deve verificare la configurazione reale e validare l’informativa con un professionista privacy."});
-Object.assign(T.en,{privacy:"Privacy and legal information",geo:"Location and routes:",geot:"Your device location is not requested when the page opens. If you choose Use my location, the browser asks permission and sends the coordinates to the routing service. If you request a route starting from the B&B, the B&B and selected place coordinates are also sent. TO COMPLETE: purpose and legal basis for each use, routing-service retention period and link to its privacy notice.",services:"Data and external services:",servicest:"The site stores searched place coordinates (localStorage, for later visits) and the theme preference in the browser. It loads Google Fonts and jsDelivr; it uses OpenFreeMap/OpenStreetMap for maps, Nominatim for coordinate lookup, routing.openstreetmap.de for routes, and Wikimedia Commons for photos and credits. Google Maps opens only if you follow its link. These services and Vercel (hosting) may receive IP address and technical data. TO COMPLETE after checking the actual setup: provider identities/roles, privacy notices, log retention, processing countries, and safeguards for transfers outside the EEA. No analytics or site-set cookies appear in the reviewed code; also check what hosting and third-party services add. If non-essential tracking is enabled, obtain consent before it starts.",owner:"Controller and operator details — TO COMPLETE:",ownert:"Add full name or company name; home/business registered address; email for contact and privacy requests; another direct contact channel if provided; REA/Companies Register details if applicable; VAT number if the activity is taxable (confirm with the accountant). TO DEFINE: purpose and legal basis for each use, retention periods/criteria, recipients and processors, international transfers, how to exercise rights and complain to the Italian DPA. Include a DPO only if appointed or required.",note:"Before publication:",notet:"Replace TO COMPLETE fields with verified details; finalize legal bases, retention, providers/recipients and rights; provide this notice in English and update it if services or settings change. This draft describes the project code and does not certify the deployed setup: the controller must verify the actual configuration and have the notice reviewed by a privacy professional."});
-Object.assign(T.it,{geot:"La posizione del dispositivo non viene richiesta all’apertura. Se scegli Usa la mia posizione, il browser chiede il permesso e le coordinate vengono inviate al servizio di routing. Anche chiedendo un percorso con partenza dal B&B, le coordinate del B&B e del luogo selezionato vengono inviate al servizio. Finalità: calcolare e mostrare il percorso richiesto. Base proposta: legittimo interesse del titolare a fornire la funzione di mappa e itinerario (art. 6.1.f GDPR); per le coordinate personali della posizione del dispositivo, consenso facoltativo (art. 6.1.a GDPR), espresso scegliendo la funzione dopo questa informativa e autorizzando la geolocalizzazione nel browser. Il rifiuto non impedisce di usare il sito e lascia il B&B come partenza.",servicest:"Finalità: caricare la mappa, trovare le coordinate dei luoghi, mostrare foto e percorsi richiesti, ricordare le preferenze e proteggere il sito. Base proposta: legittimo interesse del titolare (art. 6.1.f GDPR) per erogazione, funzionamento e sicurezza del sito, previa verifica del bilanciamento. Le coordinate dei luoghi sono memorizzate nel browser (localStorage) per evitare nuove ricerche; il tema resta salvato finché l’utente cambia o cancella la preferenza. Hosting: Vercel. Il dominio sarà registrato con Aruba; se Aruba fornisce solo il dominio, non serve elencarla come fornitore dei dati di navigazione degli ospiti; indicare eventuali servizi Aruba aggiuntivi (DNS gestito, email o altro) se trattano dati degli utenti. I servizi esterni e l’hosting possono ricevere IP e dati tecnici. DA VERIFICARE dopo la configurazione: ruolo e informativa di ogni fornitore, log e tempi di conservazione, paesi di trattamento ed eventuali garanzie per trasferimenti fuori dallo Spazio economico europeo. Nel codice esaminato non risultano analytics o cookie impostati dal sito: verificare il deployment reale e gli strumenti aggiunti dai fornitori. Se si attivano strumenti di tracciamento non tecnici, predisporre il consenso prima che partano.",ownert:"Nome e cognome o ragione sociale; domicilio o sede legale; email per contatti e richieste privacy; altro recapito diretto, se previsto; iscrizione REA/Registro imprese se applicabile; partita IVA solo se l’attività è soggetta a imposta, da confermare con il commercialista. Dati da definire dal titolare: periodo o criteri di conservazione, destinatari/responsabili e modalità per esercitare i diritti e presentare reclamo al Garante. Le finalità e basi giuridiche proposte sono indicate sopra e vanno confermate dal titolare.",locationNotice:"Se scegli la tua posizione, le coordinate vengono inviate a routing.openstreetmap.de per calcolare il percorso. Puoi rifiutare: il sito userà il B&B come partenza.",note:"Prima della pubblicazione:"});
-Object.assign(T.en,{geot:"The device location is not requested when the page opens. If you choose Use my location, the browser asks permission and sends the coordinates to the routing service. Coordinates for the B&B and selected place are also sent when you request a route from the B&B. Purpose: calculate and display the requested route. Proposed legal basis: the controller legitimate interest in providing the map and route function (GDPR Art. 6(1)(f)); for personal device-location coordinates, optional consent (GDPR Art. 6(1)(a)), given by choosing the feature after this notice and allowing geolocation in the browser. Refusing does not prevent use of the site; the B&B remains the starting point.",servicest:"Purpose: load the map, find place coordinates, display requested photos and routes, remember preferences, and protect the site. Proposed legal basis: the controller legitimate interest (GDPR Art. 6(1)(f)) in providing, operating, and securing the site, subject to a balancing assessment. Place coordinates are stored in browser localStorage to avoid repeated searches; the theme is kept until changed or cleared. Hosting: Vercel. The domain will be registered with Aruba; if Aruba only provides domain registration, it need not be listed as a recipient of visitors browsing data. List any additional Aruba services (managed DNS, email, or others) if they process user data. External services and hosting may receive IP address and technical data. TO VERIFY after setup: each provider role and privacy notice, logs and retention, processing countries, and safeguards for transfers outside the EEA. No analytics or site-set cookies appear in the reviewed code; check the deployed version and any tools added by providers. If non-essential tracking is enabled, obtain consent before it starts.",ownert:"Add full name or company name; domicile or registered office; email for contact and privacy requests; another direct contact channel if provided; REA/Companies Register details if applicable; VAT number only if the activity is taxable, to be confirmed with the accountant. The controller must set retention periods or criteria, recipients/processors, and how users can exercise their rights and complain to the Italian DPA. The proposed purposes and legal bases are listed above and must be confirmed by the controller.",locationNotice:"If you choose your location, its coordinates are sent to routing.openstreetmap.de to calculate the route. You can refuse; the B&B will be used as the starting point.",note:"Before publication:"});
-Object.assign(T.it,{servicest:"Finalità e basi proposte: mappa, geocodifica, foto e percorsi su richiesta; funzionamento e sicurezza del sito — legittimo interesse del titolare (art. 6.1.f GDPR), previa valutazione di necessità e bilanciamento. La posizione personale è facoltativa: il consenso viene richiesto tramite scelta della funzione e permesso del browser (art. 6.1.a). Le coordinate dei luoghi sono memorizzate solo nel browser per evitare nuove ricerche; preferenza tema e cache restano fino a modifica/cancellazione dei dati del browser. Ruoli e conservazione dei fornitori: Vercel ospita il sito; opera come responsabile per i dati trattati per conto del gestore e come titolare autonomo per account/dati di sistema secondo contratto e informativa. Google, jsDelivr, OpenFreeMap, OSMF/Nominatim, FOSSGIS e Wikimedia ricevono richieste dirette dal browser e governano i propri log e le misure antiabuso secondo le loro informative; il codice non li configura come responsabili nominati dal B&B. Il titolare deve verificare i termini dei servizi e gli eventuali accordi prima del lancio. Non dichiara un unico termine per tutti i dati degli ospiti; per i siti statici dichiara che non memorizza per default i log degli asset, mentre i log runtime (se si aggiungessero funzioni) durano 3 giorni. Google riceve IP e intestazioni HTTP per consegnare i font; dichiara di non usare Google Fonts per profilazione o pubblicità, ma non pubblica una durata specifica per questi log. jsDelivr/Volentio JSD Limited fornisce il CDN e può operare come responsabile del trattamento; la sua policy dice che i dati di uso non aggregati sono conservati per un periodo breve senza indicarne i giorni; statistiche aggregate possono restare indefinitamente. OpenFreeMap è gestito da Hyperknot Software Kft: log di accesso anonimizzati 7 giorni; log di errore con IP fino a 7 giorni; log IP per incidenti di sicurezza fino a 30 giorni. Nominatim è un servizio della OpenStreetMap Foundation: l’informativa descrive i log ma non indica un periodo numerico chiaro. routing.openstreetmap.de è gestito da FOSSGIS e salva la richiesta di percorso nei log; non ho trovato un termine pubblico verificabile. Wikimedia Foundation: per i dati personali raccolti automaticamente indica in genere cancellazione, aggregazione o anonimizzazione entro 90 giorni. Google Maps si apre solo se l’utente segue il link e applica la propria informativa. Per i fornitori che non pubblicano una durata precisa, il gestore non deve inventarla: va indicato il criterio del fornitore e mantenuto il link alla relativa informativa. Aruba sarà il registrar del dominio; se usato solo per registrazione, tratta i dati dell’intestatario del dominio, non ospita questa pagina. Dichiarare eventuali servizi Aruba aggiuntivi se trattano dati degli ospiti.<br><br>Informative: <a href='https://vercel.com/legal/privacy-notice' target='_blank' rel='noopener'>Vercel</a> · <a href='https://vercel.com/kb/guide/how-do-i-store-logs-on-vercel' target='_blank' rel='noopener'>log Vercel</a> · <a href='https://policies.google.com/privacy' target='_blank' rel='noopener'>Google</a> · <a href='https://www.jsdelivr.com/terms/privacy-policy' target='_blank' rel='noopener'>jsDelivr</a> · <a href='https://openfreemap.org/privacy/' target='_blank' rel='noopener'>OpenFreeMap</a> · <a href='https://osmfoundation.org/wiki/GDPR_Privacy_Statement' target='_blank' rel='noopener'>OSMF/Nominatim</a> · <a href='https://routing.openstreetmap.de/about.html' target='_blank' rel='noopener'>FOSSGIS/routing</a> · <a href='https://foundation.wikimedia.org/wiki/Policy:Privacy_policy/en' target='_blank' rel='noopener'>Wikimedia</a>.<br>DA VERIFICARE: configurazione Vercel attiva (in particolare protezione SSO, log drain e funzioni), accordi/ruoli effettivi, servizi Aruba che verranno attivati, funzionamento dei link e impostazioni DNS."});
-Object.assign(T.en,{servicest:"Proposed purposes and legal bases: provide maps, geocoding, photos and requested routes; operate and secure the site — the controller legitimate interest (GDPR Art. 6(1)(f)), subject to necessity and balancing. Personal device location is optional: consent is requested through the feature choice and browser permission (Art. 6(1)(a)). Place coordinates are kept only in browser storage to avoid repeat lookups; theme preference and cache remain until changed or browser data is cleared. Provider roles and retention: Vercel hosts the site; it acts as processor for data handled on the operator behalf and as an independent controller for account/system data under its terms and privacy notice. Google, jsDelivr, OpenFreeMap, OSMF/Nominatim, FOSSGIS and Wikimedia receive direct browser requests and govern their own logs and anti-abuse measures under their notices; the code does not appoint them as processors for the B&B. The controller must check service terms and any agreements before launch. It gives no single retention period for all visitor data; it says static asset logs are not stored by default, while runtime logs (if functions are added) are kept 3 days. Google receives IP and HTTP headers to deliver fonts; it says Google Fonts is not used for profiling or advertising, but publishes no specific retention period for these logs. jsDelivr/Volentio JSD Limited provides the CDN and may act as processor; its policy says non-aggregated usage data is kept for a short period without specifying days, while aggregate statistics may be kept indefinitely. OpenFreeMap is operated by Hyperknot Software Kft: anonymized access logs 7 days; error logs that may contain IP up to 7 days; IP logs for security incidents up to 30 days. Nominatim is an OpenStreetMap Foundation service: its notice describes logs but does not give a clear numeric period. routing.openstreetmap.de is operated by FOSSGIS and saves route requests in server logs; I could not verify a published retention period. Wikimedia Foundation generally deletes, aggregates or de-identifies personal data collected automatically within 90 days. Google Maps opens only if the user follows its link and is then governed by Google policy. Do not invent a retention period where a provider publishes none; identify the provider criterion and link its notice. Aruba will register the domain; if used only as registrar, it handles domain registrant data and does not host this page. List any additional Aruba services that process guest data.<br><br>Notices: <a href='https://vercel.com/legal/privacy-notice' target='_blank' rel='noopener'>Vercel</a> · <a href='https://vercel.com/kb/guide/how-do-i-store-logs-on-vercel' target='_blank' rel='noopener'>Vercel logs</a> · <a href='https://policies.google.com/privacy' target='_blank' rel='noopener'>Google</a> · <a href='https://www.jsdelivr.com/terms/privacy-policy' target='_blank' rel='noopener'>jsDelivr</a> · <a href='https://openfreemap.org/privacy/' target='_blank' rel='noopener'>OpenFreeMap</a> · <a href='https://osmfoundation.org/wiki/GDPR_Privacy_Statement' target='_blank' rel='noopener'>OSMF/Nominatim</a> · <a href='https://routing.openstreetmap.de/about.html' target='_blank' rel='noopener'>FOSSGIS/routing</a> · <a href='https://foundation.wikimedia.org/wiki/Policy:Privacy_policy/en' target='_blank' rel='noopener'>Wikimedia</a>.<br>TO VERIFY: actual Vercel configuration (SSO protection, log drains and functions), provider agreements/roles, any Aruba services, notice links and DNS setup."});
+var T={it:{title:'Ascoli, scelta da noi per te',sub:'Una guida per orientarti ad Ascoli, scoprire i luoghi simbolo e trovare i posti migliori della città. Il percorso parte dal B&B; se vuoi, puoi usare la tua posizione.',me:'Usa la mia posizione',bnb:'Usa il B&B',start:'Partenza predefinita: B&B nella Torre',dir:'Come arrivare al B&B',search:'Cerca un luogo',tour:'Itinerari · 1, 2 o 3 giorni',all:'Tutti',land:'Luoghi simbolo',food:'Dove mangiare',shop:'Acquisti',tips:'I consigli di Daniele',intro:'Spazi predisposti per i consigli ufficiali di Daniele.',view:'Vedi sulla mappa',notopen:'Non accessibile',check:'Accesso e orari da verificare',pending:'Contenuto in preparazione',tap:'Seleziona il luogo per vedere il percorso a piedi.',footer:'B&B nella Torre · Ascoli Piceno',tourintro:'Itinerari per soggiorni da uno a tre giorni.'},en:{title:'Ascoli, selected for you',sub:'A guide to help you find your way around Ascoli, discover its landmarks and find the city’s best places. Routes start from the B&B, or you can use your current location.',me:'Use my location',bnb:'Use the B&B',start:'Default starting point: B&B nella Torre',dir:'Directions to the B&B',search:'Search for a place',tour:'Itineraries · 1, 2 or 3 days',all:'All',land:'Landmarks',food:'Where to eat',shop:'Shopping',tips:'Daniele’s recommendations',intro:'Reserved spaces for Daniele’s future official recommendations.',view:'View on map',notopen:'Not open to visitors',check:'Access and hours to be confirmed',pending:'Content coming soon',tap:'Select the place to view the walking route.',footer:'B&B nella Torre · Ascoli Piceno',tourintro:'Itineraries for stays of one to three days.'}};
+T.it.tour='Itinerari · 1, 2 o 3 giorni';T.en.tour='Itineraries · 1, 2 or 3 days';
+Object.assign(T.it,{locationNotice:"Toccando «Usa la mia posizione» acconsenti a usarla per mappa e percorsi: OpenFreeMap riceve la zona visualizzata e FOSSGIS le coordinate del percorso, oltre all’indirizzo IP. Per interrompere usa «Usa il B&B».",footerMap:"mappa",footerPhotos:"foto Wikimedia Commons con attribuzione"});
+Object.assign(T.en,{locationNotice:"By tapping “Use my location” you consent to its use for maps and routes: OpenFreeMap receives the viewed area and FOSSGIS the route coordinates, along with your IP address. To stop, choose “Use the B&B”.",footerMap:"map",footerPhotos:"Wikimedia Commons photos with attribution"});
 var E={1:['Piazza del Popolo','Ascoli’s elegant heart: a travertine-paved square framed by arcades, Palazzo dei Capitani, the Church of San Francesco and historic Caffè Meletti.','Enjoy the square slowly and look at its façades and arcades.'],2:['Cathedral of Saint Emidio','The cathedral dedicated to Saint Emidio stands in Piazza Arringo beside the Baptistery.','Check opening and service times before entering.'],3:['Church of San Francesco','A Gothic church begun in 1258, next to the Loggia dei Mercanti.','Walk around the building to see its different façades.'],4:['Roman Bridge of Porta Solestà','The Roman bridge crosses the Tronto and offers one of the city’s most atmospheric views.','Combine this stop with the nearby historic washhouse.'],5:['Forte Malatesta','A fortress overlooking the Tronto river and the valley.','This stop is outside the compact two-hour itinerary.'],11:['Historic Washhouse of Porta Solestà','The old public washhouse, also known as the Fonte di Sant’Emidio, near the Roman Bridge.','Visit after the Roman Bridge, before continuing towards the Little Temple of Sant’Emidio Rosso.'],12:['Church of Saints Vincenzo and Anastasio','Near Porta Solestà, this church is recognisable by its gridded façade.','Check opening hours for the interior.'],13:['Church of San Pietro Martire','A large Gothic Dominican church preserving the reliquary of the Holy Thorn.','Check opening and service times.'],14:['Palazzo Saladini Pilastri','A former Benedictine monastery and later residence of the Saladini Pilastri counts, now restored and owned by the municipality.','Exterior view only; it is not currently open to visitors.'],15:['Cloister of San Francesco','The cloister adjoining San Francesco, a few steps from Piazza del Popolo.','A quiet stop on the route.'],6:['Restaurant 1','Placeholder for a future official recommendation.','Cuisine, hours, prices and phone number to be added.'],7:['Restaurant 2','Placeholder for a future official recommendation.','Details to be added.'],8:['Restaurant 3','Placeholder for a future official recommendation.','Details to be added.'],9:['Shop 1','Placeholder for a future official recommendation.','Products and hours to be added.'],10:['Shop 2','Placeholder for a future official recommendation.','Products and hours to be added.']};
 E[1][2]="Public square, freely accessible; no visitor hours.";E[2][2]="Mass schedule published by the Diocese: weekdays 8:30 and 18:00; eves of holidays 18:00; Sundays/holidays 9:00, 11:00 and 18:00. Tourist access outside services may vary.";E[3][2]="Church opening (September–May): weekdays 6:45–12:00 and 15:00–19:00; Sundays/holidays 7:00–13:00 and 15:00–19:15. Summer hours differ; cloister access may vary.";E[4][2]="The bridge and river path are public outdoor spaces with no visitor hours.";E[5][2]="Official hours from 1 October: Tue–Sun, holidays and eves of holidays 10:00–13:00 and 15:00–18:00; last entry 30 minutes before closing. From 1 April: Tue–Fri 10:00–13:00 and 15:00–19:00; weekends and holidays 11:00–19:00. Admission ticket required.";E[11][2]="The washhouse and bridge area are outdoors; no visitor hours are published.";E[12][2]="Published autumn/winter hours: Saturday and Sunday 10:30–12:30. Visits outside those hours by appointment; confirm because schedules may change.";E[13][2]="Diocesan Mass schedule: weekdays and eves of holidays 18:00 (19:00 in July and August); Sundays/holidays 8:30 and 10:30. Separate tourist opening hours are not published.";E[14][2]="The Comune announced a special FAI opening on 10–11 October 2026, now concluded. No regular visitor hours have been published yet; check for upcoming openings.";E[15][2]="The cloister now hosts a public market; no separate visitor hours are published. See the San Francesco church schedule for the church itself.";
 var TD=[[1,'0–12','Piazza del Popolo.','Piazza del Popolo.'],[3,'12–25','San Francesco e il Loggiato.','San Francesco and the Loggia.'],[15,'25–33','Il chiostro.','The cloister.'],[16,'33–52','Il Teatro Romano.','The Roman Theatre.'],[19,'52–62','Passaggio di Via delle Stelle.','Walk along Via delle Stelle.','pass'],[4,'62–75','Ponte Romano e Porta Solestà.','Roman Bridge and Porta Solestà.'],[11,'75–82','Il lavatoio storico.','The historic washhouse.'],[17,'82–92','Il Tempietto di Sant’Emidio Rosso.','The Little Temple of Sant’Emidio Rosso.'],[12,'92–102','La facciata di San Vincenzo e Anastasio.','The façade of San Vincenzo e Anastasio.'],[13,'102–117','San Pietro Martire.','San Pietro Martire.'],[18,'117–129','Piazza Arringo e il Battistero.','Piazza Arringo and the Baptistery.'],[2,'129–140','La Cattedrale di Sant’Emidio.','The Cathedral of Saint Emidio.'],[14,'140–150','Palazzo Saladini Pilastri, solo esterno.','Palazzo Saladini Pilastri, exterior only.']];
 function pt(p){return L==='en'&&E[p.id]?{n:E[p.id][0],d:E[p.id][1],t:E[p.id][2]}:{n:p.n,d:p.d,t:p.t}}
-function close(){card.classList.remove('open');ov.classList.remove('open');document.body.classList.remove('sheet-open')}
-function open(){if(innerWidth<=820){ov.classList.add('open');document.body.classList.add('sheet-open')}}ov.onclick=close;document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+var sheetOpener=null,sheetBackground=[];
+function lockBackground(lock){
+ if(lock){
+  if(sheetBackground.length)return;
+  document.querySelectorAll('.skip-link,body>nav,body>header,main>.tools,main>.explore>.mapbox,main>#routebox,main>#groups,main>#emptyState,main>#tips,body>footer').forEach(function(el){sheetBackground.push([el,el.inert]);el.inert=true});
+ }else{sheetBackground.forEach(function(entry){entry[0].inert=entry[1]});sheetBackground=[]}
+}
+function syncSheet(){
+ var modal=!card.hidden&&card.classList.contains('open')&&innerWidth<=820;
+ document.body.classList.toggle('sheet-open',modal);ov.classList.toggle('open',modal);lockBackground(modal);
+ if(modal){card.setAttribute('role','dialog');card.setAttribute('aria-modal','true');if(!card.contains(document.activeElement))card.querySelector('.cardclose').focus({preventScroll:true})}
+ else{card.removeAttribute('role');card.removeAttribute('aria-modal')}
+ requestAnimationFrame(function(){map.resize()});
+}
+function close(restoreFocus){
+ var wasOpen=!card.hidden;card.classList.remove('open');card.hidden=true;syncSheet();
+ if(wasOpen&&restoreFocus!==false&&sheetOpener&&sheetOpener.isConnected&&!sheetOpener.closest('[hidden],.hide'))sheetOpener.focus({preventScroll:true});
+ sheetOpener=null;
+}
+function open(){
+ if(card.hidden&&!card.contains(document.activeElement))sheetOpener=document.activeElement;
+ card.hidden=false;syncSheet();
+ if(innerWidth<=820)card.querySelector('.cardclose').focus({preventScroll:true});
+}
+ov.onclick=close;
+document.addEventListener('keydown',function(e){
+ if(card.hidden||document.getElementById('privacyDialog').open)return;
+ if(e.key==='Escape'){e.preventDefault();close();return}
+ if(e.key==='Tab'&&innerWidth<=820){
+  var controls=Array.from(card.querySelectorAll('button,a[href],input,[tabindex="0"]')).filter(function(el){return !el.disabled&&el.getClientRects().length});
+  var first=controls[0],last=controls[controls.length-1];
+  if(e.shiftKey&&(document.activeElement===first||!card.contains(document.activeElement))){e.preventDefault();last.focus()}
+  else if(!e.shiftKey&&(document.activeElement===last||!card.contains(document.activeElement))){e.preventDefault();first.focus()}
+ }
+});
+window.addEventListener('resize',syncSheet);
+
 show=function(id){var p=P.filter(function(x){return x.id==id})[0],z=pt(p),c=T[L];oldShow(id);currentPlace=p;var ps=card.querySelectorAll('.body p');card.querySelector('.tag').textContent=p.c==='luoghi'?c.land:(p.c==='mangiare'?c.food:c.shop);card.querySelector('h3').textContent=z.n;if(ps[0])ps[0].textContent=z.d;if(ps[1])ps[1].textContent=z.t;card.querySelector('.badge').textContent=p.id==14?c.notopen:(p.c==='luoghi'?c.check:c.pending);card.querySelector('#rt').textContent=c.tap;card.querySelector('.cardclose').onclick=close;open()};
 function tour(){var c=T[L],b=document.getElementById('routebox'),st=document.getElementById('steps');b.hidden=false;b.querySelector('h2').textContent=c.tour;b.querySelector('p').textContent=c.tourintro;st.className='tour-list';st.innerHTML='';TD.forEach(function(v,i){var p=P.filter(function(x){return x.id==v[0]})[0],z=pt(p),x=document.createElement('button');x.className='tour-stop';x.innerHTML='<span class="tour-num">'+(i+1)+'</span><span><strong>'+z.n+'</strong><small>'+(L==='en'?v[3]:v[2])+'</small></span><span>'+v[1]+' min</span>';x.onclick=function(){show(p.id);route(p)};st.appendChild(x)});b.scrollIntoView({behavior:'smooth'})}
-function apply(){var c=T[L];document.documentElement.lang=L;document.title=L==='en'?'Ascoli Piceno Guide | B&B nella Torre':'Guida di Ascoli Piceno | B&B nella Torre';document.querySelector('.top h1').textContent=c.title;document.querySelector('.top>div>p').textContent=c.sub;useMe.textContent=c.me;useBnb.textContent=c.bnb;locStatus.textContent=c.start;document.querySelector('.top a.go').textContent=c.dir;search.placeholder=c.search;document.getElementById("locationNotice").textContent=c.locationNotice;document.getElementById('tour').textContent=c.tour;lang.textContent=L==='it'?'EN':'IT';var labs=[c.all,c.land,c.food,c.shop];document.querySelectorAll('.chip').forEach(function(x,i){var sv=x.querySelector('svg');x.innerHTML='';if(sv)x.appendChild(sv);x.appendChild(document.createTextNode(labs[i]))});document.querySelectorAll('.grp h2').forEach(function(x,i){x.textContent=[c.land,c.food,c.shop][i]});document.querySelectorAll('.item').forEach(function(x){var p=P.filter(function(q){return q.id==x.dataset.id})[0],z=pt(p);x.querySelector('span').childNodes[0].nodeValue=z.n});tips.querySelector('h2').textContent=c.tips;tips.querySelector('.intro').textContent=c.intro;tips.querySelectorAll('.tip2 p').forEach(function(x){x.textContent=c.pending});tips.querySelectorAll('.lnk').forEach(function(x){x.textContent=c.view});var pv=[[c.geo,c.geot],[c.services,c.servicest],[c.owner,c.ownert],[c.note,c.notet]],pp=document.querySelectorAll('#privacy p');document.querySelector('#privacy h2').textContent=c.privacy;pp.forEach(function(x,i){x.innerHTML='<b>'+pv[i][0]+'</b> '+pv[i][1]});document.getElementById('footerText').textContent=c.footer;document.getElementById('footerPrivacy').textContent=L==='en'?'Privacy and legal information':'Privacy e informazioni legali';if(!routebox.hidden)tour()}
+function apply(){var c=T[L];document.documentElement.lang=L;document.title=L==='en'?'Ascoli Piceno Guide | B&B nella Torre':'Guida di Ascoli Piceno | B&B nella Torre';document.querySelector('.top h1').textContent=c.title;document.querySelector('.top>div>p').textContent=c.sub;useMe.textContent=c.me;useBnb.textContent=c.bnb;locStatus.textContent=c.start;document.querySelector('.top a.go').textContent=c.dir;search.placeholder=c.search;document.getElementById("locationNoticeText").textContent=c.locationNotice;document.getElementById('tour').textContent=c.tour;lang.textContent=L==='it'?'EN':'IT';var labs=[c.all,c.land,c.food,c.shop];document.querySelectorAll('.chip').forEach(function(x,i){var sv=x.querySelector('svg');x.innerHTML='';if(sv)x.appendChild(sv);x.appendChild(document.createTextNode(labs[i]))});document.querySelectorAll('.grp h2').forEach(function(x,i){x.textContent=[c.land,c.food,c.shop][i]});document.querySelectorAll('.item').forEach(function(x){var p=P.filter(function(q){return q.id==x.dataset.id})[0],z=pt(p);x.querySelector('span').childNodes[0].nodeValue=z.n});tips.querySelector('h2').textContent=c.tips;tips.querySelector('.intro').textContent=c.intro;tips.querySelectorAll('.tip2 p').forEach(function(x){x.textContent=c.pending});tips.querySelectorAll('.lnk').forEach(function(x){x.textContent=c.view});document.getElementById('footerText').textContent=c.footer;document.getElementById('footerMap').textContent=c.footerMap;document.getElementById('footerPhotos').textContent=c.footerPhotos;document.getElementById('footerPrivacy').textContent=L==='en'?'Privacy policy and legal notes':'Privacy policy e note legali';if(!routebox.hidden)tour()}
 document.getElementById('tour').onclick=tour;lang.onclick=function(){L=L==='it'?'en':'it';apply()};apply();close();
 var localeBridge={T:T,E:E,TD:TD,pt:pt,close:close};
 Object.defineProperties(localeBridge,{lang:{get:function(){return L},set:function(value){L=value}},apply:{get:function(){return apply},set:function(value){apply=value}},tour:{get:function(){return tour},set:function(value){tour=value}}});
@@ -372,15 +559,14 @@ window.guideLocale=localeBridge;
 (function(){
  var theme=document.getElementById('themeBtn'),empty=document.getElementById('emptyState'),search=document.getElementById('search');
  var guide=window.guideLocale,L=guide.lang,T=guide.T,E=guide.E,TD=guide.TD,pt=guide.pt;
- function getTheme(){try{return localStorage.getItem('guide-theme')||'auto'}catch(e){return 'auto'}}
- function setTheme(v){if(v==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',v);theme.textContent=v==='dark'?'☀':(v==='light'?'☾':'◐')}
+ var activeTheme='auto';try{activeTheme=localStorage.getItem('guide-theme')||'auto'}catch(e){}
+ if(!['auto','light','dark'].includes(activeTheme))activeTheme='auto';
+ function getTheme(){return activeTheme}
+ function setTheme(v){activeTheme=v;var en=L==='en',names=en?{auto:'system',light:'light',dark:'dark'}:{auto:'automatico',light:'chiaro',dark:'scuro'},next=v==='auto'?'light':v==='light'?'dark':'auto';theme.setAttribute('aria-label',(en?'Theme: ':'Tema: ')+names[v]+(en?'. Switch to ':'. Passa a ')+names[next]);theme.title=theme.getAttribute('aria-label');if(v==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',v);theme.textContent=v==='dark'?'☀':(v==='light'?'☾':'◐')}
  theme.onclick=function(){var v=getTheme(),n=v==='auto'?'light':(v==='light'?'dark':'auto');try{localStorage.setItem('guide-theme',n)}catch(e){}setTheme(n)};setTheme(getTheme());
- var previous=search.oninput;search.oninput=function(e){if(previous)previous.call(this,e);var visible=0;document.querySelectorAll('.item').forEach(function(x){if(!x.classList.contains('hide'))visible++});empty.hidden=visible>0};
- window.addEventListener('resize',function(){if(innerWidth>820){document.body.classList.remove('sheet-open');document.getElementById('sheetOverlay').classList.remove('open')}});
- document.getElementById('lang').addEventListener('click',function(){setTimeout(function(){var en=document.documentElement.lang==='en';theme.setAttribute('aria-label',en?'Change theme':'Cambia tema');empty.textContent=en?'No places found.':'Nessun luogo trovato.';search.setAttribute('aria-label',en?'Search for a place':'Cerca un luogo')},0)});
  var words={
-  it:{skip:"Vai alla mappa",privacyLink:"Privacy",empty:"Nessun luogo trovato.",map:"Mappa di Ascoli Piceno",filters:"Filtra per categoria",min:"min",details:"Apri la scheda del luogo",mapSearch:"Cerca indirizzo e indicazioni su Google Maps",reset:"Azzera il percorso",clear:"Chiudi scheda e azzera il percorso",close:"Chiudi scheda del luogo",calculating:"Calcolo del percorso a piedi…",unavailable:"Percorso non disponibile in questo momento.",tap:"Seleziona un luogo per vedere il percorso a piedi.",locationPending:"Posizione da confermare: apri la mappa per cercare attività in zona.",from:"Partenza",walk:"a piedi",useLocation:"Usa la mia posizione",useBnb:"Torna alla partenza del B&B",photoNext:"Altra foto",photoAlt:"Foto di",recommendations:"Indicazioni per mangiare e fare acquisti",recommendationIntro:"Le attività commerciali e i relativi indirizzi devono essere confermati prima di consigliare un locale specifico.",businessLabel:"Attività da indicare",businessTip:"Il nome e l’indirizzo non sono ancora stati forniti. Usa la ricerca su Google Maps per visualizzare le attività presenti in centro.",placeLabel:"Locale da indicare",shopLabel:"Negozio da indicare",tourStatus:"Itinerario a piedi · circa 2 ore e 30, soste comprese. La traccia selezionata è visibile sulla mappa.",tourClear:"Azzera itinerario",routeCleared:"Percorso azzerato · partenza dal B&B.",theme:"Cambia tema"},
-  en:{skip:"Skip to map",privacyLink:"Privacy",empty:"No places found.",map:"Map of Ascoli Piceno",filters:"Filter by category",min:"min",details:"Open place details",mapSearch:"Search address and directions on Google Maps",reset:"Clear route",clear:"Close details and clear route",close:"Close place details",calculating:"Calculating walking route…",unavailable:"The route is not available right now.",tap:"Select a place to see the walking route.",locationPending:"Location not confirmed: open the map to search for nearby businesses.",from:"Starting point",walk:"on foot",useLocation:"Use my location",useBnb:"Return to the B&B starting point",photoNext:"More photos",photoAlt:"Photo of",recommendations:"Food and shopping guide",recommendationIntro:"Business names and addresses need to be confirmed before we can recommend specific places.",businessLabel:"Business to be added",businessTip:"The name and address have not been provided yet. Search Google Maps to see businesses in the historic centre.",placeLabel:"Restaurant to be added",shopLabel:"Shop to be added",tourStatus:"Walking itinerary · about 2 hours 30 minutes, including stops. The selected route is shown on the map.",tourClear:"Reset itinerary",routeCleared:"Route cleared · starting point is the B&B.",theme:"Change theme"}
+  it:{skip:"Vai alla mappa",privacyLink:"Privacy",empty:"Nessun luogo trovato.",map:"Mappa di Ascoli Piceno",filters:"Filtra per categoria",min:"min",details:"Apri la scheda del luogo",mapSearch:"Cerca indirizzo e indicazioni su Google Maps",reset:"Azzera il percorso",clear:"Chiudi scheda e azzera il percorso",close:"Chiudi scheda del luogo",calculating:"Calcolo del percorso a piedi…",unavailable:"Percorso non disponibile in questo momento.",tap:"Seleziona un luogo per vedere il percorso a piedi.",locationPending:"Posizione da confermare: apri la mappa per cercare attività in zona.",from:"Partenza",walk:"a piedi",useLocation:"Usa la mia posizione",useBnb:"Torna alla partenza del B&B",photoNext:"Altra foto",photoAlt:"Foto di",recommendations:"Indicazioni per mangiare e fare acquisti",recommendationIntro:"Le attività commerciali e i relativi indirizzi devono essere confermati prima di consigliare un locale specifico.",businessLabel:"Attività da indicare",businessTip:"Il nome e l’indirizzo non sono ancora stati forniti. Usa la ricerca su Google Maps per visualizzare le attività presenti in centro.",placeLabel:"Locale da indicare",shopLabel:"Negozio da indicare",tourStatus:"Scegli la durata del soggiorno per vedere le tappe suggerite.",tourClear:"Azzera itinerario",routeCleared:"Percorso azzerato · partenza dal B&B.",theme:"Cambia tema"},
+  en:{skip:"Skip to map",privacyLink:"Privacy",empty:"No places found.",map:"Map of Ascoli Piceno",filters:"Filter by category",min:"min",details:"Open place details",mapSearch:"Search address and directions on Google Maps",reset:"Clear route",clear:"Close details and clear route",close:"Close place details",calculating:"Calculating walking route…",unavailable:"The route is not available right now.",tap:"Select a place to see the walking route.",locationPending:"Location not confirmed: open the map to search for nearby businesses.",from:"Starting point",walk:"on foot",useLocation:"Use my location",useBnb:"Return to the B&B starting point",photoNext:"More photos",photoAlt:"Photo of",recommendations:"Food and shopping guide",recommendationIntro:"Business names and addresses need to be confirmed before we can recommend specific places.",businessLabel:"Business to be added",businessTip:"The name and address have not been provided yet. Search Google Maps to see businesses in the historic centre.",placeLabel:"Restaurant to be added",shopLabel:"Shop to be added",tourStatus:"Choose the length of your stay to see suggested stops.",tourClear:"Reset itinerary",routeCleared:"Route cleared · starting point is the B&B.",theme:"Change theme"}
  };
  Object.assign(T.it,{intro:words.it.recommendationIntro,pending:"Nome e indirizzo dell’attività da confermare.",tourintro:words.it.tourStatus});
  Object.assign(T.en,{intro:words.en.recommendationIntro,pending:"Business name and address to be confirmed.",tourintro:words.en.tourStatus});
@@ -393,12 +579,36 @@ window.guideLocale=localeBridge;
  TD[6][2]="Accesso da verificare";
  TD[6][3]="Access to be confirmed.";
  E[2][1]="The cathedral dedicated to Saint Emidio and the Baptistery face Piazza Arringo.";
- E[4][2]="Pair the bridge with a walk along the Tronto and the nearby historic washhouse.";
  E[12][1]="A church on Piazza Ventidio Basso, recognised by its distinctive gridded façade.";
- E[12][2]="The gridded façade is its most distinctive feature; check access before entering.";
- E[13][2]="The church is known for the relic of the Holy Thorn; check opening times before visiting.";
- E[14][2]="Check access and opening times before planning an interior or garden visit.";
  var baseApply=guide.apply,baseShow=show,requestId=0,selectedPlaceId=null,routeActive=false,routeInfo=null;
+ // Una sola richiesta pendente; limite locale di una partenza ogni 1,1 secondi.
+ // Non sostituisce un limite condiviso tra tutti i visitatori del sito.
+ var routeTimer=null,routeReject=null,routeController=null,nextRouteAt=0;
+ function cancelRoute(){
+  requestId++;
+  if(routeTimer!==null){clearTimeout(routeTimer);routeTimer=null}
+  if(routeReject){var reject=routeReject;routeReject=null;reject(new DOMException("Cancelled","AbortError"))}
+  if(routeController){routeController.abort();routeController=null}
+ }
+ function forgetLocation(){
+  locationRequest++;
+  if(um){um.remove();um=null}
+ }
+ function requestRoute(url,id){
+  return new Promise(function(resolve,reject){
+   routeReject=reject;
+   routeTimer=setTimeout(function(){
+    routeTimer=null;routeReject=null;
+    if(id!==requestId){reject(new DOMException("Cancelled","AbortError"));return}
+    nextRouteAt=Date.now()+1100;
+    routeController=new AbortController();
+    var controller=routeController,timeout=setTimeout(function(){controller.abort()},12000);
+    fetch(url,{signal:controller.signal,credentials:"omit",cache:"no-store",referrerPolicy:"strict-origin-when-cross-origin"}).then(function(response){
+     return response.json().then(function(data){return {ok:response.ok,status:response.status,json:function(){return Promise.resolve(data)}}});
+    }).then(resolve,reject).finally(function(){clearTimeout(timeout)});
+   },Math.max(0,nextRouteAt-Date.now()));
+  });
+ }
  function text(key){return words[L][key]}
  function localizeMapControls(){
   var labels=L==="en"?{in:"Zoom in",out:"Zoom out",attrib:"Toggle map attribution"}:{in:"Ingrandisci la mappa",out:"Riduci la mappa",attrib:"Mostra o nascondi le attribuzioni della mappa"};
@@ -429,8 +639,12 @@ window.guideLocale=localeBridge;
   var img=document.createElement("img");img.alt=text("photoAlt")+" "+pt(p).n;img.loading="lazy";img.decoding="async";img.src=x.u;
   img.addEventListener("error",function(){slab.className="slab";slab.innerHTML=ico(p.i,76)},{once:true});slab.appendChild(img);
   var caption=document.createElement("span");caption.className="cr";
-  if(x.s&&/^https:\/\//.test(x.s)){var credit=document.createElement("a");credit.href=x.s;credit.target="_blank";credit.rel="noopener";credit.textContent=x.a;caption.appendChild(credit)}
+  if(x.s&&/^https:\/\//.test(x.s)){var credit=document.createElement("a");credit.href=x.s;credit.target="_blank";credit.rel="noopener";credit.textContent=(x.title?x.title+" — ":"")+(x.author||x.a);caption.appendChild(credit)}
   else caption.textContent=x.a||"";
+  caption.appendChild(document.createTextNode(" · "));
+  if(x.licenseUrl&&x.licenseUrl.startsWith("https://")){var license=document.createElement("a");license.href=x.licenseUrl;license.target="_blank";license.rel="noopener";license.textContent=x.license;caption.appendChild(license)}
+  else caption.appendChild(document.createTextNode(x.license||""));
+  caption.appendChild(document.createTextNode(L==="en"?" · Displayed to fit the frame.":" · Visualizzata adattandola al riquadro."));
   slab.appendChild(caption);
   if(x.more){var next=document.createElement("button");next.type="button";next.className="alt";next.textContent=text("photoNext");next.addEventListener("click",function(){nextPhoto(p.id)});slab.appendChild(next)}
  }
@@ -439,9 +653,10 @@ window.guideLocale=localeBridge;
  function renderRoute(){
   var node=document.getElementById("rt");if(!node)return;
   node.replaceChildren();
+  if(routeInfo&&routeInfo.error){node.textContent=text("unavailable");return}
   if(!routeInfo){node.textContent=routeActive?text("calculating"):text("tap");return}
-  var summary=document.createElement("b");summary.textContent=routeInfo.minutes+" "+text("min")+" "+text("walk")+" · "+routeInfo.distance;node.appendChild(summary);
-  var origin=document.createElement("span");origin.className="route-status";origin.textContent=text("from")+": "+routeInfo.label+" → "+pt(currentPlace).n;node.appendChild(origin);
+  var summary=document.createElement("b");summary.textContent=routeInfo.minutes+" "+text("min")+" "+text("walk")+" · "+(routeInfo.distanceMeters/1000).toLocaleString(L,{minimumFractionDigits:2,maximumFractionDigits:2})+" km";node.appendChild(summary);
+  var origin=document.createElement("span");origin.className="route-status";origin.textContent=text("from")+": "+(routeInfo.mode==="me"?(L==="en"?"your location":"la tua posizione"):"B&B nella Torre")+" → "+pt(currentPlace).n;node.appendChild(origin);
   var actions=document.createElement("div");actions.className="route-actions";
   var switchMode=document.createElement("button");switchMode.type="button";switchMode.className="lnk";switchMode.textContent=routeMode==="bnb"?text("useLocation"):text("useBnb");
   switchMode.addEventListener("click",function(){setMode(routeMode==="bnb"?"me":"bnb")});actions.appendChild(switchMode);
@@ -458,27 +673,28 @@ window.guideLocale=localeBridge;
   if(map.isStyleLoaded())update();else map.once("style.load",update);
  }
  route=function(p,mode){
+  locationRequest++;cancelRoute();
   if(mode)routeMode=mode;
-  currentPlace=p;selectedPlaceId=p.id;routeActive=!p.locUnknown;routeInfo=null;
+  currentPlace=p;selectedPlaceId=p.id;routeActive=!p.locUnknown;routeInfo=null;emptyRoute();
   if(p.locUnknown){routeActive=false;emptyRoute();renderRoute();return}
-  var id=++requestId;renderRoute();
+  var id=requestId;renderRoute();
   function getRoute(origin,label){
    var url="https://routing.openstreetmap.de/routed-foot/route/v1/foot/"+origin[0]+","+origin[1]+";"+p.lo+","+p.la+"?overview=full&geometries=geojson&alternatives=true";
-   fetch(url).then(function(response){if(!response.ok)throw new Error("Routing service returned "+response.status);return response.json()}).then(function(data){
+   requestRoute(url,id).then(function(response){if(!response.ok)throw new Error("Routing service returned "+response.status);return response.json()}).then(function(data){
     if(id!==requestId)return;
     if(!data.routes||!data.routes.length)throw new Error("No walking route returned");
     var result=data.routes.reduce(function(fastest,candidate){return candidate.duration<fastest.duration?candidate:fastest});
     var kilometers=(result.distance/1000).toFixed(2);
     if(L!=="en")kilometers=kilometers.replace(".",",");
-    routeInfo={minutes:Math.max(1,Math.round(result.duration/60)),distance:kilometers+" km",label:label};routeActive=false;renderRoute();
+    routeInfo={minutes:Math.max(1,Math.round(result.duration/60)),distance:kilometers+" km",distanceMeters:result.distance,mode:routeMode,label:label};routeActive=false;renderRoute();
     setRouteData({type:"Feature",properties:{},geometry:result.geometry},id);
-    var bounds=new maplibregl.LngLatBounds();result.geometry.coordinates.forEach(function(point){bounds.extend(point)});
+    var bounds=makeBounds();result.geometry.coordinates.forEach(function(point){bounds.extend(point)});
     try{map.fitBounds(bounds,{padding:{top:70,bottom:70,left:50,right:50},maxZoom:17.5,duration:matchMedia('(max-width: 820px)').matches?280:700})}
     catch(error){console.warn("Walking route found, but the map could not zoom to it.",error)}
    }).catch(function(error){
     if(id!==requestId)return;
     console.warn("Unable to calculate the walking route.",error);
-    routeActive=false;routeStatus(text("unavailable"));map.flyTo({center:[p.lo,p.la],zoom:17,duration:matchMedia('(max-width: 820px)').matches?280:700});
+    routeActive=false;routeInfo={error:true};renderRoute();map.flyTo({center:[p.lo,p.la],zoom:17,duration:matchMedia('(max-width: 820px)').matches?280:700});
    });
   }
   if(routeMode==="bnb"){getRoute(bnbPos,"B&B nella Torre");return}
@@ -486,8 +702,9 @@ window.guideLocale=localeBridge;
   navigator.geolocation.getCurrentPosition(function(position){
    if(id!==requestId)return;
    var point=[position.coords.longitude,position.coords.latitude];
-   if(!um){var marker=document.createElement("div");marker.className="me";um=new maplibregl.Marker({element:marker}).setLngLat(point).addTo(map)}else um.setLngLat(point);
-   getRoute(point,L==="en"?"your location":"la tua posizione");
+   if(!um){var marker=document.createElement("div");marker.className="me";um=makeMarker(marker).setLngLat(point).addTo(map)}else um.setLngLat(point);
+   setLine(document.getElementById("locStatus"),L==="en"?"Starting point: your location":"Partenza: la tua posizione");
+   getRoute([+point[0].toFixed(4),+point[1].toFixed(4)],L==="en"?"your location":"la tua posizione");
   },function(error){
    if(id!==requestId)return;
    console.warn("Unable to use the device location.",error);
@@ -496,33 +713,26 @@ window.guideLocale=localeBridge;
  };
  window.selectPlace=function(p,source){
   var itinerary=document.getElementById("routebox");
-  if(tourActive||!itinerary.hidden){tourActive=false;requestId++;routeInfo=null;routeActive=false;itinerary.hidden=true;document.getElementById("tour").setAttribute("aria-expanded","false");emptyRoute()}
-  if(selectedPlaceId===p.id&&source==="map"){clearSelection();return}
+  if(tourActive||!itinerary.hidden){tourActive=false;cancelRoute();routeInfo=null;routeActive=false;itinerary.hidden=true;document.getElementById("tour").setAttribute("aria-expanded","false");emptyRoute()}
+  if(selectedPlaceId===p.id&&source==="map"&&!card.hidden){clearSelection();return}
   document.querySelectorAll(".mk[aria-pressed='true']").forEach(function(marker){marker.setAttribute("aria-pressed","false")});
   p.el.setAttribute("aria-pressed","true");
   selectedPlaceId=p.id;show(p.id);card.classList.add("open");card.scrollTop=0;
-  if(p.locUnknown){requestId++;currentPlace=p;emptyRoute();routeInfo=null;routeActive=false;routeStatus(text("locationPending"));return}
+  if(p.locUnknown){cancelRoute();locationRequest++;currentPlace=p;emptyRoute();routeInfo=null;routeActive=false;routeStatus(text("locationPending"));return}
   route(p,routeMode==="me"?"me":"bnb");
   document.querySelectorAll(".tour-stop").forEach(function(stop){stop.removeAttribute("aria-current")});
   var tourStop=document.querySelector('.tour-stop[data-place="'+p.id+'"]');if(tourStop)tourStop.setAttribute("aria-current","step");
  };
  function clearSelection(){
-   requestId++;tourActive=false;selectedPlaceId=null;currentPlace=null;routeMode="bnb";routeActive=false;routeInfo=null;emptyRoute();document.getElementById("routebox").hidden=true;document.getElementById("tour").setAttribute("aria-expanded","false");
+   cancelRoute();forgetLocation();tourActive=false;selectedPlaceId=null;currentPlace=null;routeMode="bnb";routeActive=false;routeInfo=null;emptyRoute();document.getElementById("routebox").hidden=true;document.getElementById("tour").setAttribute("aria-expanded","false");
   document.querySelectorAll(".mk[aria-pressed='true']").forEach(function(marker){marker.setAttribute("aria-pressed","false")});
   Object.keys(pins).forEach(function(id){var el=pins[id].getElement();if(el&&el.firstChild)el.firstChild.classList.remove("on")});
   document.querySelectorAll(".tour-stop[aria-current]").forEach(function(stop){stop.removeAttribute("aria-current")});
-  card.replaceChildren();guide.close();map.flyTo({center:AC,zoom:15.4,duration:matchMedia('(max-width: 820px)').matches?280:700});
+  card.replaceChildren();guide.close();overviewMap();
   setLine(document.getElementById("locStatus"),text("routeCleared"));
   setLine(document.getElementById("tourStatus"),text("routeCleared"));
  }
  var locationRequest=0,tourActive=false;
- setMode=function(mode){
-  locationRequest++;
-  routeMode=mode;var status=document.getElementById("locStatus");
-  setLine(status,mode==="bnb"?T[L].start:(L==="en"?"Starting point: your location":"Partenza: la tua posizione"));
-  if(currentPlace&&!currentPlace.locUnknown)route(currentPlace,mode);
-  else if(mode==="me"&&!currentPlace){var first=P.filter(function(place){return place.g})[0];if(first)window.selectPlace(first)}
- };
  show=function(id){
   var p=P.find(function(place){return place.id===Number(id)});if(!p)return;
   baseShow(id);addPlaceActions(p);
@@ -533,7 +743,7 @@ window.guideLocale=localeBridge;
   var box=document.getElementById("routebox"),steps=document.getElementById("steps"),status=document.getElementById("tourStatus");
   if(box.hidden)return;
   box.querySelector("h2").textContent=T[L].tour;
-  box.querySelector("p").textContent=text("tourStatus");var target=selectedPlaceId===null?null:P.find(function(place){return place.id===selectedPlaceId});setLine(status,routeInfo?text("tourStatus")+(target?" → "+pt(target).n:"")+" · "+routeInfo.distance:(routeActive?text("calculating"):""));
+  box.querySelector("p").textContent=text("tourStatus");var target=selectedPlaceId===null?null:P.find(function(place){return place.id===selectedPlaceId});setLine(status,routeInfo&&routeInfo.error?text("unavailable"):(routeInfo?text("tourStatus")+(target?" → "+pt(target).n:"")+" · "+routeInfo.distance:(routeActive?text("calculating"):"")));
   steps.className="tour-list";steps.replaceChildren();
   TD.forEach(function(stop,index){
    var p=P.find(function(place){return place.id===stop[0]}),z=pt(p),button=document.createElement("button");
@@ -550,50 +760,92 @@ window.guideLocale=localeBridge;
  }
  function buildItinerary(stopCount){
   var box=document.getElementById("routebox"),button=document.getElementById("tour"),status=document.getElementById("tourStatus");
-  stopCount=Math.max(1,Math.min(TD.length,stopCount));tourActive=true;requestId++;var id=requestId;routeMode="bnb";selectedPlaceId=TD[stopCount-1][0];currentPlace=null;routeInfo=null;routeActive=true;
+  stopCount=Math.max(1,Math.min(TD.length,stopCount));tourActive=true;cancelRoute();forgetLocation();var id=requestId;routeMode="bnb";setLine(document.getElementById("locStatus"),T[L].start);selectedPlaceId=TD[stopCount-1][0];currentPlace=null;routeInfo=null;routeActive=true;
   document.querySelectorAll(".mk[aria-pressed='true']").forEach(function(marker){marker.setAttribute("aria-pressed","false")});
   Object.keys(pins).forEach(function(key){var marker=pins[key].getElement();if(marker&&marker.firstChild)marker.firstChild.classList.remove("on")});
   var activePlace=P.find(function(place){return place.id===selectedPlaceId});if(activePlace){activePlace.el.setAttribute("aria-pressed","true");activePlace.el.firstChild.classList.add("on")}
   card.replaceChildren();guide.close();emptyRoute();box.hidden=false;button.setAttribute("aria-expanded","true");renderTour();setLine(status,text("calculating"));
   var coordinates=[bnbPos];TD.slice(0,stopCount).forEach(function(stop){if(stop[0]===18)coordinates.push([13.5763,42.8539]);var place=P.find(function(item){return item.id===stop[0]});coordinates.push([place.lo,place.la])});
   var url="https://routing.openstreetmap.de/routed-foot/route/v1/foot/"+coordinates.map(function(point){return point[0]+","+point[1]}).join(";")+"?overview=full&geometries=geojson&steps=false";
-  fetch(url).then(function(response){if(!response.ok)throw new Error("Routing service returned "+response.status);return response.json()}).then(function(data){
+  requestRoute(url,id).then(function(response){if(!response.ok)throw new Error("Routing service returned "+response.status);return response.json()}).then(function(data){
    if(id!==requestId||!tourActive)return;if(!data.routes||!data.routes.length)throw new Error("No walking itinerary returned");
-   var result=data.routes[0],geometry={type:"Feature",properties:{},geometry:result.geometry},bounds=new maplibregl.LngLatBounds();
+   var result=data.routes[0],geometry={type:"Feature",properties:{},geometry:result.geometry},bounds=makeBounds();
    result.geometry.coordinates.forEach(function(point){bounds.extend(point)});
    function draw(){if(id!==requestId||!tourActive)return;try{ensureRouteLayer();map.getSource("route").setData(geometry);map.fitBounds(bounds,{padding:{top:60,bottom:80,left:48,right:48},maxZoom:15.6,duration:matchMedia("(max-width: 820px)").matches?350:700})}catch(error){console.warn("Walking itinerary found, but it could not be drawn on the map.",error)}}
    routeInfo={minutes:Math.max(1,Math.round(result.duration/60)),distance:(result.distance/1000).toFixed(1)+" km",label:"itinerary"};routeActive=false;renderTour();
    if(map.isStyleLoaded())draw();else map.once("style.load",draw);
    document.querySelector(".map").scrollIntoView({behavior:"smooth",block:"center"});
-  }).catch(function(error){if(id!==requestId||!tourActive)return;console.warn("Unable to calculate the walking itinerary.",error);routeActive=false;renderTour();setLine(status,text("unavailable"))});
+  }).catch(function(error){if(id!==requestId||!tourActive)return;console.warn("Unable to calculate the walking itinerary.",error);routeActive=false;routeInfo={error:true};renderTour()});
  }
  guide.tour=function(){
   var box=document.getElementById("routebox"),button=document.getElementById("tour"),status=document.getElementById("tourStatus");
   if(box.hidden){box.hidden=false;button.setAttribute("aria-expanded","true");buildItinerary(TD.length);return}
-  if(tourActive){tourActive=false;requestId++;routeActive=false;routeInfo=null;selectedPlaceId=null;emptyRoute();Object.keys(pins).forEach(function(key){var marker=pins[key].getElement();if(marker&&marker.firstChild)marker.firstChild.classList.remove("on")});document.querySelectorAll(".mk[aria-pressed='true']").forEach(function(marker){marker.setAttribute("aria-pressed","false")});renderTour();setLine(status,text("routeCleared"));return}
+  if(tourActive){tourActive=false;cancelRoute();routeActive=false;routeInfo=null;selectedPlaceId=null;emptyRoute();Object.keys(pins).forEach(function(key){var marker=pins[key].getElement();if(marker&&marker.firstChild)marker.firstChild.classList.remove("on")});document.querySelectorAll(".mk[aria-pressed='true']").forEach(function(marker){marker.setAttribute("aria-pressed","false")});renderTour();setLine(status,text("routeCleared"));return}
   buildItinerary(TD.length);
  };
  document.getElementById("tour").onclick=guide.tour;
  document.getElementById("tour").setAttribute("aria-controls","routebox");
  document.getElementById("tour").setAttribute("aria-expanded","false");
  document.getElementById("clearTrip").addEventListener("click",function(){clearSelection();document.getElementById("routebox").hidden=true;document.getElementById("tour").setAttribute("aria-expanded","false")});
- apply=function(){baseApply();var w=words[L];document.getElementById("skipLink").textContent=w.skip;document.getElementById("privacyLink").textContent=w.privacyLink;empty.textContent=w.empty;document.getElementById("map").setAttribute("aria-label",w.map);document.getElementById("chips").setAttribute("aria-label",w.filters);search.setAttribute("aria-label",L==="en"?"Search for a place":"Cerca un luogo");theme.setAttribute("aria-label",w.theme);document.getElementById("clearTrip").textContent=w.tourClear;card.querySelectorAll(".cardclose").forEach(function(button){button.setAttribute("aria-label",w.close)});document.querySelectorAll(".mk").forEach(function(marker){var p=P.find(function(place){return place.el===marker});if(p)marker.setAttribute("aria-label",pt(p).n)});document.querySelectorAll(".item").forEach(function(item){var p=P.find(function(place){return place.id===Number(item.dataset.id)});if(p&&p.locUnknown){var label=L==="en"?(p.c==="mangiare"?w.placeLabel:w.shopLabel):(p.c==="mangiare"?"Ristorante da indicare":"Negozio da indicare");item.querySelector("span").childNodes[0].nodeValue=label;item.querySelector("small").textContent=L==="en"?"Name and address to be confirmed":"Nome e indirizzo da confermare"}});tips.querySelector("h2").textContent=w.recommendations;tips.querySelector(".intro").textContent=w.recommendationIntro;tips.querySelectorAll(".tip2").forEach(function(entry){var p=P.find(function(place){return place.id===Number(entry.dataset.id)});if(!p)return;entry.querySelector("b").textContent=w.businessLabel;entry.querySelector("p").textContent=w.businessTip;entry.querySelector(".lnk").textContent=T[L].view});renderTour()};
- apply();
- search.oninput=function(){var query=this.value.trim().toLocaleLowerCase(L),visible=0;document.querySelectorAll(".item").forEach(function(item){var p=P.find(function(place){return place.id===Number(item.dataset.id)}),z=pt(p),category=L==="en"?({luoghi:"landmarks",mangiare:"food",acquisti:"shopping"}[p.c]):CAT[p.c],textToSearch=[z.n,z.d,z.t,category].join(" ").toLocaleLowerCase(L),hidden=!!query&&!textToSearch.includes(query);item.classList.toggle("hide",hidden);if(!hidden)visible++});empty.hidden=visible>0};
- show=function(id){var p=P.find(function(place){return place.id===Number(id)});if(!p)return;baseShow(id);addPlaceActions(p);var closeButton=card.querySelector(".cardclose");if(closeButton)closeButton.setAttribute("aria-label",text("close"));var badge=card.querySelector(".badge"),accessLabels={it:{1:"Spazio pubblico",2:"Accesso e Messe",3:"Orari di apertura",4:"Spazio pubblico",5:"Museo · orari e biglietto",11:"Spazio pubblico",12:"Visita su orario",13:"Accesso e Messe",14:"Orari ordinari da pubblicare",15:"Chiostro/mercato"},en:{1:"Public space",2:"Access and Mass",3:"Opening hours",4:"Public space",5:"Museum · hours and ticket",11:"Public space",12:"Visiting hours",13:"Access and Mass",14:"Regular hours not published",15:"Cloister/market"}};if(badge&&!p.locUnknown){badge.textContent=accessLabels[L][p.id]||text("check");badge.classList.remove("no")}if(p.locUnknown){if(badge)badge.textContent=text("locationPending")}renderRoute()};
- apply=function(){baseApply();var w=words[L];document.getElementById("skipLink").textContent=w.skip;document.getElementById("privacyLink").textContent=w.privacyLink;empty.textContent=w.empty;document.getElementById("map").setAttribute("aria-label",w.map);document.getElementById("chips").setAttribute("aria-label",w.filters);search.setAttribute("aria-label",L==="en"?"Search for a place":"Cerca un luogo");theme.setAttribute("aria-label",w.theme);document.getElementById("clearTrip").textContent=w.tourClear;document.querySelectorAll(".mk").forEach(function(marker){var p=P.find(function(place){return place.el===marker});if(p)marker.setAttribute("aria-label",pt(p).n)});document.querySelectorAll(".item").forEach(function(item){var p=P.find(function(place){return place.id===Number(item.dataset.id)});if(p&&p.locUnknown){var label=L==="en"?(p.c==="mangiare"?w.placeLabel:w.shopLabel):(p.c==="mangiare"?"Ristorante da indicare":"Negozio da indicare");item.querySelector("span").childNodes[0].nodeValue=label;item.querySelector("small").textContent=L==="en"?"Name and address to be confirmed":"Nome e indirizzo da confermare"}});tips.querySelector("h2").textContent=w.recommendations;tips.querySelector(".intro").textContent=w.recommendationIntro;tips.querySelectorAll(".tip2").forEach(function(entry){var p=P.find(function(place){return place.id===Number(entry.dataset.id)});if(!p)return;entry.querySelector("b").textContent=w.businessLabel;entry.querySelector("p").textContent=w.businessTip;entry.querySelector(".lnk").textContent=T[L].view});if(currentPlace)show(currentPlace.id);renderTour()};
- document.getElementById("themeBtn").setAttribute("aria-label",words[L].theme);
- show=function(id){var p=P.find(function(place){return place.id===Number(id)});if(!p)return;baseShow(id);addPlaceActions(p);var closeButton=card.querySelector(".cardclose");if(closeButton)closeButton.setAttribute("aria-label",text("close"));if(p.locUnknown){var badge=card.querySelector(".badge");if(badge)badge.textContent=text("locationPending")}renderRoute()};
- var localeApply=apply;
- apply=function(){var box=document.getElementById("routebox"),wasOpen=!box.hidden,place=currentPlace;box.hidden=true;currentPlace=null;localeApply();currentPlace=place;box.hidden=!wasOpen;if(place)show(place.id);renderTour()};
- var enhancedApply=guide.apply;
- guide.apply=function(){var box=document.getElementById("routebox"),tourWasOpen=!box.hidden,cardWasVisible=card.classList.contains("open"),place=cardWasVisible&&selectedPlaceId!==null?P.find(function(item){return item.id===selectedPlaceId}):null;currentPlace=null;enhancedApply();currentPlace=place;if(place)show(place.id);box.hidden=!tourWasOpen;renderTour();localizeMapControls()};
- document.getElementById("lang").onclick=function(){L=L==="it"?"en":"it";guide.lang=L;document.documentElement.lang=L;guide.apply()};
+ var selectedCategory='tutti';
+ function normalize(value){return value.toLocaleLowerCase(L).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’']/g,'')}
+ function applyFilters(){
+  var query=normalize(search.value.trim()),visible=0,knownInCategory=0;
+  P.forEach(function(p){
+   var z=pt(p),category=L==='en'?({luoghi:'landmarks',mangiare:'food',acquisti:'shopping'}[p.c]):CAT[p.c];
+   var inCategory=selectedCategory==='tutti'||p.c===selectedCategory;
+   if(inCategory&&!p.locUnknown)knownInCategory++;
+   var matches=!p.locUnknown&&inCategory&&(!query||normalize([z.n,z.d,z.t,category,p.n].join(' ')).includes(query));
+   var item=document.querySelector('.item[data-id="'+p.id+'"]');if(item)item.classList.toggle('hide',!matches);
+   if(matches){visible++;p.mk.addTo(map)}else p.mk.remove();
+  });
+  document.querySelectorAll('.grp').forEach(function(group){group.classList.toggle('hide',!group.querySelector('.item:not(.hide)'))});
+  if(currentPlace){var selectedItem=document.querySelector('.item[data-id="'+currentPlace.id+'"]');if(selectedItem&&selectedItem.classList.contains('hide')){cancelRoute();emptyRoute();selectedPlaceId=null;currentPlace=null;routeInfo=null;routeActive=false;guide.close(false)}}
+  empty.hidden=visible>0;empty.replaceChildren();
+  if(!visible){
+   if(!knownInCategory&&selectedCategory!=='tutti'){
+    empty.appendChild(document.createTextNode(L==='en'?'Recommendations for this category are coming soon. ':'I consigli per questa categoria sono in preparazione. '));
+    var link=document.createElement('a');link.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((selectedCategory==='mangiare'?'ristoranti':'negozi')+' Ascoli Piceno centro');link.target='_blank';link.rel='noopener';link.textContent=L==='en'?'Search on Google Maps':'Cerca su Google Maps';empty.appendChild(link);
+   }else empty.textContent=L==='en'?'No places found. Try another search or category.':'Nessun luogo trovato. Prova un’altra ricerca o categoria.';
+  }
+ }
+ // Capture avoids the legacy category handler reattaching draft pins.
+ chips.addEventListener('click',function(event){
+  var button=event.target.closest('.chip');if(!button)return;event.stopImmediatePropagation();
+  var buttons=Array.from(chips.querySelectorAll('.chip'));selectedCategory=['tutti','luoghi','mangiare','acquisti'][buttons.indexOf(button)];
+  buttons.forEach(function(el){el.setAttribute('aria-pressed',el===button)});applyFilters();
+ },true);
+ search.oninput=applyFilters;
+ show=function(id){
+  var p=P.find(function(place){return place.id===Number(id)});if(!p)return;
+  baseShow(id);addPlaceActions(p);card.querySelector('.cardclose').setAttribute('aria-label',text('close'));
+  var labels={it:{1:'Spazio pubblico',2:'Accesso e Messe',3:'Orari di apertura',4:'Spazio pubblico',5:'Museo · orari e biglietto',11:'Spazio pubblico',12:'Visita su orario',13:'Accesso e Messe',14:'Accesso da verificare',15:'Chiostro/mercato'},en:{1:'Public space',2:'Access and Mass',3:'Opening hours',4:'Public space',5:'Museum · hours and ticket',11:'Public space',12:'Visiting hours',13:'Access and Mass',14:'Access to be confirmed',15:'Cloister/market'}};
+  var badge=card.querySelector('.badge');badge.textContent=p.locUnknown?text('locationPending'):(labels[L][p.id]||text('check'));badge.classList.remove('no');renderRoute();
+ };
+ guide.apply=function(){
+  var box=document.getElementById('routebox'),wasOpen=!box.hidden,wasCardOpen=!card.hidden,place=currentPlace;
+  // The base translation must not rebuild the itinerary or reopen closed details.
+  box.hidden=true;currentPlace=null;baseApply();currentPlace=place;box.hidden=!wasOpen;
+  var w=words[L];document.getElementById('skipLink').textContent=w.skip;document.getElementById('privacyLink').textContent=w.privacyLink;
+  document.getElementById('lang').setAttribute('aria-label',L==='it'?'Switch to English':'Passa all’italiano');
+  document.getElementById('map').setAttribute('aria-label',w.map);document.getElementById('chips').setAttribute('aria-label',w.filters);
+  search.setAttribute('aria-label',L==='en'?'Search for a place':'Cerca un luogo');setTheme(getTheme());
+  document.getElementById('clearTrip').textContent=w.tourClear;
+  P.forEach(function(p){p.el.setAttribute('aria-label',pt(p).n)});
+  tips.querySelectorAll('.tcol h3').forEach(function(el,i){var icon=el.querySelector('svg');el.replaceChildren();if(icon)el.appendChild(icon);el.appendChild(document.createTextNode(i?T[L].shop:T[L].food))});
+  // Draft recommendations remain in the data for editing, but are not presented as real places.
+  tips.hidden=!P.some(function(p){return p.c!=='luoghi'&&!p.locUnknown});
+  if(place&&wasCardOpen)show(place.id);renderTour();localizeMapControls();applyFilters();updateMapNotice();
+  if(routeMode==='me')setLine(document.getElementById('locStatus'),um?(L==='en'?'Starting point: your location':'Partenza: la tua posizione'):(L==='en'?'Finding your location…':'Ricerca della posizione…'));
+ };
+ document.getElementById('lang').onclick=function(){L=L==='it'?'en':'it';guide.lang=L;guide.apply()};
+ guide.apply();
  guide.close();selectedPlaceId=null;currentPlace=null;routeActive=false;routeInfo=null;emptyRoute();
  // La geolocalizzazione cambia il punto di partenza; non deve selezionare un luogo da sola.
  setMode=function(mode){
-  routeMode=mode;var status=document.getElementById("locStatus");
-  if(mode==="bnb"){setLine(status,T[L].start);if(currentPlace&&!currentPlace.locUnknown)route(currentPlace,"bnb");return}
+  if(tourActive)clearSelection();
+  locationRequest++;cancelRoute();routeMode=mode;var status=document.getElementById("locStatus");
+  if(mode==="bnb"){forgetLocation();emptyRoute();routeInfo=null;routeActive=false;setLine(status,T[L].start);overviewMap();if(currentPlace&&!currentPlace.locUnknown)route(currentPlace,"bnb");return}
   if(currentPlace&&!currentPlace.locUnknown){setLine(status,L==="en"?"Finding your location…":"Ricerca della posizione…");route(currentPlace,"me");return}
   if(!navigator.geolocation){setLine(status,L==="en"?"Location unavailable · using the B&B":"Posizione non disponibile · uso il B&B");routeMode="bnb";return}
   var thisRequest=locationRequest,placeId=currentPlace&&!currentPlace.locUnknown?currentPlace.id:null;
@@ -601,7 +853,7 @@ window.guideLocale=localeBridge;
   navigator.geolocation.getCurrentPosition(function(position){
    if(thisRequest!==locationRequest)return;
    var point=[position.coords.longitude,position.coords.latitude];
-   if(!um){var marker=document.createElement("div");marker.className="me";um=new maplibregl.Marker({element:marker}).setLngLat(point).addTo(map)}else um.setLngLat(point);
+   if(!um){var marker=document.createElement("div");marker.className="me";um=makeMarker(marker).setLngLat(point).addTo(map)}else um.setLngLat(point);
    setLine(status,L==="en"?"Starting point: your location":"Partenza: la tua posizione");
    if(placeId!==null&&currentPlace&&currentPlace.id===placeId)route(currentPlace,"me");else map.flyTo({center:point,zoom:16,duration:300});
   },function(){if(thisRequest!==locationRequest)return;routeMode="bnb";setLine(status,L==="en"?"Location unavailable · using the B&B":"Posizione non disponibile · uso il B&B");if(placeId!==null&&currentPlace&&currentPlace.id===placeId)route(currentPlace,"bnb")},{enableHighAccuracy:true,timeout:10000,maximumAge:30000});
@@ -610,13 +862,96 @@ window.guideLocale=localeBridge;
  // intatto lo scorrimento verticale del contenuto quando si legge.
  var touchStartY=null,touchStartX=null;
  card.addEventListener("touchstart",function(event){if(event.touches.length!==1)return;touchStartY=event.touches[0].clientY;touchStartX=event.touches[0].clientX},{passive:true});
- card.addEventListener("touchend",function(event){if(touchStartY===null||!event.changedTouches.length)return;var dy=event.changedTouches[0].clientY-touchStartY,dx=event.changedTouches[0].clientX-touchStartX;if(dy>90&&Math.abs(dy)>Math.abs(dx)&&card.scrollTop<=0&&innerWidth<=820)close();touchStartY=null;touchStartX=null},{passive:true});
+ card.addEventListener("touchend",function(event){if(touchStartY===null||!event.changedTouches.length)return;var dy=event.changedTouches[0].clientY-touchStartY,dx=event.changedTouches[0].clientX-touchStartX;if(dy>90&&Math.abs(dy)>Math.abs(dx)&&card.scrollTop<=0&&innerWidth<=820)guide.close();touchStartY=null;touchStartX=null},{passive:true});
  window.addEventListener("resize",function(){if(window.requestAnimationFrame)requestAnimationFrame(function(){map.resize()});else map.resize()});
  window.addEventListener("orientationchange",function(){setTimeout(function(){map.resize()},250)});
  E[16]=['Roman Theatre','Remains of the Roman theatre recall Ascoli Piceno’s ancient origins.','A small Colosseum in the heart of the city; check access and visiting conditions on site.'];
  E[17]=['Little Temple of Sant’Emidio Rosso','A small temple dedicated to Sant’Emidio Rosso, near Porta Solestà.','A brief stop to add to a walk towards Porta Solestà.'];
 E[18]=['Piazza Arringo','One of Ascoli Piceno’s historic squares, framed by the Cathedral of Saint Emidio and the Baptistery of Saint John.','Pause to admire the cathedral and baptistery, two of the city’s main monuments.'];
 E[19]=['Via delle Stelle (Rua delle Stelle)','A picturesque medieval lane running alongside the Tronto river. The old city walls once had merlons here, which is why locals call this street “Dietro ai Merli” (“Behind the Merlons”).','Walk through after the Roman Theatre; the route continues to the Roman Bridge and washhouse without retracing its steps.'];
+})();
+</script>
+<script>
+/* DATI DEL TITOLARE: compilare prima della pubblicazione.
+   Compaiono nella privacy policy (italiano e inglese).
+   Nome, indirizzo ed email sono obbligatori: se restano vuoti, la privacy policy mostra "[da completare]".
+   Il telefono è facoltativo e non viene mostrato se vuoto. */
+var HOSTING_RETENTION={it:"",en:""}; // Tempi/criteri effettivi dei log del progetto e dei fornitori.
+var OWNER={
+ name:"Valerio Simoni",    // nome e cognome del titolare
+ address:"Via delle Donne 10", // domicilio o sede
+ email:"latorreascoli@gmail.com",   // email per contatti e richieste privacy
+ taxcode:"SMNVLR00M10D653H", // codice fiscale
+ phone:""    // facoltativo
+};
+(function(){
+ var dlg=document.getElementById("privacyDialog"),closeBtn=document.getElementById("pvClose"),root=document.documentElement,opener=null,REQUIRED={name:1,address:1,email:1};
+ document.querySelectorAll("[data-owner]").forEach(function(el){
+  var key=el.getAttribute("data-owner"),value=(OWNER[key]||"").trim();
+  if(!value){if(REQUIRED[key]){el.textContent=el.closest('[lang="en"]')?"[to be completed]":"[da completare]";el.className="pv-missing"}return}
+  if(key==="email"){var mail=document.createElement("a");mail.href="mailto:"+value;mail.textContent=value;el.replaceChildren(mail)}else el.textContent=value;
+ });
+ document.querySelectorAll("[data-retention]").forEach(function(el){var value=(HOSTING_RETENTION[el.dataset.retention]||"").trim();if(value){el.textContent=value;el.classList.remove("pv-missing")}});
+ document.querySelectorAll("[data-owner-line]").forEach(function(el){el.hidden=!(OWNER[el.getAttribute("data-owner-line")]||"").trim()});
+ function openPrivacy(){
+  if(dlg.open)return;
+  opener=document.activeElement;
+  closeBtn.setAttribute("aria-label",root.lang==="en"?"Close":"Chiudi");
+  root.classList.add("pv-lock");
+  if(typeof dlg.showModal==="function")dlg.showModal();else dlg.setAttribute("open","");
+  dlg.querySelector(".pv-body").scrollTop=0;closeBtn.focus();
+ }
+ function closed(){
+  root.classList.remove("pv-lock");
+  if(location.hash==="#privacy")history.replaceState(null,"",location.pathname+location.search);
+  if(opener&&opener.focus)opener.focus();opener=null;
+ }
+ function closePrivacy(){if(typeof dlg.close==="function")dlg.close();else{dlg.removeAttribute("open");closed()}}
+ dlg.addEventListener("close",closed);
+ closeBtn.addEventListener("click",closePrivacy);
+ dlg.addEventListener("click",function(e){if(e.target===dlg)closePrivacy()});
+ // Ogni link "#privacy" (barra in alto, avviso sulla posizione, footer) apre la privacy policy in finestra.
+ document.addEventListener("click",function(e){var link=e.target.closest&&e.target.closest('a[href="#privacy"]');if(!link)return;e.preventDefault();openPrivacy()});
+ window.addEventListener("hashchange",function(){if(location.hash==="#privacy")openPrivacy()});
+ if(location.hash==="#privacy")openPrivacy();
+})();
+</script>
+<script>
+/* Itinerari in giornate: i collegamenti esterni aprono le singole tappe in Maps. */
+(function(){
+ var prior=document.getElementById('tour'),button=prior.cloneNode(true),box=document.getElementById('routebox'),steps=document.getElementById('steps'),langButton=document.getElementById('lang'),clear=document.getElementById('clearTrip'),days=1;
+ prior.replaceWith(button);
+ var itineraries={
+  1:[{title:'Giornata ad Ascoli Piceno',description:'Centro storico a piedi, con una tappa al Cristo Redentore sulla Collina del Sacro Cuore.',places:[['Piazza del Popolo','Piazza del Popolo, Ascoli Piceno'],['Chiesa di San Francesco','Chiesa di San Francesco, Ascoli Piceno'],['Piazza Arringo e Duomo','Piazza Arringo, Ascoli Piceno'],['Teatro Romano','Teatro Romano, Ascoli Piceno'],['Via delle Stelle e Ponte Romano','Ponte Romano, Ascoli Piceno'],['Cristo Redentore','Cristo Redentore, Via Collina Sacro Cuore 5, Ascoli Piceno']]}],
+  2:[{title:'Giornata 1 · Ascoli Piceno',description:'Centro storico a piedi e visita al Cristo Redentore.',places:[['Piazza del Popolo','Piazza del Popolo, Ascoli Piceno'],['San Francesco e Piazza Arringo','Piazza Arringo, Ascoli Piceno'],['Teatro Romano e Ponte Romano','Ponte Romano, Ascoli Piceno'],['Cristo Redentore','Cristo Redentore, Via Collina Sacro Cuore 5, Ascoli Piceno']]},{title:'Giornata 2 · Borghi e Riviera delle Palme',description:'Gita fuori porta in auto: Offida, Ripatransone e i lungomari di San Benedetto del Tronto e Grottammare. Castel Trosino è una deviazione facoltativa prima del rientro.',places:[['Offida','Offida, Italia'],['Ripatransone','Ripatransone, Italia'],['Lungomare di San Benedetto del Tronto','Lungomare San Benedetto del Tronto'],['Lungomare di Grottammare','Lungomare Alcide De Gasperi, Grottammare'],['Castel Trosino (facoltativo, deviazione al rientro)','Castel Trosino, Ascoli Piceno','Castel Trosino (optional return detour)']]}],
+  3:[{title:'Giornata 1 · Ascoli Piceno',description:'Piazze e luoghi simbolo del centro storico; aggiungi il Cristo Redentore.',places:[['Piazza del Popolo','Piazza del Popolo, Ascoli Piceno'],['San Francesco e Piazza Arringo','Piazza Arringo, Ascoli Piceno'],['Teatro Romano e Ponte Romano','Ponte Romano, Ascoli Piceno'],['Cristo Redentore','Cristo Redentore, Via Collina Sacro Cuore 5, Ascoli Piceno']]},{title:'Giornata 2 · Offida, Ripatransone e mare',description:'Gita in auto tra i borghi e la costa. A Grottammare e San Benedetto puoi percorrere il lungomare a piedi o in bicicletta.',places:[['Offida','Offida, Italia'],['Ripatransone','Ripatransone, Italia'],['Lungomare di San Benedetto del Tronto','Lungomare San Benedetto del Tronto'],['Lungomare di Grottammare','Lungomare Alcide De Gasperi, Grottammare']]},{title:'Giornata 3 · Castel Trosino e San Marco',description:'Tappe collinari e montane da raggiungere in auto. L’Eremo di San Marco e il Pianoro richiedono un tratto a piedi; verifica l’accesso e le condizioni di visita dell’Eremo prima di partire.',places:[['Castel Trosino','Castel Trosino, Ascoli Piceno'],['Colle San Marco','Colle San Marco, Ascoli Piceno'],['Eremo di San Marco','Eremo di San Marco, Ascoli Piceno'],['Pianoro di San Marco','Pianoro di San Marco, Ascoli Piceno'],['San Giacomo · Monti Gemelli','42.8004861, 13.5714722']]}]
+ };
+ function en(){return document.documentElement.lang==='en'}
+ function tr(it,english){return en()?english:it}
+ function mapLink(query){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(query)}
+ function render(){
+  var english=en();box.hidden=false;box.querySelector('h2').textContent=tr('Itinerari per 1, 2 o 3 giorni','Itineraries for 1, 2 or 3 days');
+  box.querySelector('p').textContent=tr('Scegli la durata del soggiorno. Le tappe fuori città sono pensate per spostamenti in auto; apri i link per le indicazioni aggiornate.','Choose the length of your stay. Out-of-town stops are intended for car travel; open the links for current directions.');
+  steps.replaceChildren();steps.className='tour-days';
+  var picker=document.createElement('div');picker.className='chips';picker.setAttribute('role','group');picker.setAttribute('aria-label',tr('Durata del soggiorno','Length of stay'));
+  [1,2,3].forEach(function(count){var option=document.createElement('button');option.type='button';option.className='chip';option.setAttribute('aria-pressed',String(days===count));option.textContent=english?count+' '+(count===1?'day':'days'):count+' '+(count===1?'giornata':'giornate');option.addEventListener('click',function(){days=count;render()});picker.appendChild(option)});steps.appendChild(picker);
+  itineraries[days].forEach(function(day){var section=document.createElement('section');section.className='tour-day';var title=document.createElement('h3');title.textContent=english?day.title.replace('Giornata','Day'):day.title;section.appendChild(title);var desc=document.createElement('p');desc.textContent=english?({
+   'Giornata ad Ascoli Piceno':'Day in Ascoli Piceno: walk through the historic centre and visit the Cristo Redentore on the Sacro Cuore hill.',
+   'Giornata 1 · Ascoli Piceno':'Walk through the historic centre and visit the Cristo Redentore.',
+   'Giornata 2 · Borghi e Riviera delle Palme':'Day trip by car: Offida, Ripatransone and the seafronts of San Benedetto del Tronto and Grottammare. Castel Trosino is an optional detour before returning.',
+   'Giornata 2 · Offida, Ripatransone e mare':'Day trip by car between the villages and coast. Walk or cycle along the seafronts of Grottammare and San Benedetto.',
+   'Giornata 3 · Castel Trosino e San Marco':'Hill and mountain stops reached by car. The hermitage and plateau require a walk; check access and visiting conditions at the hermitage before setting out.'
+  }[day.title]||day.description):day.description;section.appendChild(desc);
+   var list=document.createElement('div');list.className='tour-list';day.places.forEach(function(place,index){var link=document.createElement('a');link.className='tour-stop';link.href=mapLink(place[1]);link.target='_blank';link.rel='noopener';link.innerHTML='<span class="tour-num">'+(index+1)+'</span><span><strong></strong><small></small></span><span aria-hidden="true">↗</span>';link.querySelector('strong').textContent=english&&place[2]?place[2]:place[0];link.querySelector('small').textContent=tr('Apri le indicazioni in Google Maps','Open directions in Google Maps');list.appendChild(link)});section.appendChild(list);
+   if(days===3&&day.title.indexOf('San Marco')>=0){var note=document.createElement('p');note.className='tour-hike-note';note.textContent=tr('Nota per chi vuole fare il sentiero: il CAI classifica l’anello completo di San Marco e San Giacomo come escursione impegnativa (E), circa 20,8 km e 950 m di dislivello in salita. Non è un semplice collegamento in auto tra le tappe.','Hiking note: CAI classifies the full San Marco and San Giacomo loop as a demanding hike (E), about 20.8 km with 950 m of ascent. It is not a simple driving link between stops.');var source=document.createElement('a');source.href='https://ripartiredaisentieri.cai.it/sentieri/anello-ascoli-san-giacomo-cave/';source.target='_blank';source.rel='noopener';source.textContent=tr('Consulta il percorso del CAI','See the CAI route');section.appendChild(note);section.appendChild(source)}
+   steps.appendChild(section)});
+  if(clear)clear.textContent=tr('Chiudi itinerari','Close itineraries');
+  button.textContent=tr('Itinerari · 1, 2 o 3 giorni','Itineraries · 1, 2 or 3 days');button.setAttribute('aria-expanded','true');button.setAttribute('aria-controls','routebox');
+ }
+ button.addEventListener('click',function(){if(box.hidden)render();else{box.hidden=true;button.setAttribute('aria-expanded','false')}});
+ if(langButton)langButton.addEventListener('click',function(){setTimeout(function(){button.textContent=tr('Itinerari · 1, 2 o 3 giorni','Itineraries · 1, 2 or 3 days');if(!box.hidden)render()},0)});
+ if(window.guideLocale&&window.guideLocale.E){window.guideLocale.E[20]=['Christ the Redeemer','The travertine statue on the Sacro Cuore hill is one of Ascoli’s landmarks and faces the city.','Located at Via Collina Sacro Cuore 5. The climb is steep; check access and the route before visiting.'];window.guideLocale.apply()}
+ button.textContent=tr('Itinerari · 1, 2 o 3 giorni','Itineraries · 1, 2 or 3 days');button.setAttribute('aria-expanded','false');
 })();
 </script>
 </body>
