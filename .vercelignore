@@ -1,10 +1,12 @@
-README.md
-MODIFICHE.md
-anteprima.cmd
+*.md
+*.py
+*.cmd
+*.zip
 *.code-workspace
+.github
 .vscode
 .gitignore
 .gitattributes
 .audit
 tests
-*.zip
+guida-ascoli-prova-*
