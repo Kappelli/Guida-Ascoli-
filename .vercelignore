@@ -1,12 +1,5 @@
-*.md
-*.py
-*.cmd
-*.zip
-*.code-workspace
-.github
-.vscode
-.gitignore
-.gitattributes
-.audit
-tests
-guida-ascoli-prova-*
+# Invia a Vercel solo il sito statico e la sua configurazione.
+/*
+!public
+!public/**
+!vercel.json

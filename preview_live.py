@@ -7,10 +7,12 @@ from urllib.parse import urlsplit
 
 
 ROOT = Path(__file__).resolve().parent
-PAGE = ROOT / "index.html"
-ADDRESS = ("0.0.0.0", 8000)
+PUBLIC = ROOT / "public"
+PAGE = PUBLIC / "index.html"
+ADDRESS = ("127.0.0.1", 8000)
 LOCAL_VERSION_URL = "http://127.0.0.1:8000/__preview_version"
-RELOAD_SCRIPT = b"""<script>
+RELOAD_SCRIPT = b'<script src="/__preview.js"></script>'
+RELOAD_JS = b"""
 (() => {
   let version;
   setInterval(async () => {
@@ -24,15 +26,24 @@ RELOAD_SCRIPT = b"""<script>
     }
   }, 1000);
 })();
-</script>"""
+"""
 
 
 class PreviewHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
-        super().__init__(*args, directory=str(ROOT), **kwargs)
+        super().__init__(*args, directory=str(PUBLIC), **kwargs)
 
     def do_GET(self):
         path = urlsplit(self.path).path
+        if path == "/__preview.js":
+            self.send_response(200)
+            self.send_header("Content-Type", "application/javascript; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(RELOAD_JS)))
+            self.end_headers()
+            self.wfile.write(RELOAD_JS)
+            return
+
         if path == "/__preview_version":
             stat = PAGE.stat()
             body = f"{stat.st_mtime_ns}:{stat.st_size}".encode()
