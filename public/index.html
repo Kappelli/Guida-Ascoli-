@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha256-0IcXr5IqEGT08mUaDdEoPU4O9XQk0WonUG97HIsUrfA=' 'sha256-/5njUCSBXiwbv62dfFTCzxztWiXdQ95LGHyEdXLGQnc=' 'sha256-llWumhOawjJLgG67he1XqsduM4J65UyayRwVAuaRlE8=' 'sha256-A8/yoVPCh/Ll51+oSzzB33941MOp2O0StpzcB9bo+OU=' 'sha256-H7Zum4sbMvFkRD0zFBfrdPlLiL601ykdgNdZsSX0ki8='; style-src 'self' 'unsafe-inline'; font-src 'self' data: https://tiles.openfreemap.org; img-src 'self' data: blob: https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org https://routing.openstreetmap.de; worker-src 'self' blob:; child-src blob:; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha256-8qfGU2b7y9AV2Sjd/gbhcdtX1KbnT6VDRkdTyZg04xA=' 'sha256-f8jFoc7X8MzZtg/KjPlQkgHz4rtS+rM5XqjVc34rc3M=' 'sha256-Qk+q9CWPihFRGudqXCke1/9t6cq30C/5ucH9JFJ2t2g=' 'sha256-WunA3sr3vZL7hfIfWCQIFnhqqKL2UgQ7LYO9eN6zb+A=' 'sha256-H7Zum4sbMvFkRD0zFBfrdPlLiL601ykdgNdZsSX0ki8='; style-src 'self' 'unsafe-inline'; font-src 'self' data: https://tiles.openfreemap.org; img-src 'self' data: blob: https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org https://routing.openstreetmap.de; worker-src 'self' blob:; child-src blob:; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="assets/maplibre/maplibre-gl.css">
-<title>Ascoli Piceno Guide | B&B nella Torre</title>
-<meta name="description" content="Guida interattiva bilingue di Ascoli Piceno per gli ospiti del B&B nella Torre.">
+<title>Ascoli Piceno Guide | B&amp;B Dimora Storica nella Torre</title>
+<meta name="description" content="Guida interattiva bilingue di Ascoli Piceno per gli ospiti del B&amp;B Dimora Storica nella Torre.">
 <meta name="theme-color" content="#f4f4f1"><meta name="color-scheme" content="light dark">
-<meta property="og:type" content="website"><meta property="og:title" content="Guida di Ascoli Piceno · B&B nella Torre">
+<meta property="og:type" content="website"><meta property="og:title" content="Guida di Ascoli Piceno · B&amp;B Dimora Storica nella Torre">
 <meta property="og:description" content="Mappa, luoghi simbolo e itinerario a piedi nel centro storico di Ascoli Piceno.">
 <style>
 /* Font ospitati sul sito (SIL Open Font License, vedi assets/fonts): nessuna richiesta a Google Fonts. */
@@ -181,8 +181,9 @@ html.pv-lock{overflow:hidden}
 .pv-body a{color:var(--ink);text-underline-offset:3px}
 .pv-date{font-size:13px}
 .pv-missing{color:var(--accent);font-weight:500}
+.arrival-dialog{width:min(560px,calc(100% - 32px))}.arrival-dialog .pv-body{padding-top:18px}.arrival-actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 10px}.arrival-actions .go{display:inline-block}.arrival-note{padding:12px 14px;border-left:2px solid var(--accent);background:var(--bg);color:var(--mut)!important}
 html[lang="en"] .pv[lang="it"],html:not([lang="en"]) .pv[lang="en"]{display:none}
-@media(max-width:820px){.pv-dialog{width:100%;max-width:none;max-height:89dvh;margin:auto 0 0;border:0;border-radius:24px 24px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}.pv-head{padding:16px 18px 12px}.pv-body{padding:4px 18px 28px}}
+@media(max-width:820px){.pv-dialog{width:100%;max-width:none;max-height:89dvh;margin:auto 0 0;border:0;border-radius:24px 24px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}.pv-head{padding:16px 18px 12px}.pv-body{padding:4px 18px 28px}.arrival-dialog .pv-body{padding-top:16px}}
 
 /* Revisione UX: spazio utile, controlli coerenti e schede accessibili. */
 [hidden]{display:none!important}
@@ -254,12 +255,12 @@ button,input{font-family:inherit}
 <symbol id="parcheggi" viewBox="0 0 24 24"><path d="M8 21V3h5a6 6 0 0 1 0 12H8"/></symbol>
 </defs></svg>
 
-<nav><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#torre"/></svg>B&amp;B nella Torre</b><span><button class="theme-btn" id="themeBtn" type="button" aria-label="Cambia tema">◐</button> <button class="go lang-btn" id="lang" type="button" aria-label="Switch to English">EN</button> <a href="#privacy" id="privacyLink">Privacy</a></span></nav>
+<nav><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#torre"/></svg><span class="brand-name">B&amp;B Dimora Storica nella Torre</span></b><span><button class="theme-btn" id="themeBtn" type="button" aria-label="Cambia tema">◐</button> <button class="go lang-btn" id="lang" type="button" aria-label="Switch to English">EN</button> <a href="#privacy" id="privacyLink">Privacy</a></span></nav>
 
 <header class="top"><div class="wrap">
   <h1>La guida di Daniele ad Ascoli e dintorni</h1>
   <p>I miei consigli per visitare Ascoli e i dintorni: luoghi simbolo, ristoranti, negozi, aperitivi e soste da non perdere. Il percorso parte dal B&amp;B; se vuoi, puoi usare la tua posizione.</p>
-  <div class="locbar"><button class="go" id="useMe" type="button">Usa la mia posizione</button><button class="go" id="useBnb" type="button">Usa il B&amp;B</button><span class="status" id="locStatus" role="status">Partenza predefinita: B&amp;B nella Torre</span></div><p style="margin-top:12px"><a class="go" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Via+delle+Donne+10+Ascoli+Piceno">Come arrivare al B&amp;B</a></p>
+  <div class="locbar"><button class="go" id="useMe" type="button">Usa la mia posizione</button><button class="go" id="useBnb" type="button">Usa il B&amp;B</button><span class="status" id="locStatus" role="status">Partenza predefinita: B&amp;B Dimora Storica nella Torre</span></div><p style="margin-top:12px"><button class="go" id="arrivalOpen" type="button">Come arrivare al B&amp;B</button></p>
   <div class="chips" role="group" aria-label="Filtra per categoria" id="chips"></div>
 </div></header>
 
@@ -271,6 +272,9 @@ button,input{font-family:inherit}
   <section id="routebox" class="routebox" hidden><h2>Itinerari per 1, 2 o 3 giorni</h2><p>Scegli la durata del soggiorno.</p><div id="steps" class="steps"></div><div class="route-actions"><span id="tourStatus" class="route-status" aria-live="polite"></span><button id="clearTrip" class="lnk" type="button">Chiudi itinerari</button></div></section>
   <h2 id="placesHeading">I consigli di Daniele</h2><div id="groups"></div><p id="emptyState" class="empty-state" role="status" hidden>Nessun luogo trovato.</p>
 </main>
+<dialog id="arrivalDialog" class="pv-dialog arrival-dialog" aria-labelledby="arrivalTitle">
+<div class="pv-head"><h2 id="arrivalTitle"><span class="pv" lang="it">Come arrivare al B&amp;B</span><span class="pv" lang="en">How to reach the B&amp;B</span></h2><button type="button" class="pv-close" id="arrivalClose" aria-label="Chiudi">×</button></div>
+<div class="pv-body"><div class="pv" lang="it"><p>Per non impostare il B&amp;B come destinazione in auto e ridurre il rischio di entrare nelle zone a traffico limitato (ZTL), raggiungi <b>Bar Emozioni, Piazza Ventidio Basso 26</b>. Da lì puoi proseguire a piedi fino al B&amp;B, in Via delle Donne.</p><p class="arrival-note">Google Maps sceglie il percorso in base alla tua partenza: controlla sempre la segnaletica e gli orari dei varchi, e non seguire indicazioni che attraversano una ZTL attiva. L’ultimo tratto dal bar al B&amp;B è a piedi.</p><div class="arrival-actions"><a class="go" id="arrivalDrive" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bar+Emozioni%2C+Piazza+Ventidio+Basso+26%2C+Ascoli+Piceno&amp;travelmode=driving">Apri su Google Maps · in auto</a><a class="go" id="arrivalWalk" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Bar+Emozioni%2C+Piazza+Ventidio+Basso+26%2C+Ascoli+Piceno&amp;destination=Via+delle+Donne+10%2C+Ascoli+Piceno&amp;travelmode=walking">Indicazioni a piedi per il B&amp;B</a></div></div><div class="pv" lang="en"><p>To avoid setting the B&amp;B as your driving destination and reduce the risk of entering a limited traffic zone (ZTL), drive to <b>Bar Emozioni, Piazza Ventidio Basso 26</b>. From there, walk to the B&amp;B on Via delle Donne.</p><p class="arrival-note">Google Maps selects a route based on your starting point: always check signs and ZTL hours, and do not follow directions through an active ZTL. The final stretch from the bar to the B&amp;B is on foot.</p><div class="arrival-actions"><a class="go" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bar+Emozioni%2C+Piazza+Ventidio+Basso+26%2C+Ascoli+Piceno&amp;travelmode=driving">Open in Google Maps · by car</a><a class="go" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=Bar+Emozioni%2C+Piazza+Ventidio+Basso+26%2C+Ascoli+Piceno&amp;destination=Via+delle+Donne+10%2C+Ascoli+Piceno&amp;travelmode=walking">Walking directions to the B&amp;B</a></div></div></div></dialog>
 <dialog id="privacyDialog" class="pv-dialog" aria-labelledby="pvTitle">
 <div class="pv-head"><h2 id="pvTitle"><span class="pv" lang="it">Privacy policy e note legali</span><span class="pv" lang="en">Privacy policy and legal notes</span></h2><button type="button" class="pv-close" id="pvClose" aria-label="Chiudi">×</button></div>
 <div class="pv-body">
@@ -344,7 +348,7 @@ button,input{font-family:inherit}
 </div>
 </div>
 </dialog>
-<div id="sheetOverlay" class="sheet-overlay" aria-hidden="true"></div><footer><span id="footerText">B&amp;B nella Torre · Ascoli Piceno</span> · <span id="footerMap">mappa</span> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> · <span id="footerPhotos">foto con attribuzione e licenza</span> · <a href="#privacy" id="footerPrivacy">Privacy policy e note legali</a></footer>
+<div id="sheetOverlay" class="sheet-overlay" aria-hidden="true"></div><footer><span id="footerText">B&amp;B Dimora Storica nella Torre · Ascoli Piceno</span> · <span id="footerMap">mappa</span> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> · <span id="footerPhotos">foto con attribuzione e licenza</span> · <a href="#privacy" id="footerPrivacy">Privacy policy e note legali</a></footer>
 
 <script src="assets/maplibre/maplibre-gl.js"></script>
 <script>
@@ -517,7 +521,7 @@ function ensureRouteLayer(){
 }
 function mkEl(i,c,lab){var e=document.createElement("div");e.className="mk";e.innerHTML='<div class="pin '+(c||"")+'">'+(i==="parcheggi"?'<span class="parking-mark" aria-hidden="true">P</span>':ico(i,19))+'</div>'+(lab?'<span class="lab">'+lab+'</span>':"");e.tabIndex=0;e.setAttribute("role","button");return e}
 var pins={},card=document.getElementById("card"),groups=document.getElementById("groups"),chips=document.getElementById("chips"),um=null;
-var bnbElement=mkEl("torre","bnb","B&B nella Torre");bnbElement.removeAttribute("role");bnbElement.removeAttribute("tabindex");
+var bnbElement=mkEl("torre","bnb","B&B Dimora Storica nella Torre");bnbElement.removeAttribute("role");bnbElement.removeAttribute("tabindex");
 var bm=makeMarker(bnbElement).setLngLat(bnbPos).addTo(map);
 P.forEach(function(p){
  p.el=mkEl(p.i);p.el.setAttribute("aria-label",p.n);if(p.c!=="luoghi")p.el.classList.add("business-pin");
@@ -572,7 +576,7 @@ document.getElementById('lang').onclick=function(){UI_LANG=UI_LANG=='it'?'en':'i
 <script>
 (function(){
 var L='it',ov=document.getElementById('sheetOverlay'),oldShow=show,routebox=document.getElementById('routebox'),useMe=document.getElementById('useMe'),useBnb=document.getElementById('useBnb'),locStatus=document.getElementById('locStatus'),search=document.getElementById('search'),lang=document.getElementById('lang');
-var T={it:{title:'La guida di Daniele ad Ascoli e dintorni',sub:'I miei consigli per orientarti ad Ascoli, scoprire i luoghi simbolo e trovare i posti migliori della città. Il percorso parte dal B&B; se vuoi, puoi usare la tua posizione.',me:'Usa la mia posizione',bnb:'Usa il B&B',start:'Partenza predefinita: B&B nella Torre',dir:'Come arrivare al B&B',search:'Cerca un luogo',tour:'Itinerari · 1, 2 o 3 giorni',places:'I consigli di Daniele',all:'Tutti',land:'Luoghi simbolo',food:'Ristoranti e pizzerie',shop:'Negozi',drinks:'Pub e aperitivo',pharmacy:'Farmacie',breakfast:'Colazioni e gelati',parking:'Parcheggi',notopen:'Non accessibile',check:'Accesso e orari da verificare',pending:'Contenuto in preparazione',tap:'Seleziona il luogo per vedere il percorso a piedi.',footer:'B&B nella Torre · Ascoli Piceno',tourintro:'Itinerari per soggiorni da uno a tre giorni.'},en:{title:'Daniele’s guide to Ascoli and its surroundings',sub:'My tips to help you find your way around Ascoli, discover its landmarks and choose the city’s best places. Routes start from the B&B, or you can use your current location.',me:'Use my location',bnb:'Use the B&B',start:'Default starting point: B&B nella Torre',dir:'Directions to the B&B',search:'Search for a place',tour:'Itineraries · 1, 2 or 3 days',places:'Daniele’s picks',all:'All',land:'Landmarks',food:'Restaurants and pizzerias',shop:'Shops',drinks:'Pubs and aperitifs',pharmacy:'Pharmacies',breakfast:'Breakfast and ice cream',parking:'Parking',notopen:'Not open to visitors',check:'Access and hours to be confirmed',pending:'Content coming soon',tap:'Select the place to view the walking route.',footer:'B&B nella Torre · Ascoli Piceno',tourintro:'Itineraries for stays of one to three days.'}};
+var T={it:{title:'La guida di Daniele ad Ascoli e dintorni',sub:'I miei consigli per orientarti ad Ascoli, scoprire i luoghi simbolo e trovare i posti migliori della città. Il percorso parte dal B&B; se vuoi, puoi usare la tua posizione.',me:'Usa la mia posizione',bnb:'Usa il B&B',start:'Partenza predefinita: B&B Dimora Storica nella Torre',dir:'Indicazioni in auto per Caffetteria Emozioni',search:'Cerca un luogo',tour:'Itinerari · 1, 2 o 3 giorni',places:'I consigli di Daniele',all:'Tutti',land:'Luoghi simbolo',food:'Ristoranti e pizzerie',shop:'Negozi',drinks:'Pub e aperitivo',pharmacy:'Farmacie',breakfast:'Colazioni e gelati',parking:'Parcheggi',notopen:'Non accessibile',check:'Accesso e orari da verificare',pending:'Contenuto in preparazione',tap:'Seleziona il luogo per vedere il percorso a piedi.',footer:'B&B Dimora Storica nella Torre · Ascoli Piceno',tourintro:'Itinerari per soggiorni da uno a tre giorni.'},en:{title:'Daniele’s guide to Ascoli and its surroundings',sub:'My tips to help you find your way around Ascoli, discover its landmarks and choose the city’s best places. Routes start from the B&B, or you can use your current location.',me:'Use my location',bnb:'Use the B&B',start:'Default starting point: B&B Dimora Storica nella Torre',dir:'Drive to Caffetteria Emozioni',search:'Search for a place',tour:'Itineraries · 1, 2 or 3 days',places:'Daniele’s picks',all:'All',land:'Landmarks',food:'Restaurants and pizzerias',shop:'Shops',drinks:'Pubs and aperitifs',pharmacy:'Pharmacies',breakfast:'Breakfast and ice cream',parking:'Parking',notopen:'Not open to visitors',check:'Access and hours to be confirmed',pending:'Content coming soon',tap:'Select the place to view the walking route.',footer:'B&B Dimora Storica nella Torre · Ascoli Piceno',tourintro:'Itineraries for stays of one to three days.'}};
 T.it.tour='Itinerari · 1, 2 o 3 giorni';T.en.tour='Itineraries · 1, 2 or 3 days';
 Object.assign(T.it,{footerMap:"mappa",footerPhotos:"foto con attribuzione e licenza"});
 Object.assign(T.en,{footerMap:"map",footerPhotos:"photos with attribution and a reuse licence"});
@@ -620,7 +624,7 @@ window.addEventListener('resize',syncSheet);
 
 show=function(id){var p=P.filter(function(x){return x.id==id})[0],z=pt(p),c=T[L];oldShow(id);currentPlace=p;var ps=card.querySelectorAll('.body p');card.querySelector('.tag').textContent=c[{luoghi:'land',mangiare:'food',aperitivo:'drinks',acquisti:'shop',farmacie:'pharmacy',colazione:'breakfast',parcheggi:'parking'}[p.c]];card.querySelector('h3').textContent=z.n;if(ps[0])ps[0].textContent=z.d;if(ps[1]){var advice=String(z.t||"").replace(/^Dritta di Daniele:\s*/,"");ps[1].textContent=(L==="en"?"Daniele’s tip: " : "Dritta di Daniele: ")+advice;}card.querySelector('.badge').textContent=p.id==14?c.notopen:(p.c==='luoghi'?c.check:(p.id===40?(L==='en'?'Call for parking information':'Chiama per informazioni sul parcheggio'):c.pending));card.querySelector('#rt').textContent=c.tap;card.querySelector('.cardclose').onclick=close;open()};
 function tour(){var c=T[L],b=document.getElementById('routebox'),st=document.getElementById('steps');b.hidden=false;b.querySelector('h2').textContent=c.tour;b.querySelector('p').textContent=c.tourintro;st.className='tour-list';st.innerHTML='';TD.forEach(function(v,i){var p=P.filter(function(x){return x.id==v[0]})[0],z=pt(p),x=document.createElement('button');x.className='tour-stop';x.innerHTML='<span class="tour-num">'+(i+1)+'</span><span><strong>'+z.n+'</strong><small>'+(L==='en'?v[3]:v[2])+'</small></span><span>'+v[1]+' min</span>';x.onclick=function(){show(p.id);route(p)};st.appendChild(x)});b.scrollIntoView({behavior:'smooth'})}
-function apply(){var c=T[L];document.documentElement.lang=L;document.title=L==='en'?'Ascoli Piceno Guide | B&B nella Torre':'Guida di Ascoli Piceno | B&B nella Torre';document.querySelector('.top h1').textContent=c.title;document.querySelector('.top>div>p').textContent=c.sub;useMe.textContent=c.me;useBnb.textContent=c.bnb;locStatus.textContent=c.start;document.querySelector('.top a.go').textContent=c.dir;search.placeholder=c.search;document.getElementById('tour').textContent=c.tour;document.getElementById('placesHeading').textContent=c.places;lang.textContent=L==='it'?'EN':'IT';var labs=[c.all,c.land,c.food,c.drinks,c.shop,c.pharmacy,c.breakfast,c.parking];document.querySelectorAll('.chip').forEach(function(x,i){var sv=x.querySelector('svg');x.innerHTML='';if(sv)x.appendChild(sv);x.appendChild(document.createTextNode(labs[i]))});document.querySelectorAll('.grp h2').forEach(function(x){x.textContent=c[{luoghi:'land',mangiare:'food',aperitivo:'drinks',acquisti:'shop',farmacie:'pharmacy',colazione:'breakfast',parcheggi:'parking'}[x.parentElement.dataset.c]]});document.querySelectorAll('.item').forEach(function(x){var p=P.filter(function(q){return q.id==x.dataset.id})[0],z=pt(p);x.querySelector('span').childNodes[0].nodeValue=z.n;});document.getElementById('footerText').textContent=c.footer;document.getElementById('footerMap').textContent=c.footerMap;document.getElementById('footerPhotos').textContent=c.footerPhotos;document.getElementById('footerPrivacy').textContent=L==='en'?'Privacy policy and legal notes':'Privacy policy e note legali';if(!routebox.hidden)tour()}
+function apply(){var c=T[L];document.documentElement.lang=L;document.title=L==='en'?'Ascoli Piceno Guide | B&B Dimora Storica nella Torre':'Guida di Ascoli Piceno | B&B Dimora Storica nella Torre';document.querySelector('.top h1').textContent=c.title;document.querySelector('.top>div>p').textContent=c.sub;useMe.textContent=c.me;useBnb.textContent=c.bnb;locStatus.textContent=c.start;document.getElementById('arrivalOpen').textContent=L==='en'?'How to reach the B&B':'Come arrivare al B&B';search.placeholder=c.search;document.getElementById('tour').textContent=c.tour;document.getElementById('placesHeading').textContent=c.places;lang.textContent=L==='it'?'EN':'IT';var labs=[c.all,c.land,c.food,c.drinks,c.shop,c.pharmacy,c.breakfast,c.parking];document.querySelectorAll('.chip').forEach(function(x,i){var sv=x.querySelector('svg');x.innerHTML='';if(sv)x.appendChild(sv);x.appendChild(document.createTextNode(labs[i]))});document.querySelectorAll('.grp h2').forEach(function(x){x.textContent=c[{luoghi:'land',mangiare:'food',aperitivo:'drinks',acquisti:'shop',farmacie:'pharmacy',colazione:'breakfast',parcheggi:'parking'}[x.parentElement.dataset.c]]});document.querySelectorAll('.item').forEach(function(x){var p=P.filter(function(q){return q.id==x.dataset.id})[0],z=pt(p);x.querySelector('span').childNodes[0].nodeValue=z.n;});document.getElementById('footerText').textContent=c.footer;document.getElementById('footerMap').textContent=c.footerMap;document.getElementById('footerPhotos').textContent=c.footerPhotos;document.getElementById('footerPrivacy').textContent=L==='en'?'Privacy policy and legal notes':'Privacy policy e note legali';if(!routebox.hidden)tour()}
 document.getElementById('tour').onclick=tour;lang.onclick=function(){L=L==='it'?'en':'it';apply()};apply();close();
 var localeBridge={T:T,E:E,TD:TD,pt:pt,close:close};
 Object.defineProperties(localeBridge,{lang:{get:function(){return L},set:function(value){L=value}},apply:{get:function(){return apply},set:function(value){apply=value}},tour:{get:function(){return tour},set:function(value){tour=value}}});
@@ -729,7 +733,7 @@ window.guideLocale=localeBridge;
   if(routeInfo&&routeInfo.error){node.textContent=text("unavailable");return}
   if(!routeInfo){node.textContent=routeActive?text("calculating"):text("tap");return}
   var summary=document.createElement("b");summary.textContent=routeInfo.minutes+" "+text("min")+" "+text("walk")+" · "+(routeInfo.distanceMeters/1000).toLocaleString(L,{minimumFractionDigits:2,maximumFractionDigits:2})+" km";node.appendChild(summary);
-  var origin=document.createElement("span");origin.className="route-status";origin.textContent=text("from")+": "+(routeInfo.mode==="me"?(L==="en"?"your location":"la tua posizione"):"B&B nella Torre")+" → "+pt(currentPlace).n;node.appendChild(origin);
+  var origin=document.createElement("span");origin.className="route-status";origin.textContent=text("from")+": "+(routeInfo.mode==="me"?(L==="en"?"your location":"la tua posizione"):"B&B Dimora Storica nella Torre")+" → "+pt(currentPlace).n;node.appendChild(origin);
   var actions=document.createElement("div");actions.className="route-actions";
   var switchMode=document.createElement("button");switchMode.type="button";switchMode.className="lnk";switchMode.textContent=routeMode==="bnb"?text("useLocation"):text("useBnb");
   switchMode.addEventListener("click",function(){setMode(routeMode==="bnb"?"me":"bnb")});actions.appendChild(switchMode);
@@ -771,8 +775,8 @@ window.guideLocale=localeBridge;
     routeActive=false;routeInfo={error:true};renderRoute();map.flyTo({center:[p.lo,p.la],zoom:17,duration:matchMedia('(max-width: 820px)').matches?280:700});
    });
   }
-  if(routeMode==="bnb"){getRoute(bnbPos,"B&B nella Torre");return}
-  if(!navigator.geolocation){routeMode="bnb";getRoute(bnbPos,"B&B nella Torre");return}
+  if(routeMode==="bnb"){getRoute(bnbPos,"B&B Dimora Storica nella Torre");return}
+  if(!navigator.geolocation){routeMode="bnb";getRoute(bnbPos,"B&B Dimora Storica nella Torre");return}
   navigator.geolocation.getCurrentPosition(function(position){
    if(id!==requestId)return;
    var point=[position.coords.longitude,position.coords.latitude];
@@ -782,7 +786,7 @@ window.guideLocale=localeBridge;
   },function(error){
    if(id!==requestId)return;
    console.warn("Unable to use the device location.",error);
-   routeMode="bnb";var status=document.getElementById("locStatus");setLine(status,L==="en"?"Location unavailable · using the B&B":"Posizione non disponibile · uso il B&B");getRoute(bnbPos,"B&B nella Torre");
+   routeMode="bnb";var status=document.getElementById("locStatus");setLine(status,L==="en"?"Location unavailable · using the B&B":"Posizione non disponibile · uso il B&B");getRoute(bnbPos,"B&B Dimora Storica nella Torre");
   },{enableHighAccuracy:true,timeout:10000,maximumAge:30000});
  };
  window.selectPlace=function(p,source){
@@ -1008,6 +1012,11 @@ var OWNER={
 };
 (function(){
  var dlg=document.getElementById("privacyDialog"),closeBtn=document.getElementById("pvClose"),root=document.documentElement,opener=null,REQUIRED={name:1,address:1,email:1};
+ var arrival=document.getElementById("arrivalDialog"),arrivalOpen=document.getElementById("arrivalOpen"),arrivalClose=document.getElementById("arrivalClose"),arrivalOpener=null;
+ function openArrival(){if(arrival.open)return;arrivalOpener=document.activeElement;root.classList.add("pv-lock");if(typeof arrival.showModal==="function")arrival.showModal();else arrival.setAttribute("open","");arrival.querySelector(".pv-body").scrollTop=0;arrivalClose.setAttribute("aria-label",root.lang==="en"?"Close":"Chiudi");arrivalClose.focus()}
+ function closeArrival(){if(typeof arrival.close==="function")arrival.close();else{arrival.removeAttribute("open");closedArrival()}}
+ function closedArrival(){if(!dlg.open)root.classList.remove("pv-lock");if(arrivalOpener&&arrivalOpener.focus)arrivalOpener.focus();arrivalOpener=null}
+ arrivalOpen.addEventListener("click",openArrival);arrivalClose.addEventListener("click",closeArrival);arrival.addEventListener("close",closedArrival);arrival.addEventListener("click",function(e){if(e.target===arrival)closeArrival()});
  document.querySelectorAll("[data-owner]").forEach(function(el){
   var key=el.getAttribute("data-owner"),value=(OWNER[key]||"").trim();
   if(!value){if(REQUIRED[key]){el.textContent=el.closest('[lang="en"]')?"[to be completed]":"[da completare]";el.className="pv-missing"}return}
