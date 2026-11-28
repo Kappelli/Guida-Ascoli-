@@ -1043,7 +1043,7 @@ var OWNER={
  document.querySelectorAll("#arrivalParkingLink,.arrivalParkingLink").forEach(function(link){link.addEventListener("click",function(e){e.preventDefault();closeArrival();setTimeout(function(){var target=document.getElementById("parkingInfo");if(target)target.scrollIntoView({behavior:"smooth",block:"start"})},0)})});
  welcomeClose.addEventListener("click",closeWelcome);welcomeContinue.addEventListener("click",closeWelcome);welcome.addEventListener("close",closedWelcome);welcome.addEventListener("click",function(e){if(e.target===welcome)closeWelcome()});
  welcomeLang.addEventListener("click",function(){document.getElementById("lang").click();welcomeLang.textContent=root.lang==="en"?"IT":"EN";welcomeLang.setAttribute("aria-label",root.lang==="en"?"Passa all’italiano":"Switch to English");welcomeClose.setAttribute("aria-label",root.lang==="en"?"Close":"Chiudi")});
- if(location.hash!=="#privacy")openWelcome();
+ openWelcome();if(location.hash==="#privacy")welcome.addEventListener("close",openPrivacy,{once:true});
  document.querySelectorAll("[data-owner]").forEach(function(el){
   var key=el.getAttribute("data-owner"),value=(OWNER[key]||"").trim();
   if(!value){if(REQUIRED[key]){el.textContent=el.closest('[lang="en"]')?"[to be completed]":"[da completare]";el.className="pv-missing"}return}
@@ -1071,7 +1071,7 @@ var OWNER={
  // Ogni link "#privacy" (barra in alto, avviso sulla posizione, footer) apre la privacy policy in finestra.
  document.addEventListener("click",function(e){var link=e.target.closest&&e.target.closest('a[href="#privacy"]');if(!link)return;e.preventDefault();openPrivacy()});
  window.addEventListener("hashchange",function(){if(location.hash==="#privacy")openPrivacy()});
- if(location.hash==="#privacy")openPrivacy();
+ if(location.hash==="#privacy"&&!welcome.open)openPrivacy();
 })();
 </script>
 <script>
