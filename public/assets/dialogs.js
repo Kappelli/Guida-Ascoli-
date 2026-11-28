@@ -3,7 +3,7 @@
    Compaiono nella privacy policy (italiano e inglese).
    Nome, indirizzo ed email sono obbligatori: se restano vuoti, la privacy policy mostra "[da completare]".
    Il telefono è facoltativo e non viene mostrato se vuoto. */
-var HOSTING_RETENTION={it:"Informazioni Vercel sui Runtime Logs: Hobby 1 ora, Pro 1 giorno, Enterprise 3 giorni; fino a 30 giorni con Observability Plus su Pro/Enterprise. Vercel include nei Runtime Logs solo alcune richieste statiche servite dalla cache; un Log Drain configurato permette di esportare i log completi. Il piano e la configurazione del progetto vanno verificati nella dashboard.",en:"Vercel Runtime Logs information: Hobby 1 hour, Pro 1 day, Enterprise 3 days; up to 30 days with Observability Plus on Pro/Enterprise. Vercel includes only some static requests served from cache in Runtime Logs; a configured Log Drain can export complete logs. Check the project plan and configuration in the dashboard."};
+var HOSTING_RETENTION={it:"La piattaforma Netlify può registrare dati tecnici delle richieste; disponibilità e tempi di conservazione dei log variano in base al piano e alle impostazioni.",en:"Netlify may record technical request data; log availability and retention periods vary by plan and settings."};
 var OWNER={
  name:"Valerio Simoni",    // nome e cognome del titolare
  address:"Via delle Donne 10", // domicilio o sede

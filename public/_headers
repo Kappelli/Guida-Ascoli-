@@ -1,0 +1,10 @@
+/*
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=(), usb=(), bluetooth=(), serial=()
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-ancestors 'none'; script-src 'self' 'sha256-c/3oIndqc06S7qGtt+Hup0jwsotlA1uTu+/wXmXadj8=' 'sha256-g+iA3UdKQsSWa3dizRqiZmoFu8UVugBSECo3sAFLStA=' 'sha256-+Fh8pdLfFZ3bt9nFmhxmuurGMww51TvyMDGnr0i5Ly8=' 'sha256-H7Zum4sbMvFkRD0zFBfrdPlLiL601ykdgNdZsSX0ki8='; style-src 'self' 'unsafe-inline'; font-src 'self' data: https://tiles.openfreemap.org; img-src 'self' data: blob: https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org https://routing.openstreetmap.de; worker-src 'self' blob:; child-src blob:; upgrade-insecure-requests
+  Cross-Origin-Opener-Policy: same-origin
+  X-Permitted-Cross-Domain-Policies: none
+  Strict-Transport-Security: max-age=31536000
+  X-Robots-Tag: noindex, nofollow
