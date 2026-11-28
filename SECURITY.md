@@ -1,21 +1,7 @@
-# Security Policy
+# Segnalazioni di sicurezza
 
-## Supported Versions
+La guida è un sito statico pubblicato da questo repository. Non vengono mantenute versioni separate: la versione supportata è quella pubblicata dal branch `main`.
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+Per segnalare una vulnerabilità, scrivi in modo privato a [latorreascoli@gmail.com](mailto:latorreascoli@gmail.com), lo stesso contatto indicato nell'informativa privacy del sito. Includi la pagina interessata, i passaggi per riprodurre il problema e il suo possibile impatto. Evita di inserire dati personali o informazioni degli ospiti nella segnalazione.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
-
-## Reporting a Vulnerability
-
-Use this section to tell people how to report a vulnerability.
-
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+Per proteggere i visitatori, ti chiediamo di non pubblicare i dettagli della vulnerabilità prima che sia stata esaminata.
